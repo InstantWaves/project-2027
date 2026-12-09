@@ -2,7 +2,7 @@
 
 **Last updated:** 9 December 2026  
 **Overall status:** Planning only; website implementation has not started.  
-**Plan progress:** 3 of 10 steps have planning work recorded; 7 steps remain. Steps 1–3 have unresolved inputs, so they are not fully signed off.
+**Plan progress:** 4 of 10 steps have planning work recorded; 6 steps remain. Steps 1–4 have unresolved inputs or approvals, so they are not fully signed off.
 
 ## Completed
 
@@ -11,6 +11,7 @@
 - Created [step-1-project-definition.md](step-1-project-definition.md), which consolidates the Hamburg brief and identifies conflicting or provisional details.
 - Created [step-2-hosting-brand-legal-readiness.md](step-2-hosting-brand-legal-readiness.md), which lists the hosting, domain, brand, legal, and approval checks needed.
 - Created [step-3-mvp-and-data-model.md](step-3-mvp-and-data-model.md), a proposed custom-application MVP, conceptual relational model, key constraints, and decisions awaiting approval.
+- Created [step-4-mobile-experience-design.md](step-4-mobile-experience-design.md), a mobile-first page structure, form/confirmation journey, FAQ and email-template outline, temporary design tokens, and approval checklist.
 - Added a project README and pushed the planning documents to `https://github.com/InstantWaves/project-2027`, branch `main`.
 
 ## Still missing or awaiting confirmation
@@ -47,7 +48,7 @@
 | 1 | Resolve event and campaign details | **In progress:** Hamburg confirmed; date, venue, capacity, and visitor journey remain open. |
 | 2 | Confirm hosting, legal, and brand inputs | **In progress:** readiness checklist prepared; external verification and approvals pending. |
 | 3 | Define MVP and data model | **In progress:** proposal drafted; visitor flow, event settings, consent wording, and optional features need confirmation. |
-| 4 | Design and approve the mobile experience | Not started; depends on brand assets and approved content. |
+| 4 | Design and approve the mobile experience | **In progress:** experience/content specification drafted; brand assets, final facts, copy, and legal approvals pending. |
 | 5 | Set up the application and repository | Not started; use a writable GitHub checkout. |
 | 6 | Build the public site and application flow | Not started. |
 | 7 | Build confirmations and selection administration | Not started. |
