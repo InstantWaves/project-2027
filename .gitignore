@@ -1,0 +1,22 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Runtime/build output
+node_modules/
+frontend/node_modules/
+frontend/dist/
+backend/vendor/
+*.log
+
+# Private data and operational files
+backend/storage/private/
+storage/private/
+exports/
+backups/
+*.sql.gz
+.DS_Store

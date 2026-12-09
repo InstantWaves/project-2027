@@ -1,8 +1,8 @@
 # Project status — Hamburg Group Hangouts Comedy Night
 
 **Last updated:** 9 December 2026  
-**Overall status:** Planning only; website implementation has not started.  
-**Plan progress:** 4 of 10 steps have planning work recorded; 6 steps remain. Steps 1–4 have unresolved inputs or approvals, so they are not fully signed off.
+**Overall status:** Implementation has started with project scaffolding; public website features have not been built.  
+**Plan progress:** 5 of 10 steps have work recorded; 5 steps remain. Steps 1–4 have unresolved inputs or approvals, and step 5 scaffolding is partial.
 
 ## Completed
 
@@ -13,6 +13,7 @@
 - Created [step-3-mvp-and-data-model.md](step-3-mvp-and-data-model.md), a proposed custom-application MVP, conceptual relational model, key constraints, and decisions awaiting approval.
 - Created [step-4-mobile-experience-design.md](step-4-mobile-experience-design.md), a mobile-first page structure, form/confirmation journey, FAQ and email-template outline, temporary design tokens, and approval checklist.
 - Added a project README and pushed the planning documents to `https://github.com/InstantWaves/project-2027`, branch `main`.
+- Began step 5 in a writable checkout at `project-2027/`: created the Vite React/TypeScript scaffold, installed npm dependencies, added a minimal PHP API shell and configuration/deployment placeholders.
 
 ## Still missing or awaiting confirmation
 
@@ -31,7 +32,7 @@
 - Approved SMTP details, sending limits, and bounce/error handling.
 - Final domain, DNS owner, and staging/production hostnames.
 - Admin/staff roles, operational contact, backup owner, and data-request/deletion owner.
-- The current project workspace folder is not a functional Git checkout; its `.git` directory is empty/read-only. The changes were committed and pushed from a temporary clone. Future implementation should use a writable checkout of the GitHub repository.
+- The original workspace root has an empty/read-only `.git` directory. A writable Git checkout now exists in the `project-2027/` subfolder; continue implementation there.
 
 ### Brand, legal, and approvals
 
@@ -49,7 +50,7 @@
 | 2 | Confirm hosting, legal, and brand inputs | **In progress:** readiness checklist prepared; external verification and approvals pending. |
 | 3 | Define MVP and data model | **In progress:** proposal drafted; visitor flow, event settings, consent wording, and optional features need confirmation. |
 | 4 | Design and approve the mobile experience | **In progress:** experience/content specification drafted; brand assets, final facts, copy, and legal approvals pending. |
-| 5 | Set up the application and repository | Not started; use a writable GitHub checkout. |
+| 5 | Set up the application and repository | **In progress:** writable checkout and frontend/API scaffolds created; PHP/Composer/MySQL unavailable locally, host compatibility pending. |
 | 6 | Build the public site and application flow | Not started. |
 | 7 | Build confirmations and selection administration | Not started. |
 | 8 | Add approved email, ticketing, and check-in | Not started. |
@@ -58,4 +59,4 @@
 
 ## Current scope boundary
 
-No website code, live hosting configuration, DNS, production email, or applicant-data processing has been created or changed. Continue with planning until the unresolved scope and external inputs are settled.
+Only the starter scaffold and a non-sensitive health endpoint exist. No event website features, live hosting configuration, DNS, production email, or applicant-data processing have been created or changed. Coding began in step 5; step 6 is planned to implement the public landing page and application flow.
