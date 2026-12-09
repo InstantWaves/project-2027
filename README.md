@@ -1,48 +1,49 @@
 # project-2027
 
-Planning and application scaffold for the Hamburg Group Hangouts Comedy Night.
+Planning and application project for the Hamburg Group Hangouts Comedy Night.
 
 ## Project status
 
-Implementation has started with the React + TypeScript frontend scaffold and a minimal PHP API entry point. The Hamburg event flow, date/venue/capacity, brand assets, legal wording, hosting compatibility, and data retention decisions remain subject to confirmation. No applicant data or production credentials belong in this repository.
+A German-language landing page and multi-step application preview are implemented in the React frontend. The preview does not save or send applicant data. The event flow, date/venue/capacity, brand assets, legal wording, hosting compatibility, and data-retention decisions remain subject to confirmation.
 
 ## Repository layout
 
-- `planning/` — approved/planned project documents and open decisions.
+- `planning/` — project decisions, specifications, and open items.
 - `frontend/` — React + TypeScript app built with Vite.
 - `backend/` — standalone PHP REST API scaffold.
-- `database/migrations/` — MySQL schema migration location; schema work follows the step 3 decisions and host compatibility confirmation.
-- `deployment/` — hosting and release instructions, to be completed after provider verification.
-- `docs/` — development and operations notes.
+- `database/migrations/` — planned MySQL schema migrations.
+- `deployment/` — hosting/release notes, pending provider verification.
+- `docs/` — local development and operations notes.
 
 ## Frontend development
 
-Requirements: Node.js 20.19+ (or 22.12+) and npm. The current local environment has Node.js 20.19.4 and npm 10.8.2.
+Requirements: Node.js 20.19+ (or 22.12+) and npm. From `frontend/`:
 
 ```sh
-cd frontend
 npm install
 npm run dev
 ```
 
-The Vite starter UI is still present; event page design and application functionality have not been implemented.
+The page currently uses temporary neutral styling, provisional event details, and placeholder host/venue artwork. The form performs client-side preview validation only and explicitly does not submit personal data.
 
 ## Backend development
 
-A PHP runtime and Composer are not installed in the current development environment. The target host's PHP version and extensions also remain unverified. Once PHP is available, a local development server can be started from the repository root with:
+PHP, Composer, and MySQL are not installed in the current development environment. The target host's PHP/MySQL versions and extensions are also unverified. When PHP is available, start the local API shell from the repository root with:
 
 ```sh
 php -S 127.0.0.1:8080 backend/router.php
 ```
 
-The scaffold currently exposes only `GET /api/health`; it does not connect to a database or send email. Install PHP dependencies only after the supported host runtime is confirmed.
+The PHP shell exposes only `GET /api/health`; it does not yet accept applications, connect to MySQL, or send email.
 
 ## Configuration and secrets
 
-Copy `backend/.env.example` to a private local `.env` when backend configuration is implemented. Keep real credentials out of Git. Variables prefixed with `VITE_` are delivered to browser code and must never contain secrets.
+`backend/.env.example` and `frontend/.env.example` contain non-secret examples. Keep real credentials out of Git. Variables prefixed with `VITE_` are delivered to browser code and must never contain secrets.
 
-## Current limitations
+## Remaining launch gates
 
-- PHP, Composer, and MySQL are unavailable locally, so the PHP runtime, dependencies, migrations, and database connection cannot yet be exercised.
-- Host compatibility, domain, SMTP limits, approved Tinder branding, event details, legal copy, consent wording, and retention instructions are still pending.
-- No production service has been configured and no real emails have been sent.
+- Confirm the Hamburg visitor journey, event details, venue, capacity, and schedule.
+- Verify approved EU hosting, PHP/MySQL runtime, SMTP limits, cron, backup, and private storage capabilities.
+- Obtain approved Tinder brand assets, page/email copy, and legal text/consent decisions.
+- Implement the API, database persistence, participant confirmations, admin operations, email, tickets, and check-in.
+- Keep the form in preview mode until the data flow, approvals, and operational controls are ready.

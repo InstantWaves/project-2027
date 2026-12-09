@@ -1,8 +1,8 @@
 # Project status — Hamburg Group Hangouts Comedy Night
 
 **Last updated:** 9 December 2026  
-**Overall status:** Implementation has started with project scaffolding; public website features have not been built.  
-**Plan progress:** 5 of 10 steps have work recorded; 5 steps remain. Steps 1–4 have unresolved inputs or approvals, and step 5 scaffolding is partial.
+**Overall status:** Frontend public-page and application-flow preview implemented; no live application service is connected.  
+**Plan progress:** 6 of 10 steps have work recorded; 4 steps remain. Event/content approvals are pending, step 5 backend setup is partial, and step 6 is a preview-only frontend pending API integration.
 
 ## Completed
 
@@ -13,7 +13,8 @@
 - Created [step-3-mvp-and-data-model.md](step-3-mvp-and-data-model.md), a proposed custom-application MVP, conceptual relational model, key constraints, and decisions awaiting approval.
 - Created [step-4-mobile-experience-design.md](step-4-mobile-experience-design.md), a mobile-first page structure, form/confirmation journey, FAQ and email-template outline, temporary design tokens, and approval checklist.
 - Added a project README and pushed the planning documents to `https://github.com/InstantWaves/project-2027`, branch `main`.
-- Began step 5 in a writable checkout at `project-2027/`: created the Vite React/TypeScript scaffold, installed npm dependencies, added a minimal PHP API shell and configuration/deployment placeholders.
+- Began step 5 in a writable checkout: created the Vite React/TypeScript scaffold, installed npm dependencies, and added a minimal PHP API shell and configuration/deployment placeholders.
+- Implemented step 6’s German landing-page and multi-step application preview with responsive styling, client-side checks, and a no-storage/no-send completion state.
 
 ## Still missing or awaiting confirmation
 
@@ -51,7 +52,7 @@
 | 3 | Define MVP and data model | **In progress:** proposal drafted; visitor flow, event settings, consent wording, and optional features need confirmation. |
 | 4 | Design and approve the mobile experience | **In progress:** experience/content specification drafted; brand assets, final facts, copy, and legal approvals pending. |
 | 5 | Set up the application and repository | **In progress:** writable checkout and frontend/API scaffolds created; PHP/Composer/MySQL unavailable locally, host compatibility pending. |
-| 6 | Build the public site and application flow | Not started. |
+| 6 | Build the public site and application flow | **In progress:** landing page and preview-only form built; backend submission, cross-group duplicate checks, and individual confirmation are pending. |
 | 7 | Build confirmations and selection administration | Not started. |
 | 8 | Add approved email, ticketing, and check-in | Not started. |
 | 9 | Prepare privacy-conscious reporting and data handling | Not started; depends on legal decisions. |
@@ -59,4 +60,4 @@
 
 ## Current scope boundary
 
-Only the starter scaffold and a non-sensitive health endpoint exist. No event website features, live hosting configuration, DNS, production email, or applicant-data processing have been created or changed. Coding began in step 5; step 6 is planned to implement the public landing page and application flow.
+The public page and form are frontend-only previews. No real application submission, database storage, confirmation mail, live hosting configuration, DNS, tracking, or applicant-data processing is active. The form must remain in preview mode until backend and legal approvals are complete.
