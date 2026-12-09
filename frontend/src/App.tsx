@@ -108,7 +108,10 @@ function PhotoCard({ src, alt, className, objectPosition = 'center' }: { src: st
 
 function App() {
   const [language, setLanguage] = useState<'en' | 'de'>(() => {
-    try { return window.localStorage.getItem('group-hangouts-language') === 'de' ? 'de' : 'en' } catch { return 'en' }
+    try {
+      const savedLanguage = window.localStorage.getItem('group-hangouts-language')
+      return savedLanguage === 'en' || savedLanguage === 'de' ? savedLanguage : 'de'
+    } catch { return 'de' }
   })
   const [form, setForm] = useState<ApplicationForm>(initialForm)
   const [step, setStep] = useState(0)
