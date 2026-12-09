@@ -247,10 +247,7 @@ function App() {
             <p className="hero-note">Kostenlos · Genau 3 Personen · Ab 18 · Auswahl statt Einlassgarantie</p>
           </div>
           <div className="hero-art" role="group" aria-label={language === 'en' ? 'Group Hangouts photo collage' : 'Group Hangouts Fotocollage'}>
-            <PhotoCard className="hero-friends-main" src="/images/group-hangouts-friends.jpeg" alt={language === 'en' ? 'Two friends posing together in a profile photo' : 'Zwei Freund:innen zusammen auf einem Profilfoto'} objectPosition="center" />
-            <PhotoCard className="hero-friends-crop crop-one" src="/images/group-profile-one.jpeg" alt={language === 'en' ? 'A friend smiling outdoors' : 'Eine Freund:in lächelt draußen'} />
-            <PhotoCard className="hero-friends-crop crop-two" src="/images/group-profile-two.jpeg" alt={language === 'en' ? 'A friend relaxing' : 'Eine Freund:in entspannt'} />
-            <PhotoCard className="hero-friends-crop crop-three" src="/images/group-profile-three.jpeg" alt={language === 'en' ? 'A friend at a party' : 'Eine Freund:in auf einer Party'} />
+            <PhotoCard className="hero-friends-main" src="/images/friends-laughing-together-over-phones.webp" alt={language === 'en' ? 'Three friends laughing together while looking at their phones' : 'Drei Freund:innen lachen zusammen und schauen auf ihre Handys'} objectPosition="center" />
             <img className="hero-product-shot" src="/images/tinder-group-hangouts-press-asset.png" alt={language === 'en' ? 'Official Tinder Group Hangouts app screenshot' : 'Offizieller Screenshot der Tinder Group Hangouts App'} loading="lazy" />
             <span className="hero-collage-label">HAMBURG · JAN 2027</span>
           </div>
