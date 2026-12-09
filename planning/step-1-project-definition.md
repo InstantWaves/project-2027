@@ -58,6 +58,6 @@ These are brief contents, not independently verified or approved facts.
 - Do not add personal-data fields beyond those in the supplied technical brief without approval.
 - Keep this project at planning stage until the conflicts above are resolved.
 
-## Next step
+## Progress
 
-Once the event identity and visitor journey are decided, step 2 can verify the hosting/domain and collect the approved brand and legal inputs against the selected scope.
+Step 1 records the user-confirmed Hamburg event identity. The visitor journey and final event details remain open. Step 2 readiness work is documented in [step-2-hosting-brand-legal-readiness.md](step-2-hosting-brand-legal-readiness.md).
