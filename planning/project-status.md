@@ -1,0 +1,59 @@
+# Project status — Hamburg Group Hangouts Comedy Night
+
+**Last updated:** 9 December 2026  
+**Overall status:** Planning only; website implementation has not started.  
+**Plan progress:** 2 of 10 steps have planning work recorded; 8 steps remain. Steps 1 and 2 still have unresolved inputs, so they are not fully signed off.
+
+## Completed
+
+- Reviewed the supplied landing-page briefing, technical brief, and Peak Season presentation.
+- Recorded the user's decision that this website is for the **Hamburg** event; the Köln show in the presentation is treated as separate.
+- Created [step-1-project-definition.md](step-1-project-definition.md), which consolidates the Hamburg brief and identifies conflicting or provisional details.
+- Created [step-2-hosting-brand-legal-readiness.md](step-2-hosting-brand-legal-readiness.md), which lists the hosting, domain, brand, legal, and approval checks needed.
+- Added a project README and pushed the planning documents to `https://github.com/InstantWaves/project-2027`, branch `main`.
+
+## Still missing or awaiting confirmation
+
+### Event and product decisions
+
+- Final event date/time and venue/address. The Hamburg brief says 29 January 2027 at 20:00, with Birdland preferred and Haus73 as an alternative; date and venue are not final.
+- Final capacity and allocation after venue selection.
+- Confirmed visitor journey: custom application and selection platform, Tinder Events ticketing, stage applications, or a defined combination.
+- Confirmed launch, application, selection, acceptance, and waitlist dates.
+- Decision on whether media uploads are needed at launch.
+
+### Hosting and operations
+
+- Selected SiteGround/one.com account and plan, with evidence of EU data region.
+- Verified PHP and MySQL versions/extensions, cron support, TLS, backups/recovery, and private upload storage capabilities.
+- Approved SMTP details, sending limits, and bounce/error handling.
+- Final domain, DNS owner, and staging/production hostnames.
+- Admin/staff roles, operational contact, backup owner, and data-request/deletion owner.
+- The current project workspace folder is not a functional Git checkout; its `.git` directory is empty/read-only. The changes were committed and pushed from a temporary clone. Future implementation should use a writable checkout of the GitHub repository.
+
+### Brand, legal, and approvals
+
+- Official Tinder brand guidelines, approved logos/colors/fonts, approved imagery, app link, and referenced mockup.
+- Named approvers for event details, design, copy, email templates, legal text, tracking, and launch.
+- Legal decision on controller/processor roles and any required processing agreement.
+- Final approved privacy notice, participation terms, consent wording, filming/image-release process, tracking/cookie behavior, retention schedule, and deletion/withdrawal process.
+- The brief's suggested deletion period of 30 days after campaign end is **not approved** and must not be treated as policy.
+
+## Ten-step plan
+
+| # | Step | Status |
+|---|---|---|
+| 1 | Resolve event and campaign details | **In progress:** Hamburg confirmed; date, venue, capacity, and visitor journey remain open. |
+| 2 | Confirm hosting, legal, and brand inputs | **In progress:** readiness checklist prepared; external verification and approvals pending. |
+| 3 | Define MVP and data model | Not started. |
+| 4 | Design and approve the mobile experience | Not started; depends on brand assets and approved content. |
+| 5 | Set up the application and repository | Not started; use a writable GitHub checkout. |
+| 6 | Build the public site and application flow | Not started. |
+| 7 | Build confirmations and selection administration | Not started. |
+| 8 | Add approved email, ticketing, and check-in | Not started. |
+| 9 | Prepare privacy-conscious reporting and data handling | Not started; depends on legal decisions. |
+| 10 | Verify and deploy | Not started; depends on host verification and approvals. |
+
+## Current scope boundary
+
+No website code, live hosting configuration, DNS, production email, or applicant-data processing has been created or changed. Continue with planning until the unresolved scope and external inputs are settled.
