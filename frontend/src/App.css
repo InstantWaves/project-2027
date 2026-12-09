@@ -131,22 +131,6 @@ h1, h2, h3 { font-family: var(--font-display); }
 .group-feature-flow p { margin: 0; color: #d0cbd0; font-size: 11px; line-height: 1.5; }
 .feature-copy > p.feature-footnote { margin-bottom: 16px; color: #c2d4d0; font-size: 10px; }
 .feature-link { display: inline-flex; gap: 12px; color: #ffb6c3; font-size: 12px; font-weight: 700; text-underline-offset: 3px; }
-.match-section { padding: clamp(68px, 9vw, 130px) 24px; color: var(--color-hangouts-paper); background: var(--color-hangouts-forest); }
-.match-inner { width: min(1200px, 100%); margin-inline: auto; display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; column-gap: clamp(35px, 7vw, 100px); row-gap: 22px; }
-.match-heading { grid-column: 1 / -1; }
-.match-heading .eyebrow { color: #ff9ea9; }
-.match-heading h2 { margin: 0; color: var(--color-hangouts-paper); font: italic 600 clamp(64px, 10vw, 132px)/.9 var(--font-editorial); letter-spacing: -.08em; }
-.match-composition { min-height: 570px; position: relative; grid-column: 1; grid-row: 2 / span 2; }
-.match-profile { width: 43%; height: 54%; border: 5px solid var(--color-hangouts-paper); border-radius: 12px; }
-.match-profile-left { left: 3%; top: 8%; transform: rotate(-8deg); }
-.match-profile-center { left: 28%; top: 2%; transform: rotate(1deg); }
-.match-profile-right { left: 52%; top: 10%; transform: rotate(8deg); }
-.match-product-shot { position: absolute; z-index: 4; width: 77%; height: auto; right: 2%; bottom: 4%; padding: 8px; border-radius: 15px; background: var(--color-hangouts-paper); transform: rotate(-4deg); box-shadow: 0 18px 34px rgba(0,0,0,.24); }
-.match-chat { position: absolute; z-index: 5; right: 0; bottom: 20%; width: min(88%, 500px); padding: 17px 22px; border-radius: 22px 22px 22px 5px; color: var(--color-hangouts-forest); background: var(--color-hangouts-paper); font-size: clamp(14px, 1.8vw, 19px); line-height: 1.35; box-shadow: 0 12px 25px rgba(0,0,0,.15); }
-.match-copy { grid-column: 2; grid-row: 2 / span 2; max-width: 430px; justify-self: center; }
-.match-copy p { margin: 0 0 26px; color: #d3e2dd; font-size: clamp(18px, 2vw, 23px); line-height: 1.5; }
-.match-cta { color: var(--color-hangouts-forest); background: var(--color-hangouts-paper); }
-.match-cta:hover { color: var(--color-hangouts-forest); background: #fff; }
 .application-section { padding: 105px 0; background: #eeebe7; }
 .application-wrap { display: grid; grid-template-columns: minmax(250px, .75fr) minmax(0, 1.25fr); gap: clamp(36px, 7vw, 94px); align-items: start; }
 .application-intro { position: sticky; top: 40px; }
@@ -256,10 +240,6 @@ input:focus, textarea:focus { border-color: var(--color-action-dark); outline: 2
   .night-out-photo { height: 500px; min-height: 320px; }
   .hero { width: 100%; padding-inline: 24px; }
   .feature-section.section-wrap { width: min(100% - 32px, 760px); grid-template-columns: 1fr; }
-  .match-inner { grid-template-columns: minmax(0, 1fr); }
-  .match-heading, .match-composition, .match-copy { grid-column: 1; grid-row: auto; }
-  .match-composition { width: min(100%, 620px); min-height: 530px; margin-inline: auto; }
-  .match-copy { width: min(100%, 620px); justify-self: center; }
   .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-brand { grid-column: 1 / -1; }
   .hero { min-height: 0; grid-template-columns: 1fr; padding: 52px 0 58px; }
@@ -310,12 +290,6 @@ input:focus, textarea:focus { border-color: var(--color-action-dark); outline: 2
   .crop-three { left: 56%; top: 41%; }
   .hero-product-shot { width: 72%; bottom: 1%; right: 0; }
   .hero-collage-label { top: 0; right: 0; font-size: 8px; }
-  .match-section { padding: 58px 18px 70px; }
-  .match-heading h2 { font-size: 68px; }
-  .match-composition { min-height: 430px; }
-  .match-profile { width: 42%; height: 49%; border-width: 4px; }
-  .match-product-shot { width: 84%; right: 0; bottom: 4%; }
-  .match-chat { bottom: 21%; width: 92%; padding: 14px 16px; font-size: 14px; }
   .header-cta { min-height: 37px; padding: 0 10px; font-size: 10px; gap: 6px; }
   .preview-banner { font-size: 9px; line-height: 1.35; }
   .hero { padding-top: 43px; }

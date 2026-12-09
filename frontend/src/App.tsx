@@ -19,7 +19,7 @@ const en: Record<string, string> = {
   'ZUSAMMEN':'TOGETHER','RAUS.':'OUT.','Ein Abend für Freund:innen, Comedy und echte Begegnungen in Hamburg.':'A night for friends, comedy and real-life connections in Hamburg.','Ein unabhängiges Eventkonzept · Markenfreigabe ausstehend.':'Independent event concept · brand approval pending.','EVENT':'EVENT','TINDER':'TINDER','SOCIAL':'SOCIAL','GET THE APP':'GET THE APP','TINDER™ ist eine Marke von Tinder LLC.':'TINDER™ is a trademark of Tinder LLC.','Eventkonzept · nicht von Tinder LLC betrieben.':'Event concept · not operated by Tinder LLC.',
   'Foto-Inspiration von':'Photo inspiration by','Eine Besucherin genießt einen Abend in einem warm beleuchteten Restaurant.':'A guest enjoying an evening out in a warmly lit restaurant.',
   'Erstellt eine Gruppe mit mindestens drei Personen, wählt Aktivität und Zeit und entdeckt andere Gruppen. Bei gegenseitigem Like startet euer Gruppenchat.':'Create a group of at least three, choose an activity and time, and discover other groups. A mutual like starts your group chat.',
-  'Es ist ein Match.':'It’s a Match.','Mit Group Hangouts könnt ihr gemeinsam mit euren Freund:innen neue Leute kennenlernen. Erst matchen, dann gemeinsam etwas erleben.':'With Group Hangouts, you and your friends can meet new people together. Match first, then make something happen.','„Kommt mit! Was: Comedy Night. Wann: 29. Januar.“':'“Come along! What: Comedy Night. When: January 29.”','Group Hangouts entdecken':'Discover Group Hangouts','Drei Freund:innen, eine Comedy Night.':'Three friends, one comedy night.','Das Tinder Group Hangouts App-Erlebnis.':'The Tinder Group Hangouts app experience.','Foto von drei Freund:innen':'Photo of three friends','Profilbild':'Profile photo',
+  'Drei Freund:innen, eine Comedy Night.':'Three friends, one comedy night.','Das Tinder Group Hangouts App-Erlebnis.':'The Tinder Group Hangouts app experience.','Foto von drei Freund:innen':'Photo of three friends','Profilbild':'Profile photo',
 }
 const de = Object.fromEntries(Object.entries(en).map(([german, english]) => [english, german]))
 function localizePage(language: 'en' | 'de') {
@@ -101,7 +101,6 @@ const consentItems: { key: ConsentKey; text: string }[] = [
 
 const stepNames = ['Eure Gruppe', 'Drei Personen', 'Prüfen & bestätigen']
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-const tinderAppUrl = 'https://open.tinder.com/9K8a/ddbsovjl'
 function PhotoCard({ src, alt, className, objectPosition = 'center' }: { src: string; alt: string; className: string; objectPosition?: string }) {
   return <figure className={`photo-card ${className}`}><img src={src} alt={alt} loading="lazy" style={{ objectPosition }} /></figure>
 }
@@ -325,26 +324,6 @@ function App() {
             </ol>
             <p className="feature-footnote">Jede Person entscheidet selbst, ob sie beitritt. Die Funktion ist in ausgewählten Märkten verfügbar; die Verfügbarkeit kann je nach Region variieren. Die Bewerbung für diese Comedy Night läuft separat über diese Website.</p>
             <a className="feature-link" href="https://www.help.tinder.com/hc/de/articles/46714669437453-Group-Hangouts" target="_blank" rel="noreferrer">Mehr zu Group Hangouts <span aria-hidden="true">↗</span></a>
-          </div>
-        </section>
-
-        <section className="match-section" aria-labelledby="match-title">
-          <div className="match-inner">
-            <div className="match-heading">
-              <p className="eyebrow">GROUP HANGOUTS · HAMBURG</p>
-              <h2 id="match-title">Es ist ein Match.</h2>
-            </div>
-            <div className="match-composition" role="group" aria-label={language === 'en' ? 'Illustrative group match collage' : 'Illustrative Group-Match-Collage'}>
-              <PhotoCard className="match-profile match-profile-left" src="/images/group-profile-one.jpeg" alt={language === 'en' ? 'Group profile photo: friend outdoors' : 'Gruppenprofilfoto: Freund:in draußen'} />
-              <PhotoCard className="match-profile match-profile-center" src="/images/group-profile-two.jpeg" alt={language === 'en' ? 'Group profile photo: friend relaxing' : 'Gruppenprofilfoto: Freund:in entspannt'} />
-              <PhotoCard className="match-profile match-profile-right" src="/images/group-profile-four.jpeg" alt={language === 'en' ? 'Group profile photo: friend smiling' : 'Gruppenprofilfoto: Freund:in lächelt'} />
-              <img className="match-product-shot" src="/images/tinder-group-hangouts-press-asset.png" alt={language === 'en' ? 'Illustrative Tinder Group Hangouts app screenshot' : 'Illustrativer Screenshot der Tinder Group Hangouts App'} loading="lazy" />
-              <div className="match-chat" aria-label={language === 'en' ? 'Suggested group chat message' : 'Vorgeschlagene Gruppenchat-Nachricht'}>„Kommt mit! Was: Comedy Night. Wann: 29. Januar.“</div>
-            </div>
-            <div className="match-copy">
-              <p>Mit Group Hangouts könnt ihr gemeinsam mit euren Freund:innen neue Leute kennenlernen. Erst matchen, dann gemeinsam etwas erleben.</p>
-              <a className="button match-cta" href={tinderAppUrl} target="_blank" rel="noreferrer">Group Hangouts entdecken <span aria-hidden="true">↗</span></a>
-            </div>
           </div>
         </section>
 
