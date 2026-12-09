@@ -170,7 +170,7 @@ function App() {
           <div className="hero-copy">
             <p className="eyebrow"><span className="eyebrow-line" /> EIN ABEND FÜR EURE CREW</p>
             <h1 id="hero-title">Group Hangouts<br /><span>Comedy Night</span></h1>
-            <p className="hero-claim">Das Beste an Tinder findet nicht auf Tinder statt.</p>
+            <p className="hero-claim">Eure Crew trifft andere. Comedy bringt euch ins Gespräch.</p>
             <div className="event-meta" aria-label="Vorläufige Veranstaltungsdaten">
               <span><strong>{eventConfig.date}</strong><small>{eventConfig.eventFactsConfirmed ? 'bestätigt' : 'geplant'}</small></span>
               <i aria-hidden="true" />
@@ -196,7 +196,7 @@ function App() {
           <div className="section-index">01 / DER ABEND</div>
           <div className="intro-content">
             <h2 id="intro-title">Euer Gruppenchat<br /><em>kommt raus.</em></h2>
-            <p className="intro-lead">Ein Comedy-Abend, bei dem der Host mit dem Publikum spielt. Spontane Geschichten aus dem Saal, Gruppen treffen Gruppen – und vielleicht wird aus „Wir müssen mal“ endlich ein gemeinsamer Abend.</p>
+            <p className="intro-lead">Der Group-Hangouts-Gedanke kommt live nach Hamburg: gemeinsam mit Freund:innen losziehen, zusammen lachen und andere Gruppen treffen. Comedy ist der Icebreaker für einen Abend, der sich mehr nach Ausgehen mit der Crew als nach einem klassischen Date anfühlt.</p>
             <div className="intro-foot"><span className="asterisk" aria-hidden="true">✳</span><p>Auf die Bühne? Nur wenn ihr wollt. Mitmachen ist freiwillig.</p></div>
           </div>
         </section>
@@ -225,8 +225,29 @@ function App() {
         </section>
 
         <section className="feature-section section-wrap" aria-labelledby="feature-title">
-          <div className="feature-mark" aria-hidden="true"><span>GH</span><i>✳</i></div>
-          <div className="feature-copy"><p className="eyebrow">05 / GROUP HANGOUTS</p><h2 id="feature-title">Zusammen planen.<br /><em>Zusammen los.</em></h2><p>Mit Group Hangouts könnt ihr als Freundesgruppe gemeinsam etwas unternehmen und andere Gruppen kennenlernen. Die freigegebene Produktbeschreibung und der App-Link werden vor Veröffentlichung ergänzt.</p><span className="link-pending">APP-LINK FOLGT <span aria-hidden="true">↗</span></span></div>
+          <figure className="feature-visual">
+            <img
+              src="/images/tinder-group-hangouts-press-asset.png"
+              alt="Vier Tinder Group Hangouts App-Ansichten: Freund:innen einladen, eine Aktivität planen, andere Gruppen entdecken und gemeinsam matchen."
+              loading="lazy"
+              width="600"
+              height="396"
+            />
+            <figcaption>Produktansichten: <a href="https://www.tinderpressroom.com/2026-09-30-Tinder-Launches-Group-Hangouts-A-New,-Low-Pressure-Way-to-Meet-Someone-New-With-Your-Friends" target="_blank" rel="noreferrer">Tinder Pressroom ↗</a></figcaption>
+          </figure>
+          <div className="feature-copy">
+            <p className="eyebrow">05 / GROUP HANGOUTS AUF TINDER</p>
+            <h2 id="feature-title">Erst als Crew matchen.<br /><em>Dann zusammen los.</em></h2>
+            <p>In der Tinder-Funktion erstellt ihr eine Gruppe mit mindestens drei Personen, legt eine Aktivität und Zeit fest und entdeckt Gruppen in der Kartenansicht. Wenn ihr euch gegenseitig liked, startet ein gemeinsamer Gruppenchat – für den Plan und den Schritt vom Chat ins echte Leben.</p>
+            <ol className="group-feature-flow">
+              <li><span>01</span><div><strong>Gruppe starten</strong><p>Du lädst mindestens zwei Freund:innen ein.</p></div></li>
+              <li><span>02</span><div><strong>Plan festlegen</strong><p>Ihr wählt eine Aktivität und einen Zeitpunkt.</p></div></li>
+              <li><span>03</span><div><strong>Andere Gruppen entdecken</strong><p>Ihr liked Gruppen, die euch interessieren.</p></div></li>
+              <li><span>04</span><div><strong>Gemeinsam matchen</strong><p>Bei gegenseitigem Like öffnet sich ein Gruppenchat.</p></div></li>
+            </ol>
+            <p className="feature-footnote">Jede Person entscheidet selbst, ob sie beitritt. Die Funktion ist in ausgewählten Märkten verfügbar; die Verfügbarkeit kann je nach Region variieren. Die Bewerbung für diese Comedy Night läuft separat über diese Website.</p>
+            <a className="feature-link" href="https://www.help.tinder.com/hc/de/articles/46714669437453-Group-Hangouts" target="_blank" rel="noreferrer">Mehr zu Group Hangouts <span aria-hidden="true">↗</span></a>
+          </div>
         </section>
 
         <section className="application-section" id="bewerbung" aria-labelledby="application-title">

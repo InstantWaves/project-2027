@@ -15,6 +15,7 @@
 - Added a project README and pushed the planning documents to `https://github.com/InstantWaves/project-2027`, branch `main`.
 - Began step 5 in a writable checkout: created the Vite React/TypeScript scaffold, installed npm dependencies, and added a minimal PHP API shell and configuration/deployment placeholders.
 - Implemented step 6’s German landing-page and multi-step application preview with responsive styling, client-side checks, and a no-storage/no-send completion state.
+- Updated the Group Hangouts feature section with Tinder's official product screenshots, a source credit, the documented app flow, and a clear separation between the in-app feature and this event's website application.
 - Added step 7's initial MySQL schema, single-use email confirmation endpoint, status-filtered organizer API, status-change audit records, and a documented bearer-token access gate. The secret is not provided and public intake remains closed.
 - Added step 8's ordered email-outbox/ticket migration, disabled-by-default ticket issuance for accepted and fully confirmed groups, encrypted ticket delivery payloads, and atomic one-time check-in endpoint. No actual mail sender or QR user interface is connected.
 - Added step 9's authenticated aggregate-only reporting route, a dry-run-first retention cleanup CLI requiring explicit policy approval to execute, and a data-handling checklist. No retention period or cleanup schedule has been assumed.
