@@ -4,6 +4,9 @@
 .wordmark-sub { display: block; margin-top: 5px; font-size: 8px; font-weight: 400; letter-spacing: .11em; color: var(--color-muted); }
 .desktop-nav { display: flex; gap: clamp(18px, 3vw, 44px); font-size: 13px; }
 .desktop-nav a { text-decoration: none; }
+.language-toggle { display: inline-flex; align-items: center; gap: 5px; color: var(--color-muted); font: 10px var(--font-mono); }
+.language-toggle button { padding: 6px 5px; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.language-toggle button[aria-pressed="true"] { color: var(--color-action-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .desktop-nav a:hover, .back-top:hover { color: var(--color-action-dark); }
 .button { min-height: 52px; border: 0; border-radius: 3px; padding: 0 23px; display: inline-flex; align-items: center; justify-content: center; gap: 17px; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .18s ease, background .18s ease; }
 .button:hover { transform: translateY(-2px); }
