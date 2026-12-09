@@ -12,12 +12,15 @@
   --color-border: #dedad6;
   --color-action: #ff1f2d;
   --color-action-dark: #d60821;
+  --color-hangouts-forest: #002825;
+  --color-hangouts-paper: #e7f0ed;
   --font-display: system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'DM Mono', ui-monospace, monospace;
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+html { --font-editorial: Georgia, 'Times New Roman', serif; }
 body { min-width: 320px; margin: 0; }
 button, input, textarea { font: inherit; }
 button, a, summary, input, textarea { -webkit-tap-highlight-color: transparent; }
