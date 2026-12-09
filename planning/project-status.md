@@ -1,8 +1,8 @@
 # Project status — Hamburg Group Hangouts Comedy Night
 
-**Last updated:** 9 December 2026  
-**Overall status:** Frontend preview and initial backend confirmation/organizer API foundations implemented; live intake remains disabled.
-**Plan progress:** 7 of 10 steps have work recorded; 3 steps remain. Event/content approvals are pending; step 7's code is unverified in a PHP/MySQL runtime and is not production-ready.
+**Last updated:** 9 December 2026
+**Overall status:** Frontend preview and backend foundations for applications, organizer operations, ticket queue, and check-in have been added; live intake and ticketing remain disabled.
+**Plan progress:** 8 of 10 steps have work recorded; 2 steps remain. Event/content approvals are pending; backend code is unverified in a PHP/MySQL runtime and is not production-ready.
 
 ## Completed
 
@@ -16,6 +16,7 @@
 - Began step 5 in a writable checkout: created the Vite React/TypeScript scaffold, installed npm dependencies, and added a minimal PHP API shell and configuration/deployment placeholders.
 - Implemented step 6’s German landing-page and multi-step application preview with responsive styling, client-side checks, and a no-storage/no-send completion state.
 - Added step 7's initial MySQL schema, single-use email confirmation endpoint, status-filtered organizer API, status-change audit records, and a documented bearer-token access gate. The secret is not provided and public intake remains closed.
+- Added step 8's ordered email-outbox/ticket migration, disabled-by-default ticket issuance for accepted and fully confirmed groups, encrypted ticket delivery payloads, and atomic one-time check-in endpoint. No actual mail sender or QR user interface is connected.
 
 ## Still missing or awaiting confirmation
 
@@ -55,14 +56,14 @@
 | 5 | Set up the application and repository | **In progress:** writable checkout and frontend/API scaffolds created; PHP/Composer/MySQL unavailable locally, host compatibility pending. |
 | 6 | Build the public site and application flow | **In progress:** landing page and preview-only form built; backend submission, cross-group duplicate checks, and individual confirmation are pending. |
 | 7 | Build confirmations and selection administration | **In progress:** schema and API foundation added; needs runtime verification, individual admin authentication/UI, token issuance, capacity rules, and CSV export. |
-| 8 | Add approved email, ticketing, and check-in | Not started. |
+| 8 | Add approved email, ticketing, and check-in | **In progress:** queue/ticket/check-in backend foundations added; needs approved templates and SMTP sender, QR presentation/scanner UI, and runtime verification. |
 | 9 | Prepare privacy-conscious reporting and data handling | Not started; depends on legal decisions. |
 | 10 | Verify and deploy | Not started; depends on host verification and approvals. |
 
 ## Current scope boundary
 
-The public page and form are frontend-only previews. No real application submission, database storage, confirmation mail, live hosting configuration, DNS, tracking, or applicant-data processing is active. The form must remain in preview mode until backend and legal approvals are complete. Step 7 code has not been run: PHP, Composer, and MySQL are unavailable in the current environment. Do not deploy or treat the bearer-token gate as a finished organizer login.
+The public page and form are frontend-only previews. No real application submission, database storage, confirmation mail, live hosting configuration, DNS, tracking, or applicant-data processing is active. The form must remain in preview mode until backend and legal approvals are complete. Backend code and migrations have not been run: PHP, Composer, and MySQL are unavailable in the current environment. Do not deploy or treat the bearer-token gate as a finished organizer login.
 
 ## Step tracking
 
-**Steps with implementation/planning work: 7 of 10. Remaining: 3.** Step 7 still has uncompleted items listed above; step 8 adds approved email/ticketing/check-in, step 9 covers reporting and data handling, and step 10 verifies and deploys.
+**Steps with implementation/planning work: 8 of 10. Remaining: 2.** Steps 7 and 8 remain in progress as noted above; step 9 covers reporting and data handling, and step 10 verifies and deploys.
