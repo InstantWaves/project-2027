@@ -15,6 +15,10 @@ const en: Record<string, string> = {
   'Ich bin mindestens 18 und bringe am Abend einen Ausweis mit.':'I am at least 18 and will bring ID on the night.','Ich akzeptiere die Teilnahmebedingungen und weiß, dass die Bewerbung keinen Einlass garantiert.':'I accept the terms and understand that applying does not guarantee entry.','Ich habe die Datenschutzhinweise gelesen.':'I have read the privacy notice.','Ich bin einverstanden, dass am Abend gefilmt wird und Tinder die Aufnahmen auf seinen Kanälen nutzt.':'I agree to filming at the event and to Tinder using the footage on its channels.','Der Host darf unsere Story auf der Bühne vorlesen, auf Wunsch ohne Namen.':'The host may read our story on stage, without names if we prefer.','Group Hangouts Comedy Night – Startseite':'Group Hangouts Comedy Night – Home','Vier Tinder Group Hangouts App-Ansichten: Freund:innen einladen, eine Aktivität planen, andere Gruppen entdecken und gemeinsam matchen.':'Four Tinder Group Hangouts app screens: invite friends, plan an activity, discover other groups and match together.','Vorschau':'Preview',
   'language-label':'Choose language',
   '29. Januar 2027':'January 29, 2027','20:00 Uhr':'8:00 PM','Location folgt':'Venue to be announced','HAMBURG · JANUAR 2027':'HAMBURG · JANUARY 2027',
+  'HAMBURG · COMEDY · GOOD COMPANY':'HAMBURG · COMEDY · GOOD COMPANY','ZUSAMMEN RAUS.':'OUT TOGETHER.','Ein Abend, der sich leicht anfühlt.':'A night that feels easy.','Gute Leute, gute Geschichten und ein Anlass, endlich gemeinsam auszugehen.':'Good people, great stories and a reason to finally go out together.','COMEDY NIGHT · HAMBURG':'COMEDY NIGHT · HAMBURG','Foto-Inspiration von ColdApproach: ein möglicher Look für einen Abend in der Stadt.':'Photo inspiration by ColdApproach: one way a night out in the city might look.','Foto: ColdApproach':'Photo: ColdApproach','Group Hangouts öffnen':'Explore Group Hangouts','EURE CREW, EUER ABEND':'YOUR CREW, YOUR NIGHT','Drei Freund:innen. Ein gemeinsamer Abend.':'Three friends. One night out.','Tinder Group Hangouts':'Tinder Group Hangouts','Events entdecken':'Discover events','Über Tinder':'About Tinder','Hilfe & Sicherheit':'Help & safety','Instagram':'Instagram','TikTok':'TikTok','Datenschutz':'Privacy','Nutzungsbedingungen':'Terms of service','App herunterladen':'Get the app','Ein Konzept für die Group Hangouts Comedy Night in Hamburg.':'A concept page for the Group Hangouts Comedy Night in Hamburg.','TINDER ist eine Marke von Tinder LLC.':'TINDER is a trademark of Tinder LLC.','Symbolik für Comedy, Freund:innen und echtes Zusammenkommen.':'A little icon language for comedy, friends and getting together in real life.',
+  'ZUSAMMEN':'TOGETHER','RAUS.':'OUT.','Ein Abend für Freund:innen, Comedy und echte Begegnungen in Hamburg.':'A night for friends, comedy and real-life connections in Hamburg.','Ein unabhängiges Eventkonzept · Markenfreigabe ausstehend.':'Independent event concept · brand approval pending.','EVENT':'EVENT','TINDER':'TINDER','SOCIAL':'SOCIAL','GET THE APP':'GET THE APP','TINDER™ ist eine Marke von Tinder LLC.':'TINDER™ is a trademark of Tinder LLC.','Eventkonzept · nicht von Tinder LLC betrieben.':'Event concept · not operated by Tinder LLC.',
+  'Foto-Inspiration von':'Photo inspiration by','Eine Besucherin genießt einen Abend in einem warm beleuchteten Restaurant.':'A guest enjoying an evening out in a warmly lit restaurant.',
+  'Erstellt eine Gruppe mit mindestens drei Personen, wählt Aktivität und Zeit und entdeckt andere Gruppen. Bei gegenseitigem Like startet euer Gruppenchat.':'Create a group of at least three, choose an activity and time, and discover other groups. A mutual like starts your group chat.',
 }
 const de = Object.fromEntries(Object.entries(en).map(([german, english]) => [english, german]))
 function localizePage(language: 'en' | 'de') {
@@ -202,6 +206,7 @@ function App() {
         <a className="wordmark" href="#top" aria-label="Group Hangouts Comedy Night – Startseite">
           <span>GROUP HANGOUTS<span className="wordmark-sub">COMEDY NIGHT · HAMBURG</span></span>
         </a>
+        <a className="tinder-header-logo" href="https://tinder.com/about#tinder-features" aria-label="Tinder — About Tinder"><img src="/images/tinder-logo-red.png" alt="TINDER" /></a>
         <nav className="desktop-nav" aria-label="Hauptnavigation">
           <a href="#abend">Der Abend</a>
           <a href="#ablauf">Ablauf</a>
@@ -247,11 +252,27 @@ function App() {
           <div className="hero-bottomline"><span>HAMBURG · JANUAR 2027</span><span>LAUT LACHEN. ZUSAMMEN KOMMEN.</span></div>
         </section>
 
+        <section className="night-out section-wrap" aria-labelledby="night-out-title">
+          <div className="night-out-copy">
+            <p className="eyebrow"><span className="eyebrow-line" /> HAMBURG · COMEDY · GOOD COMPANY</p>
+            <h2 id="night-out-title">ZUSAMMEN<br /><em>RAUS.</em></h2>
+            <p>Gute Leute, gute Geschichten und ein Anlass, endlich gemeinsam auszugehen.</p>
+            <div className="event-symbols" aria-label="Symbolik für Comedy, Freund:innen und echtes Zusammenkommen.">
+              <span><b aria-hidden="true">✳</b> Comedy</span><span><b aria-hidden="true">♡</b> Crew</span><span><b aria-hidden="true">⌖</b> Hamburg</span>
+            </div>
+          </div>
+          <figure className="night-out-photo">
+            <img src="/images/date-proof-35.jpg" alt="Eine Besucherin genießt einen Abend in einem warm beleuchteten Restaurant." width="640" height="932" loading="lazy" />
+            <figcaption>Foto-Inspiration von <a href="https://coldapproach.io/" target="_blank" rel="noreferrer">ColdApproach</a></figcaption>
+            <span className="photo-stamp" aria-hidden="true">GROUP<br />HANGOUTS<br />✳ HAMBURG</span>
+          </figure>
+        </section>
+
         <section className="intro-section section-wrap" id="abend" aria-labelledby="intro-title">
           <div className="section-index">01 / DER ABEND</div>
           <div className="intro-content">
             <h2 id="intro-title">Euer Gruppenchat<br /><em>kommt raus.</em></h2>
-            <p className="intro-lead">Der Group-Hangouts-Gedanke kommt live nach Hamburg: gemeinsam mit Freund:innen losziehen, zusammen lachen und andere Gruppen treffen. Comedy ist der Icebreaker für einen Abend, der sich mehr nach Ausgehen mit der Crew als nach einem klassischen Date anfühlt.</p>
+            <p className="intro-lead">Gemeinsam losziehen, zusammen lachen und andere Gruppen treffen. Comedy ist der Icebreaker für einen Abend mit eurer Crew.</p>
             <div className="intro-foot"><span className="asterisk" aria-hidden="true">✳</span><p>Auf die Bühne? Nur wenn ihr wollt. Mitmachen ist freiwillig.</p></div>
           </div>
         </section>
@@ -293,7 +314,7 @@ function App() {
           <div className="feature-copy">
             <p className="eyebrow">05 / GROUP HANGOUTS AUF TINDER</p>
             <h2 id="feature-title">Erst als Crew matchen.<br /><em>Dann zusammen los.</em></h2>
-            <p>In der Tinder-Funktion erstellt ihr eine Gruppe mit mindestens drei Personen, legt eine Aktivität und Zeit fest und entdeckt Gruppen in der Kartenansicht. Wenn ihr euch gegenseitig liked, startet ein gemeinsamer Gruppenchat – für den Plan und den Schritt vom Chat ins echte Leben.</p>
+            <p>Erstellt eine Gruppe mit mindestens drei Personen, wählt Aktivität und Zeit und entdeckt andere Gruppen. Bei gegenseitigem Like startet euer Gruppenchat.</p>
             <ol className="group-feature-flow">
               <li><span>01</span><div><strong>Gruppe starten</strong><p>Du lädst mindestens zwei Freund:innen ein.</p></div></li>
               <li><span>02</span><div><strong>Plan festlegen</strong><p>Ihr wählt eine Aktivität und einen Zeitpunkt.</p></div></li>
@@ -402,8 +423,15 @@ function App() {
       </main>
 
       <footer className="site-footer" id="footer">
-        <div className="footer-main"><a className="wordmark footer-wordmark" href="#top"><span>GROUP HANGOUTS<span className="wordmark-sub">COMEDY NIGHT · HAMBURG</span></span></a><p>Das Beste an Tinder findet nicht auf Tinder statt.</p><a className="back-top" href="#top">Zurück nach oben ↑</a></div>
-        <div className="footer-bottom"><span>© 2027 · EVENTDETAILS VORLÄUFIG</span><div><span>Impressum · folgt</span><span>Datenschutz · folgt</span><span>Teilnahmebedingungen · folgen</span></div></div>
+        <div className="footer-columns">
+          <div className="footer-brand"><a href="#top" aria-label="Zurück nach oben"><img className="footer-flame" src="/images/tinder-flame.png" alt="" /><span>Ein unabhängiges Eventkonzept · Markenfreigabe ausstehend.</span></a><p>Ein Abend für Freund:innen, Comedy und echte Begegnungen in Hamburg.</p><small>Eventkonzept · nicht von Tinder LLC betrieben.</small></div>
+          <div className="footer-link-column"><h3>Event</h3><a href="#abend">Der Abend</a><a href="#ablauf">Ablauf</a><a href="#fragen">FAQ</a><a href="#bewerbung">Bewerbung</a></div>
+          <div className="footer-link-column"><h3>Tinder</h3><a href="https://tinder.com/about#tinder-features" target="_blank" rel="noreferrer">Über Tinder</a><a href="https://events.tinder.com/en/events/" target="_blank" rel="noreferrer">Events entdecken</a><a href="https://www.help.tinder.com/hc/de/articles/46714669437453-Group-Hangouts" target="_blank" rel="noreferrer">Group Hangouts</a><a href="https://www.help.tinder.com/" target="_blank" rel="noreferrer">Hilfe & Sicherheit</a></div>
+          <div className="footer-link-column"><h3>Social</h3><a href="https://www.instagram.com/tinder/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.tiktok.com/@tinder" target="_blank" rel="noreferrer">TikTok</a><a href="https://www.tinder.com/privacy" target="_blank" rel="noreferrer">Datenschutz</a><a href="https://www.tinder.com/terms" target="_blank" rel="noreferrer">Nutzungsbedingungen</a></div>
+          <div className="footer-link-column"><h3>App herunterladen</h3><a href="https://apps.apple.com/app/tinder-dating-app-chat-date/id547702041" target="_blank" rel="noreferrer">App Store</a><a href="https://play.google.com/store/apps/details?id=com.tinder" target="_blank" rel="noreferrer">Google Play</a><a className="back-top" href="#top">Zurück nach oben ↑</a></div>
+        </div>
+        <a className="tinder-wordmark-bottom" href="https://tinder.com/about#tinder-features" target="_blank" rel="noreferrer" aria-label="Tinder website"><img src="/images/tinder-logo-red.png" alt="TINDER" /></a>
+        <div className="footer-bottom"><span>© 2027 · EVENTDETAILS VORLÄUFIG</span><span>TINDER™ ist eine Marke von Tinder LLC.</span></div>
       </footer>
     </>
   )

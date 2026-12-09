@@ -10,8 +10,8 @@
   --color-ink: #19171b;
   --color-muted: #746f73;
   --color-border: #dedad6;
-  --color-action: #d84a61; /* temporary placeholder; replace with approved Tinder token */
-  --color-action-dark: #a92c46;
+  --color-action: #ff1f2d;
+  --color-action-dark: #d60821;
   --font-display: system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'DM Mono', ui-monospace, monospace;
 }

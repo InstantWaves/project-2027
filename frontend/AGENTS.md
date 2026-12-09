@@ -7,3 +7,5 @@
 - Use the existing language toggle and translation resources; do not duplicate page markup or rely on browser auto-translation.
 - Preserve entered form data when the visitor changes language. Set the document `lang` attribute and localized metadata to the active language.
 - Before completing a content change, check both language versions and verify the production build.
+- Keep all added captions, labels, footer links, image alt text, and brand notes translated in both English and German.
+- Preserve visible source credits for third-party and official brand imagery; the Tinder branding remains subject to approval before launch.

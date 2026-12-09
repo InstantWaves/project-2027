@@ -8,6 +8,8 @@
 .language-toggle button { padding: 6px 5px; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .language-toggle button[aria-pressed="true"] { color: var(--color-action-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .desktop-nav a:hover, .back-top:hover { color: var(--color-action-dark); }
+.tinder-header-logo { display: inline-flex; width: 106px; align-items: center; }
+.tinder-header-logo img { display: block; width: 100%; height: auto; }
 .button { min-height: 52px; border: 0; border-radius: 3px; padding: 0 23px; display: inline-flex; align-items: center; justify-content: center; gap: 17px; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .18s ease, background .18s ease; }
 .button:hover { transform: translateY(-2px); }
 .button-primary { color: #fff; background: var(--color-action); }
@@ -44,6 +46,20 @@ h1, h2, h3 { font-family: var(--font-display); }
 .art-caption { position: absolute; z-index: 2; left: 50%; bottom: 36px; width: 80%; transform: translateX(-50%); display: flex; justify-content: space-between; font: 10px var(--font-mono); letter-spacing: .1em; }
 .art-star { position: absolute; top: 170px; left: 11%; font-size: 43px; color: #fff; }
 .hero-bottomline { position: absolute; left: 0; right: 0; bottom: 15px; display: flex; justify-content: space-between; font: 9px var(--font-mono); letter-spacing: .1em; color: var(--color-muted); }
+.night-out { min-height: 590px; margin-block: 36px 100px; padding: clamp(30px, 6vw, 78px); display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(30px, 7vw, 95px); overflow: hidden; color: #fff; background: #690014; }
+.night-out-copy .eyebrow { color: #ff9ea9; }
+.night-out-copy h2 { margin: 0 0 23px; font-size: clamp(68px, 10vw, 128px); line-height: .78; letter-spacing: -.09em; }
+.night-out-copy h2 em { color: #ff2838; font-style: normal; }
+.night-out-copy > p:not(.eyebrow) { max-width: 390px; margin-bottom: 30px; color: #ffe5e8; font-size: 19px; line-height: 1.45; }
+.event-symbols { display: flex; flex-wrap: wrap; gap: 9px; }
+.event-symbols span { min-height: 40px; padding: 6px 12px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; font-size: 12px; }
+.event-symbols b { color: #ff3344; font-size: 19px; }
+.night-out-photo { height: min(58vw, 500px); min-height: 370px; position: relative; margin: 0; transform: rotate(1.5deg); }
+.night-out-photo::before { content: ''; position: absolute; inset: 14px -14px -14px 14px; border: 1px solid rgba(255,255,255,.5); }
+.night-out-photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 43%; }
+.night-out-photo figcaption { position: absolute; left: 0; bottom: 0; padding: 11px 14px; color: #fff; background: rgba(25,0,6,.76); font-size: 12px; }
+.night-out-photo figcaption a { font-weight: 700; }
+.photo-stamp { position: absolute; top: 18px; right: -25px; width: 104px; height: 104px; display: grid; place-content: center; border-radius: 50%; color: #1c0005; background: #ff4050; text-align: center; transform: rotate(8deg); font: 700 10px/1.35 var(--font-mono); }
 .intro-section { padding: 116px 0 120px; display: grid; grid-template-columns: 1fr 2fr; gap: 30px; }
 .section-index { font: 10px var(--font-mono); letter-spacing: .12em; color: var(--color-muted); }
 .intro-content { max-width: 780px; }
@@ -189,10 +205,28 @@ input:focus, textarea:focus { border-color: var(--color-action-dark); outline: 2
 .back-top { color: #fff; font-size: 11px; text-decoration: none; }
 .footer-bottom { padding-top: 17px; display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid rgba(255,255,255,.2); color: #bcb6bc; font: 8px var(--font-mono); letter-spacing: .06em; }
 .footer-bottom > div { display: flex; gap: 20px; }
+.site-footer { padding: 46px clamp(22px, 5.2vw, 84px) 20px; color: #fff; background: #690014; overflow: hidden; }
+.footer-columns { display: grid; grid-template-columns: minmax(210px, 1.1fr) repeat(4, minmax(120px, .7fr)); gap: clamp(25px, 5vw, 72px); padding-bottom: 48px; }
+.footer-brand > a { display: flex; align-items: center; gap: 14px; color: #fff; font-size: 12px; text-decoration: none; }
+.footer-flame { width: 21px; height: 28px; object-fit: contain; }
+.footer-brand p { max-width: 280px; margin: 30px 0 12px; color: #f5dfe2; font-size: 13px; line-height: 1.5; }
+.footer-brand small { color: #e7c7cd; font-size: 11px; line-height: 1.5; }
+.footer-link-column { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.footer-link-column h3 { margin: 3px 0 1px; color: #fff; font-size: 15px; }
+.footer-link-column a { color: #f5dfe2; font-size: 13px; text-decoration: none; }
+.footer-link-column a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.tinder-wordmark-bottom { display: block; width: 100%; margin: 0 auto; line-height: 0; }
+.tinder-wordmark-bottom img { width: 100%; max-height: 30vw; display: block; object-fit: contain; object-position: left bottom; }
+.footer-bottom { margin-top: 21px; padding-top: 14px; display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid rgba(255,255,255,.23); color: #e2c3c9; font: 10px var(--font-mono); letter-spacing: .03em; }
 
 @media (max-width: 800px) {
   .site-header { height: 66px; }
   .desktop-nav { display: none; }
+  .tinder-header-logo { display: none; }
+  .night-out { min-height: 0; margin-block: 12px 75px; padding: 32px; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .night-out-photo { height: 500px; min-height: 320px; }
+  .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-brand { grid-column: 1 / -1; }
   .hero { min-height: 0; grid-template-columns: 1fr; padding: 52px 0 58px; }
   .hero-copy { padding-bottom: 0; }
   .hero h1 { font-size: clamp(50px, 12vw, 78px); }
@@ -227,6 +261,11 @@ input:focus, textarea:focus { border-color: var(--color-action-dark); outline: 2
   .site-header { padding-inline: 18px; gap: 8px; }
   .wordmark { font-size: 10px; }
   .wordmark-sub { font-size: 7px; }
+  .night-out { margin-block: 0 64px; padding: 26px 20px 34px; grid-template-columns: 1fr; }
+  .night-out-copy h2 { font-size: 82px; }
+  .night-out-copy > p:not(.eyebrow) { font-size: 16px; }
+  .night-out-photo { width: 90%; height: 460px; min-height: 0; justify-self: center; }
+  .photo-stamp { width: 86px; height: 86px; right: -17px; font-size: 8px; }
   .header-cta { min-height: 37px; padding: 0 10px; font-size: 10px; gap: 6px; }
   .preview-banner { font-size: 9px; line-height: 1.35; }
   .hero { padding-top: 43px; }
@@ -270,4 +309,8 @@ input:focus, textarea:focus { border-color: var(--color-action-dark); outline: 2
   .back-top { margin-left: auto; }
   .footer-bottom { flex-direction: column; }
   .footer-bottom > div { flex-wrap: wrap; gap: 8px 16px; }
+  .footer-columns { gap: 30px 18px; }
+  .footer-link-column { gap: 11px; }
+  .footer-link-column a { font-size: 12px; }
+  .tinder-wordmark-bottom img { max-height: 35vw; }
 }
