@@ -1,13 +1,5 @@
-# PHP API scaffold
+# Backend API
 
-This is a standalone PHP API entry point, separate from the Vite frontend. It currently has one non-sensitive route, `GET /api/health`, and does not access MySQL, SMTP, or personal data.
+See [src/README.md](src/README.md) for routes, configuration, migration instructions, and operating limits. The backend is an implementation foundation only: PHP/MySQL runtime verification, individual admin accounts, application submission, confirmation-token issuance, and outbound email are still missing. Public application intake, email sending, and ticket issuance remain disabled by default.
 
-PHP and Composer are not installed in the current development environment. The production PHP version/extensions and shared-host routing behavior must be confirmed before selecting package versions or deploying. PHPMailer, a QR-code package, API routes, authentication, and database access are not implemented yet.
-
-After installing a compatible PHP runtime, run the local server from the repository root:
-
-```sh
-php -S 127.0.0.1:8080 backend/router.php
-```
-
-Do not place uploads or secrets in `backend/public/`.
+The API health route only confirms PHP can respond. It does not check database or service readiness. Never put secrets in `backend/public/` or commit a filled-in `.env` file.

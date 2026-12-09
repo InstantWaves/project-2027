@@ -1,21 +1,12 @@
 # project-2027
 
-Planning and application project for the Hamburg Group Hangouts Comedy Night.
+Hamburg Group Hangouts Comedy Night landing-page and application-platform project.
 
-## Project status
+## Current state
 
-A German-language landing page and multi-step application preview are implemented in the React frontend. The preview does not save or send applicant data. The event flow, date/venue/capacity, brand assets, legal wording, hosting compatibility, and data-retention decisions remain subject to confirmation.
+The React site is a German-language preview with a local-only application flow. It does not submit or store real applications. PHP API and MySQL schema foundations exist for confirmations, organizer status changes, aggregate reporting, ticket queues, check-in, and retention; those backend paths are not runtime-verified and several supporting flows are incomplete. Do not collect real applicant data or deploy this as a live application service yet.
 
-## Repository layout
-
-- `planning/` — project decisions, specifications, and open items.
-- `frontend/` — React + TypeScript app built with Vite.
-- `backend/` — standalone PHP REST API scaffold.
-- `database/migrations/` — planned MySQL schema migrations.
-- `deployment/` — hosting/release notes, pending provider verification.
-- `docs/` — local development and operations notes.
-
-## Frontend development
+## Check the website locally
 
 Requirements: Node.js 20.19+ (or 22.12+) and npm. From `frontend/`:
 
@@ -24,26 +15,31 @@ npm install
 npm run dev
 ```
 
-The page currently uses temporary neutral styling, provisional event details, and placeholder host/venue artwork. The form performs client-side preview validation only and explicitly does not submit personal data.
+Open the local address printed by Vite (normally `http://localhost:5173`). The application form is preview-only; use fictional information. To create and view a production-style frontend build:
 
-## Backend development
+```sh
+npm run build
+npm run preview
+```
 
-PHP, Composer, and MySQL are not installed in the current development environment. The target host's PHP/MySQL versions and extensions are also unverified. When PHP is available, start the local API shell from the repository root with:
+`npm run build` was run successfully in this checkout on 9 December 2026. It runs TypeScript project checks and builds static frontend assets into `frontend/dist/`.
+
+## Backend status
+
+PHP 8.1+, PDO MySQL, and a compatible MySQL server are required. They are unavailable in the current development environment. The API server can be started from the repository root when PHP is installed:
 
 ```sh
 php -S 127.0.0.1:8080 backend/router.php
 ```
 
-The PHP shell exposes only `GET /api/health`; it does not yet accept applications, connect to MySQL, or send email.
+Then check the process-only health route at `http://127.0.0.1:8080/api/health`. It does not prove that the database, mail, tickets, or organizer authentication are ready. Apply migrations 001 and 002 only to an approved development database after verifying host compatibility. See [backend/src/README.md](backend/src/README.md) and [planning/step-10-verification-and-launch.md](planning/step-10-verification-and-launch.md).
 
-## Configuration and secrets
+## Repository map
 
-`backend/.env.example` and `frontend/.env.example` contain non-secret examples. Keep real credentials out of Git. Variables prefixed with `VITE_` are delivered to browser code and must never contain secrets.
+- `frontend/` — React + TypeScript + Vite site preview.
+- `backend/` — PHP API foundation and guarded retention command.
+- `database/migrations/` — ordered MySQL schema migrations.
+- `planning/` — project requirements, open decisions, and readiness.
+- `deployment/` — host and release gates.
 
-## Remaining launch gates
-
-- Confirm the Hamburg visitor journey, event details, venue, capacity, and schedule.
-- Verify approved EU hosting, PHP/MySQL runtime, SMTP limits, cron, backup, and private storage capabilities.
-- Obtain approved Tinder brand assets, page/email copy, and legal text/consent decisions.
-- Implement the API, database persistence, participant confirmations, admin operations, email, tickets, and check-in.
-- Keep the form in preview mode until the data flow, approvals, and operational controls are ready.
+Keep real secrets, applicant data, exports, and private media out of Git. Never put secrets in `VITE_*` variables; they are public browser code.

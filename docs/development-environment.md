@@ -21,10 +21,10 @@ PHP and Composer are not installed locally. Once PHP is available, from the repo
 php -S 127.0.0.1:8080 backend/router.php
 ```
 
-The API shell currently returns a minimal response from `GET /api/health`. PHP version/extensions and package requirements must be matched to the approved shared-host plan before adding Composer dependencies.
+The API now includes unverified confirmation, organizer, reporting, ticket, and check-in foundations. `GET /api/health` is process-only and does not check MySQL. Check runtime compatibility and review configuration before using any protected route. Public intake and outbound email remain disabled.
 
 ## Database
 
-MySQL is not installed locally. The database server version and production host have not been verified. Migration tooling and schema execution are deferred until those are known.
+MySQL is not installed locally. The database server version and production host have not been verified. Review and apply migrations 001 and 002 only on a compatible, disposable development database first; there is no migration runner or rollback tooling.
 
 Never commit `.env` files, credentials, applicant records, email exports, or private media. `VITE_*` values are bundled into browser code and must not contain secrets.

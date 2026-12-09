@@ -1,8 +1,8 @@
 # Project status — Hamburg Group Hangouts Comedy Night
 
 **Last updated:** 9 December 2026
-**Overall status:** Frontend preview and backend foundations for applications, organizer operations, ticket queue, check-in, aggregate reporting, and retention controls have been added; live intake and ticketing remain disabled.
-**Plan progress:** 9 of 10 steps have work recorded; 1 step remains. Event/content and data-handling approvals are pending; backend code is unverified in a PHP/MySQL runtime and is not production-ready.
+**Overall status:** Local frontend build passes; backend foundations and launch checklist are documented. This remains a prototype; live intake, email, ticketing, and production deployment are not ready.
+**Plan progress:** All 10 steps have been addressed; 1 launch milestone remains open. Event, legal, data-handling, and hosting approvals are pending; backend code is unverified in a PHP/MySQL runtime.
 
 ## Completed
 
@@ -18,6 +18,7 @@
 - Added step 7's initial MySQL schema, single-use email confirmation endpoint, status-filtered organizer API, status-change audit records, and a documented bearer-token access gate. The secret is not provided and public intake remains closed.
 - Added step 8's ordered email-outbox/ticket migration, disabled-by-default ticket issuance for accepted and fully confirmed groups, encrypted ticket delivery payloads, and atomic one-time check-in endpoint. No actual mail sender or QR user interface is connected.
 - Added step 9's authenticated aggregate-only reporting route, a dry-run-first retention cleanup CLI requiring explicit policy approval to execute, and a data-handling checklist. No retention period or cleanup schedule has been assumed.
+- Step 10: ran the frontend TypeScript/Vite production build successfully, refreshed local run/check instructions, and documented the remaining staging and launch gates. No deployment was performed.
 
 ## Still missing or awaiting confirmation
 
@@ -59,7 +60,7 @@
 | 7 | Build confirmations and selection administration | **In progress:** schema and API foundation added; needs runtime verification, individual admin authentication/UI, token issuance, capacity rules, and CSV export. |
 | 8 | Add approved email, ticketing, and check-in | **In progress:** queue/ticket/check-in backend foundations added; needs approved templates and SMTP sender, QR presentation/scanner UI, and runtime verification. |
 | 9 | Prepare privacy-conscious reporting and data handling | **In progress:** aggregate reporting and guarded retention cleanup added; requires legal/data-owner policy, rights-request workflow, and runtime verification. |
-| 10 | Verify and deploy | Not started; depends on host verification and approvals. |
+| 10 | Verify and deploy | **In progress:** frontend build verified locally; backend/staging checks and deployment await runtime, host, event, brand, and legal approvals. |
 
 ## Current scope boundary
 
@@ -67,4 +68,4 @@ The public page and form are frontend-only previews. No real application submiss
 
 ## Step tracking
 
-**Steps with implementation/planning work: 9 of 10. Remaining: 1.** Steps 7–9 remain in progress as noted above; step 10 verifies and deploys after host and approval gates are met.
+**Steps addressed: 10 of 10. Remaining launch milestone: 1.** Step 10 is still open until the release gates in [step-10-verification-and-launch.md](step-10-verification-and-launch.md) are met.

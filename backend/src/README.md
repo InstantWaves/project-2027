@@ -30,4 +30,4 @@ Apply `database/migrations/002_email_tickets.sql` after migration 001. Ticket is
 
 ## Migration
 
-Apply `database/migrations/001_initial_schema.sql` only after confirming the target MySQL version and reviewing the schema with the data owner. It contains no production defaults or applicant data. No migration runner is included yet.
+Apply `database/migrations/001_initial_schema.sql` and then `database/migrations/002_email_tickets.sql` only after confirming the target MySQL version and reviewing the schema with the data owner. They contain no production defaults or applicant data. No migration runner is included yet.
