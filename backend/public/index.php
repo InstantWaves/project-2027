@@ -52,6 +52,23 @@ if (str_starts_with((string) $path, '/api/admin/')) {
         jsonResponse(200, ['applications' => $query->fetchAll()]);
     }
 
+    if ($method === 'GET' && $path === '/api/admin/reporting/summary') {
+        $statusCounts = $pdo->query('SELECT status, COUNT(*) AS application_count FROM group_applications GROUP BY status ORDER BY status')->fetchAll();
+        $participants = $pdo->query('SELECT COUNT(*) AS total, SUM(email_confirmed_at IS NOT NULL) AS confirmed FROM participants')->fetch();
+        $tickets = $pdo->query("SELECT COUNT(*) AS issued, SUM(status = 'active') AS active, SUM(status = 'cancelled') AS cancelled, SUM(status = 'checked_in') AS checked_in FROM tickets")->fetch();
+        jsonResponse(200, [
+            'generated_at_utc' => gmdate('Y-m-d\\TH:i:s\\Z'),
+            'applications_by_status' => $statusCounts,
+            'participants' => ['total' => (int) ($participants['total'] ?? 0), 'email_confirmed' => (int) ($participants['confirmed'] ?? 0)],
+            'tickets' => [
+                'issued' => (int) ($tickets['issued'] ?? 0),
+                'active' => (int) ($tickets['active'] ?? 0),
+                'cancelled' => (int) ($tickets['cancelled'] ?? 0),
+                'checked_in' => (int) ($tickets['checked_in'] ?? 0),
+            ],
+        ]);
+    }
+
     if ($method === 'PATCH' && preg_match('~^/api/admin/applications/(\d+)/status$~', (string) $path, $match)) {
         $body = readJsonBody();
         $status = $body['status'] ?? '';

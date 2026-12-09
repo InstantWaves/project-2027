@@ -1,8 +1,8 @@
 # Project status — Hamburg Group Hangouts Comedy Night
 
 **Last updated:** 9 December 2026
-**Overall status:** Frontend preview and backend foundations for applications, organizer operations, ticket queue, and check-in have been added; live intake and ticketing remain disabled.
-**Plan progress:** 8 of 10 steps have work recorded; 2 steps remain. Event/content approvals are pending; backend code is unverified in a PHP/MySQL runtime and is not production-ready.
+**Overall status:** Frontend preview and backend foundations for applications, organizer operations, ticket queue, check-in, aggregate reporting, and retention controls have been added; live intake and ticketing remain disabled.
+**Plan progress:** 9 of 10 steps have work recorded; 1 step remains. Event/content and data-handling approvals are pending; backend code is unverified in a PHP/MySQL runtime and is not production-ready.
 
 ## Completed
 
@@ -17,6 +17,7 @@
 - Implemented step 6’s German landing-page and multi-step application preview with responsive styling, client-side checks, and a no-storage/no-send completion state.
 - Added step 7's initial MySQL schema, single-use email confirmation endpoint, status-filtered organizer API, status-change audit records, and a documented bearer-token access gate. The secret is not provided and public intake remains closed.
 - Added step 8's ordered email-outbox/ticket migration, disabled-by-default ticket issuance for accepted and fully confirmed groups, encrypted ticket delivery payloads, and atomic one-time check-in endpoint. No actual mail sender or QR user interface is connected.
+- Added step 9's authenticated aggregate-only reporting route, a dry-run-first retention cleanup CLI requiring explicit policy approval to execute, and a data-handling checklist. No retention period or cleanup schedule has been assumed.
 
 ## Still missing or awaiting confirmation
 
@@ -57,7 +58,7 @@
 | 6 | Build the public site and application flow | **In progress:** landing page and preview-only form built; backend submission, cross-group duplicate checks, and individual confirmation are pending. |
 | 7 | Build confirmations and selection administration | **In progress:** schema and API foundation added; needs runtime verification, individual admin authentication/UI, token issuance, capacity rules, and CSV export. |
 | 8 | Add approved email, ticketing, and check-in | **In progress:** queue/ticket/check-in backend foundations added; needs approved templates and SMTP sender, QR presentation/scanner UI, and runtime verification. |
-| 9 | Prepare privacy-conscious reporting and data handling | Not started; depends on legal decisions. |
+| 9 | Prepare privacy-conscious reporting and data handling | **In progress:** aggregate reporting and guarded retention cleanup added; requires legal/data-owner policy, rights-request workflow, and runtime verification. |
 | 10 | Verify and deploy | Not started; depends on host verification and approvals. |
 
 ## Current scope boundary
@@ -66,4 +67,4 @@ The public page and form are frontend-only previews. No real application submiss
 
 ## Step tracking
 
-**Steps with implementation/planning work: 8 of 10. Remaining: 2.** Steps 7 and 8 remain in progress as noted above; step 9 covers reporting and data handling, and step 10 verifies and deploys.
+**Steps with implementation/planning work: 9 of 10. Remaining: 1.** Steps 7–9 remain in progress as noted above; step 10 verifies and deploys after host and approval gates are met.
