@@ -24,6 +24,18 @@ npm run preview
 
 `npm run build` was run successfully in this checkout on 9 December 2026. It runs TypeScript project checks and builds static frontend assets into `frontend/dist/`.
 
+## Publish a viewable preview with GitHub Pages
+
+The repository includes a GitHub Actions workflow that builds and publishes the frontend when changes are pushed to `main`. To enable it once:
+
+1. Open [the repository's Pages settings](https://github.com/InstantWaves/project-2027/settings/pages).
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Open the **Actions** tab and wait for **Deploy frontend to GitHub Pages** to finish successfully.
+
+The public preview address will be [https://instantwaves.github.io/project-2027/](https://instantwaves.github.io/project-2027/). GitHub may take a few minutes to publish the first deployment. Future pushes to `main` publish updates automatically.
+
+This link hosts the frontend preview only. The application form does not store or send submissions, and the backend is not deployed.
+
 ## Backend status
 
 PHP 8.1+, PDO MySQL, and a compatible MySQL server are required. They are unavailable in the current development environment. The API server can be started from the repository root when PHP is installed:

@@ -101,6 +101,7 @@ const consentItems: { key: ConsentKey; text: string }[] = [
 
 const stepNames = ['Eure Gruppe', 'Drei Personen', 'Prüfen & bestätigen']
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path}`
 function PhotoCard({ src, alt, className, objectPosition = 'center' }: { src: string; alt: string; className: string; objectPosition?: string }) {
   return <figure className={`photo-card ${className}`}><img src={src} alt={alt} loading="lazy" style={{ objectPosition }} /></figure>
 }
@@ -210,7 +211,7 @@ function App() {
         <a className="wordmark" href="#top" aria-label="Group Hangouts Comedy Night – Startseite">
           <span>GROUP HANGOUTS<span className="wordmark-sub">COMEDY NIGHT · HAMBURG</span></span>
         </a>
-        <a className="tinder-header-logo" href="https://tinder.com/about#tinder-features" aria-label="Tinder — About Tinder"><img src="/images/tinder-logo-red.png" alt="TINDER" /></a>
+        <a className="tinder-header-logo" href="https://tinder.com/about#tinder-features" aria-label="Tinder — About Tinder"><img src={publicAsset('images/tinder-logo-red.png')} alt="TINDER" /></a>
         <nav className="desktop-nav" aria-label="Hauptnavigation">
           <a href="#abend">Der Abend</a>
           <a href="#ablauf">Ablauf</a>
@@ -246,8 +247,8 @@ function App() {
             <p className="hero-note">Kostenlos · Genau 3 Personen · Ab 18 · Auswahl statt Einlassgarantie</p>
           </div>
           <div className="hero-art" role="group" aria-label={language === 'en' ? 'Group Hangouts photo collage' : 'Group Hangouts Fotocollage'}>
-            <PhotoCard className="hero-friends-main" src="/images/friends-laughing-together-over-phones.webp" alt={language === 'en' ? 'Three friends laughing together while looking at their phones' : 'Drei Freund:innen lachen zusammen und schauen auf ihre Handys'} objectPosition="center" />
-            <img className="hero-product-shot" src="/images/tinder-group-hangouts-press-asset.png" alt={language === 'en' ? 'Official Tinder Group Hangouts app screenshot' : 'Offizieller Screenshot der Tinder Group Hangouts App'} loading="lazy" />
+            <PhotoCard className="hero-friends-main" src={publicAsset('images/friends-laughing-together-over-phones.webp')} alt={language === 'en' ? 'Three friends laughing together while looking at their phones' : 'Drei Freund:innen lachen zusammen und schauen auf ihre Handys'} objectPosition="center" />
+            <img className="hero-product-shot" src={publicAsset('images/tinder-group-hangouts-press-asset.png')} alt={language === 'en' ? 'Official Tinder Group Hangouts app screenshot' : 'Offizieller Screenshot der Tinder Group Hangouts App'} loading="lazy" />
             <span className="hero-collage-label">HAMBURG · JAN 2027</span>
           </div>
           <div className="hero-bottomline"><span>HAMBURG · JANUAR 2027</span><span>LAUT LACHEN. ZUSAMMEN KOMMEN.</span></div>
@@ -263,7 +264,7 @@ function App() {
             </div>
           </div>
           <figure className="night-out-photo">
-            <img src="/images/date-proof-35.jpg" alt="Eine Besucherin genießt einen Abend in einem warm beleuchteten Restaurant." width="640" height="932" loading="lazy" />
+            <img src={publicAsset('images/date-proof-35.jpg')} alt="Eine Besucherin genießt einen Abend in einem warm beleuchteten Restaurant." width="640" height="932" loading="lazy" />
             <figcaption>Foto-Inspiration von <a href="https://coldapproach.io/" target="_blank" rel="noreferrer">ColdApproach</a></figcaption>
             <span className="photo-stamp" aria-hidden="true">GROUP<br />HANGOUTS<br />✳ HAMBURG</span>
           </figure>
@@ -304,7 +305,7 @@ function App() {
         <section className="feature-section section-wrap" aria-labelledby="feature-title">
           <figure className="feature-visual">
             <img
-              src="/images/tinder-group-hangouts-press-asset.png"
+              src={publicAsset('images/tinder-group-hangouts-press-asset.png')}
               alt="Vier Tinder Group Hangouts App-Ansichten: Freund:innen einladen, eine Aktivität planen, andere Gruppen entdecken und gemeinsam matchen."
               loading="lazy"
               width="600"
@@ -425,13 +426,13 @@ function App() {
 
       <footer className="site-footer" id="footer">
         <div className="footer-columns">
-          <div className="footer-brand"><a href="#top" aria-label="Zurück nach oben"><img className="footer-flame" src="/images/tinder-flame.png" alt="" /><span>Ein unabhängiges Eventkonzept · Markenfreigabe ausstehend.</span></a><p>Ein Abend für Freund:innen, Comedy und echte Begegnungen in Hamburg.</p><small>Eventkonzept · nicht von Tinder LLC betrieben.</small></div>
+          <div className="footer-brand"><a href="#top" aria-label="Zurück nach oben"><img className="footer-flame" src={publicAsset('images/tinder-flame.png')} alt="" /><span>Ein unabhängiges Eventkonzept · Markenfreigabe ausstehend.</span></a><p>Ein Abend für Freund:innen, Comedy und echte Begegnungen in Hamburg.</p><small>Eventkonzept · nicht von Tinder LLC betrieben.</small></div>
           <div className="footer-link-column"><h3>Event</h3><a href="#abend">Der Abend</a><a href="#ablauf">Ablauf</a><a href="#fragen">FAQ</a><a href="#bewerbung">Bewerbung</a></div>
           <div className="footer-link-column"><h3>Tinder</h3><a href="https://tinder.com/about#tinder-features" target="_blank" rel="noreferrer">Über Tinder</a><a href="https://events.tinder.com/en/events/" target="_blank" rel="noreferrer">Events entdecken</a><a href="https://www.help.tinder.com/hc/de/articles/46714669437453-Group-Hangouts" target="_blank" rel="noreferrer">Group Hangouts</a><a href="https://www.help.tinder.com/" target="_blank" rel="noreferrer">Hilfe & Sicherheit</a></div>
           <div className="footer-link-column"><h3>Social</h3><a href="https://www.instagram.com/tinder/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.tiktok.com/@tinder" target="_blank" rel="noreferrer">TikTok</a><a href="https://www.tinder.com/privacy" target="_blank" rel="noreferrer">Datenschutz</a><a href="https://www.tinder.com/terms" target="_blank" rel="noreferrer">Nutzungsbedingungen</a></div>
           <div className="footer-link-column"><h3>App herunterladen</h3><a href="https://apps.apple.com/app/tinder-dating-app-chat-date/id547702041" target="_blank" rel="noreferrer">App Store</a><a href="https://play.google.com/store/apps/details?id=com.tinder" target="_blank" rel="noreferrer">Google Play</a><a className="back-top" href="#top">Zurück nach oben ↑</a></div>
         </div>
-        <a className="tinder-wordmark-bottom" href="https://tinder.com/about#tinder-features" target="_blank" rel="noreferrer" aria-label="Tinder website"><img src="/images/tinder-logo-red.png" alt="TINDER" /></a>
+        <a className="tinder-wordmark-bottom" href="https://tinder.com/about#tinder-features" target="_blank" rel="noreferrer" aria-label="Tinder website"><img src={publicAsset('images/tinder-logo-red.png')} alt="TINDER" /></a>
         <div className="footer-bottom"><span>© 2027 · EVENTDETAILS VORLÄUFIG</span><span>TINDER™ ist eine Marke von Tinder LLC.</span></div>
       </footer>
     </>
