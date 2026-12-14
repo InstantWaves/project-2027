@@ -1,5 +1,6 @@
 #root { width: 100%; margin: 0 auto; overflow: clip; }
 .site-header { height: 78px; padding: 0 clamp(20px, 5vw, 76px); display: flex; align-items: center; justify-content: space-between; gap: 24px; background: var(--color-paper); border-bottom: 8px solid #ff4458; }
+.free-event-banner { width: 100%; padding: 11px 20px; color: #fff; background: #ff4458; font: 700 11px var(--font-mono); letter-spacing: .16em; text-align: center; }
 .wordmark { display: inline-flex; align-items: center; text-decoration: none; font: 700 12px/1.1 var(--font-mono); letter-spacing: .03em; }
 .wordmark-sub { display: block; margin-top: 5px; font-size: 8px; font-weight: 400; letter-spacing: .11em; color: var(--color-muted); }
 .desktop-nav { display: flex; gap: clamp(18px, 3vw, 44px); font-size: 13px; }
@@ -351,3 +352,77 @@ input:focus, textarea:focus { border-color: var(--color-action-dark); outline: 2
 .invite-message p:last-child, .ticket-note p { margin: 0; color: #4e484c; font-size: 13px; line-height: 1.65; }
 .application-flow-card hr { margin: 28px 0; border: 0; border-top: 1px solid #dedad6; }
 .ticket-note strong { display: block; margin-bottom: 8px; font-size: 14px; }
+
+.preview-form { display: grid; gap: 10px; }
+.preview-form .field-label { margin-top: 9px; }
+.preview-form .button { margin-top: 10px; }
+.preview-form .button:disabled { opacity: .58; cursor: not-allowed; transform: none; }
+.private-form-note, .confirm-note { margin: 20px 0 0; color: #635b60; font-size: 11px; line-height: 1.55; }
+.confirm-page { min-height: 100vh; padding: 28px 20px 70px; color: #fbf6f2; background: #140f17; }
+.confirm-toolbar { width: min(720px, 100%); margin: 0 auto 34px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font: 10px var(--font-mono); letter-spacing: .12em; }
+.confirm-toolbar .language-toggle { color: #fbf6f2; }
+.confirm-card { width: min(600px, 100%); margin: 0 auto; padding: clamp(24px, 6vw, 48px); color: #19171b; background: #fbf6f2; border-top: 8px solid #ff4458; }
+.confirm-card h1 { margin: 0 0 16px; font: 600 clamp(38px, 7vw, 58px)/.98 var(--font-editorial); letter-spacing: -.05em; }
+.confirm-card > p:not(.eyebrow) { color: #5f5a5e; font-size: 14px; line-height: 1.6; }
+.confirm-consent { margin: 14px 0; padding: 15px 0; display: grid; grid-template-columns: 20px 1fr; gap: 11px; align-items: start; border-top: 1px solid #dedad6; border-bottom: 1px solid #dedad6; font-size: 12px; line-height: 1.55; }
+.confirm-consent input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: #ff4458; }
+.confirm-card .confirm-note { margin-bottom: 0; }
+
+.application-cta-section { padding-block: 74px; }
+.application-cta-card { max-width: 900px; padding: clamp(30px, 7vw, 78px); color: #fbf6f2; background: #171019; }
+.application-cta-card .eyebrow { color: #ff9aa8; }
+.application-cta-card h2 { max-width: 750px; margin: 0 0 18px; font: 600 clamp(48px, 8vw, 88px)/.92 var(--font-editorial); letter-spacing: -.055em; }
+.application-cta-card h2 em { color: #ff7889; }
+.application-cta-card > p:not(.eyebrow) { max-width: 500px; margin: 0 0 28px; color: #e6d9dc; line-height: 1.65; }
+.application-page { min-height: 100vh; padding: 0 0 80px; color: #fbf6f2; background: #140f17; }
+.application-page-header { width: min(1200px, calc(100% - 48px)); min-height: 82px; margin: auto; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,.16); }
+.application-page-header .wordmark { color: #fbf6f2; }
+.application-page-header .language-toggle { color: #fbf6f2; }
+.application-page-content { width: min(960px, calc(100% - 40px)); margin: 0 auto; }
+.application-back-link { display: inline-block; margin: 26px 0 38px; color: #f5b5bf; font: 10px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+.application-form-heading { max-width: 680px; margin: 0 auto 34px; text-align: center; }
+.application-form-heading .eyebrow { color: #ff9aa8; }
+.application-form-heading h1 { margin: 18px 0; font: 600 clamp(58px, 9vw, 100px)/.88 var(--font-editorial); letter-spacing: -.06em; }
+.application-form-heading h1 em { color: #ff7889; }
+.application-form-heading > p:not(.eyebrow) { max-width: 540px; margin: 0 auto; color: #e6d9dc; font-size: 15px; line-height: 1.65; }
+.application-page-details { margin: 24px auto 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.application-page-details span { padding: 8px 12px; border: 1px solid rgba(255,255,255,.2); color: #fbf6f2; font: 9px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.jotform-panel { min-height: 560px; overflow: hidden; background: #fbf6f2; border-top: 6px solid #ff4458; box-shadow: 0 24px 70px rgba(0,0,0,.24); }
+.jotform-panel #jotform-mount { min-height: 560px; }
+.jotform-panel iframe { width: 100% !important; min-height: 720px; border: 0; }
+.application-page-footnote { max-width: 620px; margin: 20px auto 0; color: #c9bcc1; font-size: 12px; line-height: 1.6; text-align: center; }
+@media (max-width: 600px) { .application-page-header { width: calc(100% - 32px); min-height: 72px; }.application-page-content { width: calc(100% - 28px); }.application-back-link { margin: 20px 0 30px; }.jotform-panel, .jotform-panel #jotform-mount { min-height: 480px; }.jotform-panel iframe { min-height: 780px; } }
+
+.hero-comedian-photo { width: 100%; height: clamp(440px, 49vw, 660px); position: relative; justify-self: stretch; margin: 0; overflow: hidden; background: #28151a; }
+.hero-comedian-photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 34%; }
+.hero-comedian-photo::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(20, 7, 11, .38)); pointer-events: none; }
+.hero-comedian-photo figcaption { position: absolute; z-index: 1; right: 12px; bottom: 12px; padding: 8px 11px; color: #fff; background: rgba(25, 0, 6, .76); font-size: 11px; }
+.hero-comedian-photo figcaption a { color: inherit; font-weight: 700; }
+.hero h1 { font-size: clamp(58px, 7vw, 98px); }
+.hero-claim a { color: #ffb6c3; font-weight: 700; text-underline-offset: 3px; }
+@media (max-width: 800px) { .hero-comedian-photo { height: min(105vw, 540px); } }
+
+/* Show Bruno's complete source image as a full-width hero banner. */
+.hero { min-height: 0; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 0 54px; }
+.hero-comedian-photo { grid-column: 1; grid-row: 1; width: 100%; height: auto; max-height: none; overflow: visible; background: transparent; }
+.hero-comedian-photo img { width: 100%; height: auto; max-height: min(68vh, 760px); object-fit: contain; object-position: center; }
+.hero-comedian-photo::after { display: none; }
+.hero-comedian-photo figcaption { position: static; width: 100%; padding: 9px clamp(20px, 5vw, 72px); color: #e9cbd0; background: transparent; text-align: right; }
+.hero-copy { grid-column: 1; grid-row: 2; width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding: 36px 0 28px; }
+@media (max-width: 800px) {
+  .hero { padding: 0 0 54px; }
+  .hero-comedian-photo img { max-height: none; }
+  .hero-copy { width: calc(100% - 36px); padding: 30px 0 24px; }
+}
+
+/* Hero copy and supporting group photo sit side by side below Bruno's full banner. */
+.hero { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.hero-copy { grid-column: 1; grid-row: 2; width: min(100%, 560px); margin: 0; justify-self: center; }
+.hero-comedian-photo { grid-column: 1 / -1; grid-row: 1; }
+.hero-friends-photo { grid-column: 2; grid-row: 2; align-self: center; width: min(100%, 600px); margin: 0 auto; }
+.hero-friends-photo img { display: block; width: 100%; height: auto; max-height: 490px; object-fit: contain; }
+@media (max-width: 800px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-copy { grid-column: 1; grid-row: 2; width: calc(100% - 36px); }
+  .hero-friends-photo { grid-column: 1; grid-row: 3; width: min(100% - 36px, 600px); }
+}
