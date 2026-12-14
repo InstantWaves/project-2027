@@ -10,10 +10,10 @@
   --color-ink: #19171b;
   --color-muted: #746f73;
   --color-border: #dedad6;
-  --color-action: #ff1f2d;
-  --color-action-dark: #d60821;
-  --color-hangouts-forest: #002825;
-  --color-hangouts-paper: #e7f0ed;
+  --color-action: #ff4458;
+  --color-action-dark: #c51f3a;
+  --color-hangouts-forest: #140f17;
+  --color-hangouts-paper: #fbf6f2;
   --font-display: system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'DM Mono', ui-monospace, monospace;
 }
