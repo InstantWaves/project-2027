@@ -77,11 +77,11 @@ const isApplicationPage = window.location.pathname.replace(/\/$/, '') === '/appl
 const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path}`
 
 function App() {
-  const language = 'en' as const
+  const language = 'de' as const
 
   useLayoutEffect(() => {
     document.documentElement.lang = language
-    document.title = isConfirmPage ? 'Confirm your place · Group Hangouts Comedy Night' : isApplicationPage ? 'Register your team · Group Hangouts Comedy Night' : 'Group Hangouts Comedy Night · Hamburg'
+    document.title = isConfirmPage ? 'Teilnahme bestätigen · Group Hangouts Comedy Night' : isApplicationPage ? 'Team anmelden · Group Hangouts Comedy Night' : 'Group Hangouts Comedy Night · Hamburg'
     let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]')
     if (isConfirmPage || isApplicationPage) {
       if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.appendChild(robots) }
@@ -89,9 +89,9 @@ function App() {
     } else robots?.remove()
     const description = document.querySelector('meta[name="description"]')
     description?.setAttribute('content', isConfirmPage
-      ? 'Confirm your participation in the Group Hangouts Comedy Night.'
-      : isApplicationPage ? 'Register your team for the Group Hangouts Comedy Night in Hamburg.'
-      : 'A live speed dating comedy show in Hamburg with lead comedian Bruno Banarby. Apply as a group.')
+      ? 'Bestätige deine Teilnahme an der Group Hangouts Comedy Night.'
+      : isApplicationPage ? 'Meldet euer Team für die Group Hangouts Comedy Night in Hamburg an.'
+      : 'Live Speed Dating Comedy in Hamburg mit Lead Comedian Bruno Banarby. Bewerbt euch als Gruppe.')
     try { window.localStorage.setItem('grouphangoutslanguage', language) } catch { /* storage can be disabled */ }
     localizePage(language)
   }, [language, isConfirmPage])
@@ -105,22 +105,22 @@ function App() {
         <a className="wordmark" href="#top" aria-label="Group Hangouts Comedy Night Startseite">
           <span>GROUP HANGOUTS<span className="wordmark-sub">COMEDY NIGHT · HAMBURG</span></span>
         </a>
-        <a className="tinder-header-logo" href="https://tinder.com/about#tinder-features" aria-label="Tinder About Tinder"><img src={publicAsset('images/tinder-logo-red.png')} alt="TINDER" /></a>
+        <a className="tinder-header-logo" href="https://tinder.com/about#tinder-features" aria-label="Über Tinder"><img src={publicAsset('images/tinder-logo-red.png')} alt="TINDER" /></a>
         <nav className="desktop-nav" aria-label="Hauptnavigation">
-          <a href="#abend">Der Abend</a>
+          <a href="#top">Die Show</a>
           <a href="#ablauf">Ablauf</a>
           <a href="#fragen">FAQ</a>
         </nav>
-        <a className="button button-small header-cta" href="/application-form">{language === 'en' ? 'Register your team' : 'Team anmelden'} <span aria-hidden="true">↗</span></a>
+        <a className="button button-small header-cta" href="/application-form">Mit Freund:innen anmelden <span aria-hidden="true">↗</span></a>
       </header>
 
       <main id="top">
-        <div className="free-event-banner">FREE EVENT</div>
+        <div className="free-event-banner">Dating mit Humor</div>
         <section className="hero section-wrap" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="eyebrow"><span className="eyebrow-line" /> LIVE SPEED DATING COMEDY SHOW</p>
-            <h1 id="hero-title">Laugh. Meet.<br /><span>Go live.</span></h1>
-            <p className="hero-claim">Live speed dating comedy with lead comedian <a href="https://bruno-banarby.de/" target="_blank" rel="noreferrer">Bruno Banarby</a>, bring your group and meet someone new.</p>
+            <p className="eyebrow"><span className="eyebrow-line" /> LIVE SPEEDDATING-COMEDY</p>
+            <h1 id="hero-title">Lachen. Treffen.<br /><span>Live dabei.</span></h1>
+            <p className="hero-claim">Ein Live-Speed-Dating-Comedyabend mit Comedian <a href="https://bruno-banarby.de/" target="_blank" rel="noreferrer">Bruno Banarby</a>. Bringt eure Gruppe mit und lernt neue Leute kennen.</p>
             <div className="event-meta" aria-label="Vorläufige Veranstaltungsdaten">
               <span><strong>{eventConfig.date}</strong><small>{eventConfig.eventFactsConfirmed ? 'bestätigt' : 'geplant'}</small></span>
               <i aria-hidden="true" />
@@ -128,39 +128,18 @@ function App() {
               <i aria-hidden="true" />
               <span><strong>{eventConfig.city}</strong><small>{eventConfig.venueLabel}</small></span>
             </div>
-            <a className="button button-primary hero-cta" href="/application-form">{language === 'en' ? 'Register your team' : 'Team anmelden'} <span aria-hidden="true">↗</span></a>
             <p className="hero-note">Kostenlos · Gruppen ab 3 Personen · Ab 18 · Auswahl statt Einlassgarantie</p>
           </div>
           <figure className="hero-friends-photo">
-            <img src={publicAsset('images/friends-laughing-together-over-phones.webp')} alt={language === 'en' ? 'Friends laughing together while looking at their phones' : 'Freund:innen lachen zusammen und schauen auf ihre Handys'} loading="lazy" />
+            <img src={publicAsset('images/friends-laughing-together-over-phones.webp')} alt="Freund:innen lachen zusammen und schauen auf ihre Handys" loading="lazy" />
           </figure>
           <figure className="hero-comedian-photo">
-            <img src="https://bruno-banarby.de/assets/whatsapp-image-2026-11-13-at-18-03-41.jpeg" alt="Bruno Banarby, lead comedian for the live speed dating comedy show" fetchPriority="high" />
+            <img src="https://bruno-banarby.de/assets/whatsapp-image-2026-11-13-at-18-03-41.jpeg" alt="Bruno Banarby, Comedian der Live-Speed-Dating-Show" fetchPriority="high" />
             <figcaption>Temporäres Headerfoto · <a href="https://bruno-banarby.de/" target="_blank" rel="noreferrer">Bruno Banarby</a></figcaption>
           </figure>
           <div className="hero-bottomline"><span>HAMBURG · JANUAR 2027</span><span>LAUT LACHEN. ZUSAMMEN KOMMEN.</span></div>
         </section>
 
-
-        <section className="application-section application-cta-section" id="bewerbung" aria-labelledby="application-title">
-          <div className="section-wrap application-cta-card"><p className="eyebrow">06 / {language === 'en' ? 'YOUR APPLICATION' : 'EURE BEWERBUNG'}</p><h2 id="application-title">{language === 'en' ? 'Bring your crew.' : 'Bringt eure Crew.'}<br /><em>{language === 'en' ? 'We’ll bring the laughs.' : 'Wir bringen die Lacher.'}</em></h2><p>{language === 'en' ? 'One person registers the team. Your friends confirm their places separately.' : 'Eine Person meldet das Team an. Eure Freund:innen bestätigen ihre Plätze separat.'}</p><a className="button button-primary" href="/application-form">{language === 'en' ? 'Register your team' : 'Team anmelden'} <span aria-hidden="true">↗</span></a></div>
-        </section>
-
-        <section className="night-out section-wrap" id="abend" aria-labelledby="night-out-title">
-          <div className="night-out-copy">
-            <p className="eyebrow"><span className="eyebrow-line" /> HAMBURG · COMEDY · GOOD COMPANY</p>
-            <h2 id="night-out-title">ZUSAMMEN<br /><em>RAUS.</em></h2>
-            <p>Gute Leute, gute Geschichten und ein Anlass, endlich gemeinsam auszugehen.</p>
-            <div className="event-symbols" aria-label="Symbolik für Comedy, Freund:innen und echtes Zusammenkommen.">
-              <span><b aria-hidden="true">✳</b> Comedy</span><span><b aria-hidden="true">♡</b> Crew</span><span><b aria-hidden="true">⌖</b> Hamburg</span>
-            </div>
-          </div>
-          <figure className="night-out-photo">
-            <img src={publicAsset('images/date-proof-35.jpg')} alt="Eine Besucherin genießt einen Abend in einem warm beleuchteten Restaurant." width="640" height="932" loading="lazy" />
-            <figcaption>Foto Inspiration von <a href="https://coldapproach.io/" target="_blank" rel="noreferrer">ColdApproach</a></figcaption>
-            <span className="photo-stamp" aria-hidden="true">GROUP<br />HANGOUTS<br />✳ HAMBURG</span>
-          </figure>
-        </section>
 
         <section className="steps-section section-wrap" id="ablauf" aria-labelledby="steps-title">
           <div className="section-heading">
@@ -170,7 +149,7 @@ function App() {
           <div className="steps-grid">
             <article className="step-card"><span className="step-number">01</span><div className="step-graphic graphic-people" aria-hidden="true"><b>●</b><b>●</b><b>●</b></div><h3>Gruppe bewerben</h3><p>Eine Person trägt eure Gruppe ein. Gruppen ab drei Personen, alle mindestens 18.</p></article>
             <article className="step-card"><span className="step-number">02</span><div className="step-graphic graphic-check" aria-hidden="true"><span>✓</span><span>✓</span><span>✓</span></div><h3>Alle bestätigen</h3><p>Alle weiteren Personen bestätigen ihre Teilnahme über den direkten Link mit ihrem Namen und ihrer Email. Das muss innerhalb von 48 Stunden passieren.</p></article>
-            <article className="step-card"><span className="step-number">03</span><div className="step-graphic graphic-date" aria-hidden="true"><span>22</span><small>JAN</small></div><h3>{language === 'en' ? 'Come with your crew' : 'Kommt mit eurer Crew'}</h3><p>If selected, come and have some laughs and meet new people.</p></article>
+            <article className="step-card"><span className="step-number">03</span><div className="step-graphic graphic-date" aria-hidden="true"><span>22</span><small>JAN</small></div><h3>Kommt mit eurem Freundeskreis</h3><p>Wenn ihr ausgewählt werdet, kommt vorbei, lacht zusammen und lernt neue Leute kennen.</p></article>
           </div>
         </section>
 
@@ -195,37 +174,28 @@ function App() {
               <li><span>03</span><div><strong>Andere Gruppen entdecken</strong><p>Ihr liked Gruppen, die euch interessieren.</p></div></li>
               <li><span>04</span><div><strong>Gemeinsam matchen</strong><p>Bei gegenseitigem Like öffnet sich ein Gruppenchat.</p></div></li>
             </ol>
-            <p className="feature-footnote">Jede Person entscheidet selbst, ob sie beitritt. Die Funktion ist in ausgewählten Märkten verfügbar; die Verfügbarkeit kann je nach Region variieren. Die Bewerbung für diese Comedy Night läuft separat über diese Website.</p>
+            <p className="feature-footnote">Jede Person entscheidet selbst, ob sie beitritt. Die Funktion ist in ausgewählten Märkten verfügbar; die Verfügbarkeit kann je nach Region variieren. Die Bewerbung für diesen Comedyabend läuft separat über diese Website.</p>
             <a className="feature-link" href="https://www.help.tinder.com/hc/de/articles/46714669437453-Group-Hangouts" target="_blank" rel="noreferrer">Mehr zu Group Hangouts <span aria-hidden="true">↗</span></a>
           </div>
         </section>
 
 
         <section className="faq-section section-wrap" id="fragen" aria-labelledby="faq-title">
-          <div className="faq-heading"><p className="eyebrow">07 / GUT ZU WISSEN</p><h2 id="faq-title">Noch Fragen?</h2><p>Die Antworten werden vor dem Start mit den finalen Event details ergänzt.</p></div>
+          <div className="faq-heading"><p className="eyebrow">07 / GUT ZU WISSEN</p><h2 id="faq-title">Noch Fragen?</h2><p>Die Antworten werden vor dem Start mit den finalen Veranstaltungsdetails ergänzt.</p></div>
           <div className="faq-list">
             <details><summary>Kostet die Teilnahme etwas?<span aria-hidden="true">+</span></summary><p>Laut aktuellem Briefing ist die Teilnahme kostenlos. Die finale Information wird vor der Veröffentlichung bestätigt.</p></details>
             <details><summary>Wer kann sich bewerben?<span aria-hidden="true">+</span></summary><p>Eine Person bewirbt sich für die Gruppe. Alle weiteren Personen bestätigen separat über den direkten Link mit Name und Email innerhalb von 48 Stunden. Alle Teilnehmenden müssen mindestens 18 Jahre alt sein und am Abend einen Ausweis mitbringen.</p></details>
             <details><summary>Bekommen wir sicher einen Platz?<span aria-hidden="true">+</span></summary><p>Nein. Die Bewerbung garantiert keinen Einlass. Die Gruppen werden nach Bewerbungsschluss ausgewählt.</p></details>
             <details><summary>Müssen wir auf die Bühne?<span aria-hidden="true">+</span></summary><p>Nein. Mitmachen auf der Bühne ist freiwillig.</p></details>
             <details><summary>Wird an dem Abend gefilmt?<span aria-hidden="true">+</span></summary><p>Das ist geplant. Die finalen Hinweise zu Aufnahmen und Bildrechten werden vor der Veröffentlichung ergänzt.</p></details>
-            <details><summary>Wo findet das Event statt und gibt es Getränke?<span aria-hidden="true">+</span></summary><p>Venue, Adresse, Anreise und Getränkeangebot sind noch nicht final bestätigt.</p></details>
+            <details><summary>Wo findet die Veranstaltung statt und gibt es Getränke?<span aria-hidden="true">+</span></summary><p>Veranstaltungsort, Adresse, Anreise und Getränkeangebot sind noch nicht endgültig bestätigt.</p></details>
             <details><summary>Was passiert mit unseren Daten?<span aria-hidden="true">+</span></summary><p>Die Datenschutzhinweise und Aufbewahrungsfristen müssen noch rechtlich freigegeben werden. Diese Vorschau übermittelt keine Daten.</p></details>
           </div>
         </section>
+        <section className="bottom-register-section" aria-label="Team-Anmeldung">
+          <a className="button bottom-register-button" href="/application-form">Mit Freund:innen anmelden <span aria-hidden="true">↗</span></a>
+        </section>
       </main>
-
-      <footer className="site-footer" id="footer">
-        <div className="footer-columns">
-          <div className="footer-brand"><a href="#top" aria-label="Zurück nach oben"><img className="footer-flame" src={publicAsset('images/tinder-flame.png')} alt="" /><span>Ein unabhängiges Eventkonzept · Markenfreigabe ausstehend.</span></a><p>Ein Abend für Freund:innen, Comedy und echte Begegnungen in Hamburg.</p><small>Eventkonzept · nicht von Tinder LLC betrieben.</small></div>
-          <div className="footer-link-column"><h3>Event</h3><a href="#abend">Der Abend</a><a href="#ablauf">Ablauf</a><a href="#fragen">FAQ</a><a href="#bewerbung">Bewerbung</a></div>
-          <div className="footer-link-column"><h3>Tinder</h3><a href="https://tinder.com/about#tinder-features" target="_blank" rel="noreferrer">Über Tinder</a><a href="https://events.tinder.com/en/events/" target="_blank" rel="noreferrer">Events entdecken</a><a href="https://www.help.tinder.com/hc/de/articles/46714669437453-Group-Hangouts" target="_blank" rel="noreferrer">Group Hangouts</a><a href="https://www.help.tinder.com/" target="_blank" rel="noreferrer">Hilfe & Sicherheit</a></div>
-          <div className="footer-link-column"><h3>Social</h3><a href="https://www.instagram.com/tinder/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.tiktok.com/@tinder" target="_blank" rel="noreferrer">TikTok</a><a href="https://www.tinder.com/privacy" target="_blank" rel="noreferrer">Datenschutz</a><a href="https://www.tinder.com/terms" target="_blank" rel="noreferrer">Nutzungsbedingungen</a></div>
-          <div className="footer-link-column"><h3>App herunterladen</h3><a href="https://apps.apple.com/app/tinder-dating-app-chat-date/id547702041" target="_blank" rel="noreferrer">App Store</a><a href="https://play.google.com/store/apps/details?id=com.tinder" target="_blank" rel="noreferrer">Google Play</a><a className="back-top" href="#top">Zurück nach oben ↑</a></div>
-        </div>
-        <a className="tinder-wordmark-bottom" href="https://tinder.com/about#tinder-features" target="_blank" rel="noreferrer" aria-label="Tinder website"><img src={publicAsset('images/tinder-logo-red.png')} alt="TINDER" /></a>
-        <div className="footer-bottom"><span>© 2027 · EVENTDETAILS VORLÄUFIG</span><span>TINDER™ ist eine Marke von Tinder LLC.</span></div>
-      </footer>
     </>
   )
 }
@@ -236,15 +206,15 @@ function ApplicationFormPage() {
     const mount = document.getElementById('jotform-mount')
     if (!mount) return
     const script = document.createElement('script')
-    script.src = 'https://form.jotform.com/jsform/263473927897074'
+    script.src = 'https://form.jotform.com/jsform/263473927897074?language=de'
     script.type = 'text/javascript'
     mount.appendChild(script)
     return () => { mount.replaceChildren() }
   }, [])
 
   return <main className="application-page">
-    <header className="application-page-header"><a className="wordmark" href="/" aria-label="Group Hangouts Comedy Night home"><span>GROUP HANGOUTS<span className="wordmark-sub">COMEDY NIGHT · HAMBURG</span></span></a></header>
-    <div className="application-page-content"><a className="application-back-link" href="/">← Back to event</a><section className="application-form-heading"><p className="eyebrow">GROUP HANGOUTS COMEDY NIGHT · HAMBURG</p><h1>Register your<br /><em>team.</em></h1><p>Tell us about your crew and apply for your place at the show. Your friends can confirm separately.</p><div className="application-page-details"><span>{eventConfig.date}</span><span>{eventConfig.time}</span><span>{eventConfig.city}</span></div></section><section className="jotform-panel" aria-label="Team registration form"><div id="jotform-mount"><noscript><a href="https://form.jotform.com/263473927897074">Open the team registration form</a></noscript></div></section><p className="application-page-footnote">After applying, share your confirmation link with your friends as soon as possible.</p></div>
+    <header className="application-page-header"><a className="wordmark" href="/" aria-label="Group Hangouts Comedy Night Startseite"><span>GROUP HANGOUTS<span className="wordmark-sub">COMEDY NIGHT · HAMBURG</span></span></a></header>
+    <div className="application-page-content"><a className="application-back-link" href="/">← Zurück zum Event</a><section className="application-form-heading"><p className="eyebrow">GROUP HANGOUTS COMEDY NIGHT · HAMBURG</p><h1>Meldet euer<br /><em>Team an.</em></h1><p>Erzählt uns von eurer Gruppe und bewerbt euch für einen Platz bei der Show. Eure Freund:innen können separat bestätigen.</p><div className="application-page-details"><span>{eventConfig.date}</span><span>{eventConfig.time}</span><span>{eventConfig.city}</span></div></section><section className="jotform-panel" aria-label="Anmeldeformular für Teams"><div id="jotform-mount"><noscript><a href="https://form.jotform.com/263473927897074">Anmeldeformular öffnen</a></noscript></div></section><p className="application-page-footnote">Leitet den Bestätigungslink nach eurer Anmeldung so schnell wie möglich an eure Freund:innen weiter.</p></div>
   </main>
 }
 
@@ -253,18 +223,18 @@ function ConfirmationPage() {
     const mount = document.getElementById('jotform-confirm-mount')
     if (!mount) return
     const script = document.createElement('script')
-    script.src = 'https://form.jotform.com/jsform/263474116997066'
+    script.src = 'https://form.jotform.com/jsform/263474116997066?language=de'
     script.type = 'text/javascript'
     mount.appendChild(script)
     return () => { mount.replaceChildren() }
   }, [])
 
   return <main className="application-page">
-    <header className="application-page-header"><a className="wordmark" href="/" aria-label="Group Hangouts Comedy Night home"><span>GROUP HANGOUTS<span className="wordmark-sub">COMEDY NIGHT · HAMBURG</span></span></a></header>
+    <header className="application-page-header"><a className="wordmark" href="/" aria-label="Group Hangouts Comedy Night Startseite"><span>GROUP HANGOUTS<span className="wordmark-sub">COMEDY NIGHT · HAMBURG</span></span></a></header>
     <div className="application-page-content">
-      <a className="application-back-link" href="/">← Back to event</a>
-      <section className="application-form-heading"><p className="eyebrow">GROUP HANGOUTS COMEDY NIGHT · HAMBURG</p><h1>Confirm your<br /><em>place.</em></h1><p>Confirm your participation with your team. Please complete one form for yourself.</p></section>
-      <section className="jotform-panel" aria-label="Participation confirmation form"><div id="jotform-confirm-mount"><noscript><a href="https://form.jotform.com/263474116997066">Open the participation confirmation form</a></noscript></div></section>
+      <a className="application-back-link" href="/">← Zurück zum Event</a>
+      <section className="application-form-heading"><p className="eyebrow">GROUP HANGOUTS COMEDY NIGHT · HAMBURG</p><h1>Bestätige deine<br /><em>Teilnahme.</em></h1><p>Bestätige deine Teilnahme mit deinem Team. Bitte fülle das Formular selbst aus.</p></section>
+      <section className="jotform-panel" aria-label="Teilnahmebestätigung"><div id="jotform-confirm-mount"><noscript><a href="https://form.jotform.com/263474116997066">Formular zur Teilnahmebestätigung öffnen</a></noscript></div></section>
     </div>
   </main>
 }
