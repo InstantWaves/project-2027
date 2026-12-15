@@ -79,6 +79,7 @@ const routePath = window.location.pathname.startsWith(routeBase)
 const normalizedRoutePath = routePath.replace(/\/$/, '')
 const isConfirmPage = normalizedRoutePath === '/confirm'
 const isApplicationPage = normalizedRoutePath === '/application-form'
+const isPrivacyPage = normalizedRoutePath === '/datenschutzhinweise'
 const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path}`
 
 function App() {
@@ -86,7 +87,7 @@ function App() {
 
   useLayoutEffect(() => {
     document.documentElement.lang = language
-    document.title = isConfirmPage ? 'Teilnahme bestätigen · Group Hangouts Comedy Night' : isApplicationPage ? 'Team anmelden · Group Hangouts Comedy Night' : 'Group Hangouts Comedy Night · Hamburg'
+    document.title = isConfirmPage ? 'Teilnahme bestätigen · Group Hangouts Comedy Night' : isApplicationPage ? 'Team anmelden · Group Hangouts Comedy Night' : isPrivacyPage ? 'Datenschutzhinweise · Group Hangouts Comedy Night' : 'Group Hangouts Comedy Night · Hamburg'
     let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]')
     if (isConfirmPage || isApplicationPage) {
       if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.appendChild(robots) }
@@ -96,6 +97,7 @@ function App() {
     description?.setAttribute('content', isConfirmPage
       ? 'Bestätige deine Teilnahme an der Group Hangouts Comedy Night.'
       : isApplicationPage ? 'Meldet euer Team für die Group Hangouts Comedy Night in Hamburg an.'
+      : isPrivacyPage ? 'Datenschutzhinweise zur Anmeldung und Teilnahme an der Group Hangouts Comedy Night in Hamburg.'
       : 'Live Speed Dating Comedy in Hamburg mit Comedian Maria Ziffy im Birdland Jazzclub. Bewerbt euch als Gruppe.')
     try { window.localStorage.setItem('grouphangoutslanguage', language) } catch { /* storage can be disabled */ }
     localizePage(language)
@@ -103,6 +105,7 @@ function App() {
 
   if (isConfirmPage) return <ConfirmationPage />
   if (isApplicationPage) return <ApplicationFormPage />
+  if (isPrivacyPage) return <PrivacyPage />
 
   return (
     <>
@@ -185,6 +188,7 @@ function App() {
           <div>
             <a href="https://www.mariaziffy.de/" target="_blank" rel="noreferrer">Maria Ziffy</a>
             <a href="https://www.birdlandhamburg.de/location/" target="_blank" rel="noreferrer">Birdland Hamburg</a>
+            <a href="https://tinder.com/privacy/intl/de/?lang=de" target="_blank" rel="noreferrer">Datenschutz</a>
           </div>
         </div>
       </footer>
@@ -206,7 +210,27 @@ function ApplicationFormPage() {
 
   return <main className="application-page">
     <header className="application-page-header"><a className="wordmark" href={import.meta.env.BASE_URL} aria-label="Group Hangouts Comedy Night Startseite"><span>GROUP HANGOUTS<span className="wordmark-sub">COMEDY NIGHT · HAMBURG</span></span></a></header>
-    <div className="application-page-content"><a className="application-back-link" href={import.meta.env.BASE_URL}>← Zurück zum Event</a><section className="application-form-heading"><p className="eyebrow">GROUP HANGOUTS COMEDY NIGHT · HAMBURG</p><h1>Meldet euer<br /><em>Team an.</em></h1><p>Erzählt uns von eurer Gruppe und bewerbt euch für einen Platz bei der Show. Eure Freund:innen können separat bestätigen.</p><div className="application-page-details"><span>{eventConfig.date}</span><span>{eventConfig.time}</span><span>{eventConfig.city}</span></div></section><section className="jotform-panel" aria-label="Anmeldeformular für Teams"><div id="jotform-mount"><noscript><a href="https://form.jotform.com/263473927897074">Anmeldeformular öffnen</a></noscript></div></section><p className="application-page-footnote">Leitet den Bestätigungslink nach eurer Anmeldung so schnell wie möglich an eure Freund:innen weiter.</p></div>
+    <div className="application-page-content"><a className="application-back-link" href={import.meta.env.BASE_URL}>← Zurück zum Event</a><section className="application-form-heading"><p className="eyebrow">GROUP HANGOUTS COMEDY NIGHT · HAMBURG</p><h1>Meldet euer<br /><em>Team an.</em></h1><p>Erzählt uns von eurer Gruppe und bewerbt euch für einen Platz bei der Show. Eure Freund:innen können separat bestätigen.</p><div className="application-page-details"><span>{eventConfig.date}</span><span>{eventConfig.time}</span><span>{eventConfig.city}</span></div></section><section className="jotform-panel" aria-label="Anmeldeformular für Teams"><p className="privacy-consent-link"><a href={`${import.meta.env.BASE_URL}datenschutzhinweise/`}>Datenschutzhinweise lesen</a></p><div id="jotform-mount"><noscript><a href="https://form.jotform.com/263473927897074">Anmeldeformular öffnen</a></noscript></div></section><p className="application-page-footnote">Leitet den Bestätigungslink nach eurer Anmeldung so schnell wie möglich an eure Freund:innen weiter.</p></div>
+  </main>
+}
+
+function PrivacyPage() {
+  return <main className="application-page privacy-page">
+    <header className="application-page-header"><a className="wordmark" href={import.meta.env.BASE_URL} aria-label="Group Hangouts Comedy Night Startseite"><span>GROUP HANGOUTS<span className="wordmark-sub">COMEDY NIGHT · HAMBURG</span></span></a></header>
+    <article className="application-page-content privacy-content">
+      <a className="application-back-link" href={`${import.meta.env.BASE_URL}application-form/`}>← Zurück zur Anmeldung</a>
+      <p className="eyebrow">GROUP HANGOUTS COMEDY NIGHT · HAMBURG</p>
+      <h1>Datenschutz<span>hinweise.</span></h1>
+      <p className="privacy-intro">Diese Hinweise betreffen die Eventseite, die Anmeldung, die Teilnahme und die Produktionsaufnahmen. Weitere Informationen zur Datenverarbeitung durch Tinder findest du in der <a href="https://tinder.com/privacy/intl/de/?lang=de" target="_blank" rel="noreferrer">Datenschutzrichtlinie von Tinder</a>.</p>
+      <aside className="privacy-draft-note"><strong>Hinweis zum Stand dieser Informationen</strong><p>Die vorliegenden Datenschutzhinweise enthalten noch offene Angaben und müssen vor Veröffentlichung vervollständigt und freigegeben werden. Die markierten Punkte sind noch nicht bestätigt.</p></aside>
+      <section><h2>Wer ist für deine Daten verantwortlich?</h2><p><strong>Angaben noch zu bestätigen:</strong> Verantwortlichen Veranstalter und Datenschutzrolle von Tinder / Instant Waves bestätigen. Im Entwurf wird Instant Waves Media GmbH als Verantwortliche genannt: Kreuzbergstraße 30, Aufgang 3, 10965 Berlin. Kontakt für Datenschutzanfragen und Widerrufe: <a href="mailto:filip@instantwaves.com">filip@instantwaves.com</a>. Eine gegebenenfalls benannte Datenschutzbeauftragte Stelle ist noch zu ergänzen.</p></section>
+      <section><h2>Welche Daten verwenden wir und wofür?</h2><p>Für die Bewerbung und Organisation verarbeiten wir deinen Namen, deine E-Mail-Adresse, den Teamnamen beziehungsweise Gruppencode sowie bei der Hauptbewerbung dein Geburtsdatum und die Bestätigung des Mindestalters. Wir ordnen damit Bestätigungen der richtigen Gruppe zu, prüfen die Bestätigungsfrist von 48 Stunden, versenden Teilnahmeinformationen und Tickets und organisieren den Einlass. Dafür verwenden wir auch Anmeldezeitpunkte sowie den Bestätigungs-, Ticket- und gegebenenfalls Check-in-Status. Als Rechtsgrundlage nennt der Entwurf Art. 6 Abs. 1 lit. b DSGVO. Ohne die benötigten Pflichtangaben können wir deine Bewerbung oder Bestätigung nicht bearbeiten.</p><p>Die Hauptperson leitet den Bestätigungslink und Gruppencode selbst weiter. Eingeladene Personen geben ihre Kontaktdaten selbst an. Für den sicheren Betrieb der Eventseite kann der Hostinganbieter technische Zugriffsdaten wie IP-Adresse und Zugriffszeit verarbeiten. Als Rechtsgrundlage nennt der Entwurf Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse ist der sichere Betrieb der Seite.</p></section>
+      <section><h2>Wer erhält deine Daten?</h2><p>Zugriff erhalten zuständige Personen aus der Eventorganisation und, soweit für ihre Aufgabe erforderlich, Dienstleister für Hosting, Jotform, E-Mail, Ticketversand und Einlass. Foto-, Video- und Tonmaterial erhalten die mit der Produktion und Bearbeitung beauftragten Stellen im unten beschriebenen Umfang.</p><p><strong>Noch zu ergänzen und zu prüfen:</strong> tatsächliche Empfänger, etwaige Weitergabe von Anmeldedaten an Tinder, Hosting- und Automatisierungsdienste, Jotform-EU-Konfiguration sowie etwaige Drittlandübermittlungen und Garantien nach Art. 13 Abs. 1 lit. f DSGVO.</p></section>
+      <section><h2>Wie lange speichern wir deine Daten?</h2><p>Bewerbungs-, Bestätigungs- und Ticketdaten löschen wir nach Abschluss der Veranstaltung und Bearbeitung offener Anfragen spätestens nach <strong>[Speicherfrist ergänzen]</strong>. Technische Zugriffsdaten löschen wir nach <strong>[Speicherfrist ergänzen]</strong>. Für Rohmaterial, veröffentlichte Beiträge und Einwilligungsnachweise gelten noch festzulegende Fristen oder Kriterien. Gesetzliche Aufbewahrungspflichten und die Geltendmachung oder Abwehr von Ansprüchen können eine längere Speicherung einzelner Daten erfordern.</p></section>
+      <section><h2>Welche Rechte hast du?</h2><p>Du kannst nach Maßgabe der DSGVO Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit verlangen. Gegen eine Verarbeitung auf Grundlage berechtigter Interessen kannst du aus Gründen deiner besonderen Situation Widerspruch einlegen. Du kannst dich bei einer Datenschutzaufsichtsbehörde beschweren, etwa an deinem Wohn- oder Arbeitsort. Für Anfragen und Widerrufe nutze die oben genannte Kontaktadresse.</p></section>
+      <section><h2>Einwilligung in Foto-, Film- und Tonaufnahmen</h2><p>Bei der Comedy Night begleitet ein Produktionsteam die Veranstaltung. Wenn du einwilligst, kann das Team dich als Teil des Publikums oder bei Aktivitäten filmen und fotografieren sowie deine Stimme aufnehmen, soweit sie bei einer Filmaufnahme hörbar ist. Du kannst in fertigen Videos und auf Fotos erkennbar sein. Das Material kann für die Dokumentation der Veranstaltung und für Beiträge zur Eventkampagne bearbeitet und verwendet werden.</p><p><strong>Noch festzulegen:</strong> konkrete Websites und Social-Media-Kanäle von Instant Waves und/oder Tinder sowie die Nutzungsdauer. Bezahlte Werbung muss, falls vorgesehen, ausdrücklich benannt und gesondert geprüft werden. Öffentlich veröffentlichte Inhalte können weltweit abrufbar sein.</p><p>Die Einwilligung ist freiwillig und kann jederzeit per E-Mail an <a href="mailto:filip@instantwaves.com">filip@instantwaves.com</a> mit Wirkung für die Zukunft widerrufen werden. Die bis zum Widerruf erfolgte Verarbeitung bleibt rechtmäßig. Die Teilnahme ist auch ohne Einwilligung möglich. Wenn du keine Aufnahmen möchtest, kannst du dich vor Ort beim Eventteam melden. Aufnahmefreie Bereiche und der Ablauf vor Ort müssen noch bestätigt werden.</p><blockquote>Ich willige freiwillig ein, dass beim Event Foto-, Film- und dazugehörige Tonaufnahmen von mir erstellt, bearbeitet und für die in den Datenschutzhinweisen beschriebenen Zwecke und Kanäle verwendet und veröffentlicht werden dürfen. Ich kann die Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen.</blockquote><p>Als Rechtsgrundlage für diese Einwilligung nennt der Entwurf Art. 6 Abs. 1 lit. a in Verbindung mit Art. 7 DSGVO.</p></section>
+      <p className="privacy-back"><a href={`${import.meta.env.BASE_URL}application-form/`}>Zurück zur Anmeldung →</a></p>
+    </article>
   </main>
 }
 
