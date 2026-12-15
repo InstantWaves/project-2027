@@ -3,6 +3,7 @@ export const eventConfig = {
   date: '29. Januar 2027',
   time: '20:00 Uhr',
   city: 'Hamburg',
-  venueLabel: 'Location folgt',
+  venueLabel: 'Birdland Jazzclub',
+  venueUrl: 'https://www.birdlandhamburg.de/location/',
   eventFactsConfirmed: false,
 } as const

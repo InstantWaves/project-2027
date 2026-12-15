@@ -41,7 +41,7 @@ Object.assign(en, {
   'Alle weiteren Personen müssen innerhalb von 48 Stunden bestätigen. Sonst wird eure Gruppenbewerbung nicht vollständig.':'Everyone else must confirm within 48 hours or your group application will not be complete.',
   'Das Bestätigungsformular ist eine separate, nicht auf der Eventseite verlinkte Seite. Du teilst den direkten Link mit allen weiteren Personen deiner Gruppe.':'The confirmation form is a separate page that is not linked from the event website. Share its direct link with everyone else in your group.',
   'Eine Person bewirbt sich für die Gruppe. Alle weiteren Personen bestätigen separat über den direkten Link mit Name und Email innerhalb von 48 Stunden. Alle Teilnehmenden müssen mindestens 18 Jahre alt sein und am Abend einen Ausweis mitbringen.':'One person applies for the group. Everyone else confirms through the direct link with their name and email within 48 hours. Everyone must be at least 18 and bring ID on the night.',
-  'Bruno Banarby, Lead Comedian der Live Speed Dating Comedy Show':'Bruno Banarby, lead comedian for the live speed dating comedy show','Temporäres Headerfoto · ':'Temporary header photo · ',
+  'Maria Ziffy, Comedian der Live-Speed-Dating-Show':'Maria Ziffy, comedian for the live speed dating show','Foto: Maria Ziffy · ':'Photo: Maria Ziffy · ',
   'Group Hangouts Comedy Night Startseite':'Group Hangouts Comedy Night Home','Die Sprache wählen':'Choose language',
   'Gemeinsam losziehen, zusammen lachen und andere Gruppen treffen. Comedy ist der Icebreaker für einen Abend mit eurer Crew.':'Go out together, laugh together and meet other groups. Comedy breaks the ice for a night out with your crew.',
   'Hamburg · Comedy · Freund:innen und echtes Zusammenkommen.':'Hamburg · comedy · friends and getting together in real life.',
@@ -91,7 +91,7 @@ function App() {
     description?.setAttribute('content', isConfirmPage
       ? 'Bestätige deine Teilnahme an der Group Hangouts Comedy Night.'
       : isApplicationPage ? 'Meldet euer Team für die Group Hangouts Comedy Night in Hamburg an.'
-      : 'Live Speed Dating Comedy in Hamburg mit Lead Comedian Bruno Banarby. Bewerbt euch als Gruppe.')
+      : 'Live Speed Dating Comedy in Hamburg mit Comedian Maria Ziffy im Birdland Jazzclub. Bewerbt euch als Gruppe.')
     try { window.localStorage.setItem('grouphangoutslanguage', language) } catch { /* storage can be disabled */ }
     localizePage(language)
   }, [language, isConfirmPage])
@@ -111,31 +111,33 @@ function App() {
           <a href="#ablauf">Ablauf</a>
           <a href="#fragen">FAQ</a>
         </nav>
+        <nav className="mobile-nav" aria-label="Hauptnavigation">
+          <a href="#top">Die Show</a>
+          <a href="#ablauf">Ablauf</a>
+          <a href="#fragen">FAQ</a>
+        </nav>
         <a className="button button-small header-cta" href="/application-form">Mit Freund:innen anmelden <span aria-hidden="true">↗</span></a>
       </header>
 
       <main id="top">
-        <div className="free-event-banner">Dating mit Humor</div>
+        <div className="free-event-banner">Dating with Laughter</div>
         <section className="hero section-wrap" aria-labelledby="hero-title">
           <div className="hero-copy">
             <p className="eyebrow"><span className="eyebrow-line" /> LIVE SPEEDDATING-COMEDY</p>
             <h1 id="hero-title">Lachen. Treffen.<br /><span>Live dabei.</span></h1>
-            <p className="hero-claim">Ein Live-Speed-Dating-Comedyabend mit Comedian <a href="https://bruno-banarby.de/" target="_blank" rel="noreferrer">Bruno Banarby</a>. Bringt eure Gruppe mit und lernt neue Leute kennen.</p>
+            <p className="hero-claim">Ein Live-Speed-Dating-Comedyabend mit Comedian <a href="https://www.mariaziffy.de/" target="_blank" rel="noreferrer">Maria Ziffy</a>. Bringt eure Gruppe mit und lernt neue Leute kennen.</p>
             <div className="event-meta" aria-label="Vorläufige Veranstaltungsdaten">
               <span><strong>{eventConfig.date}</strong><small>{eventConfig.eventFactsConfirmed ? 'bestätigt' : 'geplant'}</small></span>
               <i aria-hidden="true" />
               <span><strong>{eventConfig.time}</strong><small>{eventConfig.eventFactsConfirmed ? 'bestätigt' : 'geplant'}</small></span>
               <i aria-hidden="true" />
-              <span><strong>{eventConfig.city}</strong><small>{eventConfig.venueLabel}</small></span>
+              <span><strong>{eventConfig.city}</strong><small><a className="event-venue-link" href={eventConfig.venueUrl} target="_blank" rel="noreferrer">{eventConfig.venueLabel}</a></small></span>
             </div>
             <p className="hero-note">Kostenlos · Gruppen ab 3 Personen · Ab 18 · Auswahl statt Einlassgarantie</p>
           </div>
-          <figure className="hero-friends-photo">
-            <img src={publicAsset('images/friends-laughing-together-over-phones.webp')} alt="Freund:innen lachen zusammen und schauen auf ihre Handys" loading="lazy" />
-          </figure>
           <figure className="hero-comedian-photo">
-            <img src="https://bruno-banarby.de/assets/whatsapp-image-2026-11-13-at-18-03-41.jpeg" alt="Bruno Banarby, Comedian der Live-Speed-Dating-Show" fetchPriority="high" />
-            <figcaption>Temporäres Headerfoto · <a href="https://bruno-banarby.de/" target="_blank" rel="noreferrer">Bruno Banarby</a></figcaption>
+            <img src={publicAsset('images/maria.jpg')} alt="Maria Ziffy, Comedian der Live-Speed-Dating-Show" fetchPriority="high" />
+            <figcaption>Foto: <a href="https://www.mariaziffy.de/" target="_blank" rel="noreferrer">Maria Ziffy</a></figcaption>
           </figure>
           <div className="hero-bottomline"><span>HAMBURG · JANUAR 2027</span><span>LAUT LACHEN. ZUSAMMEN KOMMEN.</span></div>
         </section>
@@ -154,7 +156,7 @@ function App() {
         </section>
 
         <section className="faq-section section-wrap" id="fragen" aria-labelledby="faq-title">
-          <div className="faq-heading"><p className="eyebrow">07 / GUT ZU WISSEN</p><h2 id="faq-title">Noch Fragen?</h2><p>Die Antworten werden vor dem Start mit den finalen Veranstaltungsdetails ergänzt.</p></div>
+          <div className="faq-heading"><p className="eyebrow">07 / GUT ZU WISSEN</p><h2 id="faq-title">Noch Fragen?</h2><p>Die Antworten werden vor dem Start mit den finalen Veranstaltungsdetails ergänzt.</p><figure className="faq-photo"><img src={publicAsset('images/friends-laughing-together-over-phones.webp')} alt="Freund:innen lachen zusammen und schauen auf ihre Handys" loading="lazy" /></figure></div>
           <div className="faq-list">
             <details><summary>Kostet die Teilnahme etwas?<span aria-hidden="true">+</span></summary><p>Laut aktuellem Briefing ist die Teilnahme kostenlos. Die finale Information wird vor der Veröffentlichung bestätigt.</p></details>
             <details><summary>Wer kann sich bewerben?<span aria-hidden="true">+</span></summary><p>Eine Person bewirbt sich für die Gruppe. Alle weiteren Personen bestätigen separat über den direkten Link mit Name und Email innerhalb von 48 Stunden. Alle Teilnehmenden müssen mindestens 18 Jahre alt sein und am Abend einen Ausweis mitbringen.</p></details>
