@@ -107,9 +107,13 @@ function App() {
   if (isApplicationPage) return <ApplicationFormPage />
   if (isPrivacyPage) return <PrivacyPage />
 
+  return <LandingPage />
+}
+
+function LandingPage({ confirmationMode = false }: { confirmationMode?: boolean }) {
   return (
     <>
-      <header className="site-header">
+      {!confirmationMode && <header className="site-header">
         <a className="wordmark" href="#top" aria-label="Group Hangouts Comedy Night Startseite">
           <span>GROUP HANGOUTS<span className="wordmark-sub">COMEDY NIGHT · HAMBURG</span></span>
         </a>
@@ -125,7 +129,7 @@ function App() {
           <a href="#fragen">FAQ</a>
         </nav>
         <a className="button button-small header-cta" href={`${import.meta.env.BASE_URL}application-form/`}>Mit Freund:innen anmelden <span aria-hidden="true">↗</span></a>
-      </header>
+      </header>}
 
       <main id="top">
         <div className="free-event-banner">Dating with Laughter</div>
@@ -175,9 +179,9 @@ function App() {
             <details><summary>Was passiert mit unseren Daten?<span aria-hidden="true">+</span></summary><p>Die Datenschutzhinweise und Aufbewahrungsfristen müssen noch rechtlich freigegeben werden. Diese Vorschau übermittelt keine Daten.</p></details>
           </div>
         </section>
-        <section className="bottom-register-section" aria-label="Team-Anmeldung">
+        {!confirmationMode && <section className="bottom-register-section" aria-label="Team-Anmeldung">
           <a className="button bottom-register-button" href={`${import.meta.env.BASE_URL}application-form/`}>Mit Freund:innen anmelden <span aria-hidden="true">↗</span></a>
-        </section>
+        </section>}
       </main>
       <footer className="site-footer">
         <a className="tinder-wordmark-bottom" href="https://tinder.com/" target="_blank" rel="noreferrer" aria-label="Tinder Website öffnen">
@@ -196,7 +200,6 @@ function App() {
   )
 }
 
-
 function ApplicationFormPage() {
   useEffect(() => {
     const mount = document.getElementById('jotform-mount')
@@ -210,7 +213,7 @@ function ApplicationFormPage() {
 
   return <main className="application-page">
     <header className="application-page-header"><a className="wordmark" href={import.meta.env.BASE_URL} aria-label="Group Hangouts Comedy Night Startseite"><span>GROUP HANGOUTS<span className="wordmark-sub">COMEDY NIGHT · HAMBURG</span></span></a></header>
-    <div className="application-page-content"><a className="application-back-link" href={import.meta.env.BASE_URL}>← Zurück zum Event</a><section className="application-form-heading"><p className="eyebrow">GROUP HANGOUTS COMEDY NIGHT · HAMBURG</p><h1>Meldet euer<br /><em>Team an.</em></h1><p>Erzählt uns von eurer Gruppe und bewerbt euch für einen Platz bei der Show. Eure Freund:innen können separat bestätigen.</p><div className="application-page-details"><span>{eventConfig.date}</span><span>{eventConfig.time}</span><span>{eventConfig.city}</span></div></section><section className="jotform-panel" aria-label="Anmeldeformular für Teams"><p className="privacy-consent-link"><a href={`${import.meta.env.BASE_URL}datenschutzhinweise/`}>Datenschutzhinweise lesen</a></p><div id="jotform-mount"><noscript><a href="https://form.jotform.com/263473927897074">Anmeldeformular öffnen</a></noscript></div></section><p className="application-page-footnote">Leitet den Bestätigungslink nach eurer Anmeldung so schnell wie möglich an eure Freund:innen weiter.</p></div>
+    <div className="application-page-content"><a className="application-back-link" href={import.meta.env.BASE_URL}>← Zurück zum Event</a><section className="application-form-heading"><p className="eyebrow">GROUP HANGOUTS COMEDY NIGHT · HAMBURG</p><h1>Meldet euer<br /><em>Team an.</em></h1><p>Erzählt uns von eurer Gruppe und bewerbt euch für einen Platz bei der Show. Eure Freund:innen können separat bestätigen.</p><div className="application-page-details"><span>{eventConfig.date}</span><span>{eventConfig.time}</span><span>{eventConfig.city}</span></div></section><section className="jotform-panel" aria-label="Anmeldeformular für Teams"><p className="privacy-consent-link"><a href={`${import.meta.env.BASE_URL}datenschutzhinweise/`}>Datenschutzhinweise lesen</a></p><div id="jotform-mount"><noscript><a href="https://form.jotform.com/263473927897074">Anmeldeformular öffnen</a></noscript></div></section><p className="application-page-footnote">Leitet den Bestätigungslink nach eurer Anmeldung so schnell wie möglich an eure Freund:innen weiter.</p><ContactNote /></div>
   </main>
 }
 
@@ -245,14 +248,21 @@ function ConfirmationPage() {
     return () => { mount.replaceChildren() }
   }, [])
 
-  return <main className="application-page">
+  return <><main className="application-page">
     <header className="application-page-header"><a className="wordmark" href={import.meta.env.BASE_URL} aria-label="Group Hangouts Comedy Night Startseite"><span>GROUP HANGOUTS<span className="wordmark-sub">COMEDY NIGHT · HAMBURG</span></span></a></header>
     <div className="application-page-content">
       <a className="application-back-link" href={import.meta.env.BASE_URL}>← Zurück zum Event</a>
       <section className="application-form-heading"><p className="eyebrow">GROUP HANGOUTS COMEDY NIGHT · HAMBURG</p><h1>Bestätige deine<br /><em>Teilnahme.</em></h1><p>Bestätige deine Teilnahme mit deinem Team. Bitte fülle das Formular selbst aus.</p></section>
       <section className="jotform-panel" aria-label="Teilnahmebestätigung"><div id="jotform-confirm-mount"><noscript><a href="https://form.jotform.com/263474116997066">Formular zur Teilnahmebestätigung öffnen</a></noscript></div></section>
+      <ContactNote />
     </div>
   </main>
+    <LandingPage confirmationMode />
+  </>
+}
+
+function ContactNote() {
+  return <p className="form-contact-note">Bei Fragen kontaktiere uns gerne unter: <a href="mailto:example@test.de">example@test.de</a></p>
 }
 
 export default App

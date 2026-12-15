@@ -5,4 +5,5 @@
 - Do not ship mixed language screens. Keep dates, names, brand terms, and URLs unchanged where appropriate.
 - Jotform embeds should request German with the `language=de` parameter. The corresponding German translation must also be enabled in the Jotform form settings.
 - Before completing a content change, verify the production build.
+- The confirmation page must render its confirmation form first, followed by the same landing-page details from the shared landing-page component. Whenever landing-page content or details change, keep the confirmation page in sync by reusing that component rather than maintaining a separate copy.
 - Preserve visible source credits for third party and official brand imagery; the Tinder branding remains subject to approval before launch.
