@@ -72,8 +72,13 @@ function localizePage(language: 'en' | 'de') {
   })
 }
 
-const isConfirmPage = window.location.pathname.replace(/\/$/, '') === '/confirm'
-const isApplicationPage = window.location.pathname.replace(/\/$/, '') === '/application-form'
+const routeBase = import.meta.env.BASE_URL
+const routePath = window.location.pathname.startsWith(routeBase)
+  ? `/${window.location.pathname.slice(routeBase.length)}`
+  : window.location.pathname
+const normalizedRoutePath = routePath.replace(/\/$/, '')
+const isConfirmPage = normalizedRoutePath === '/confirm'
+const isApplicationPage = normalizedRoutePath === '/application-form'
 const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path}`
 
 function App() {
@@ -116,7 +121,7 @@ function App() {
           <a href="#ablauf">Ablauf</a>
           <a href="#fragen">FAQ</a>
         </nav>
-        <a className="button button-small header-cta" href="/application-form">Mit Freund:innen anmelden <span aria-hidden="true">↗</span></a>
+        <a className="button button-small header-cta" href={`${import.meta.env.BASE_URL}application-form/`}>Mit Freund:innen anmelden <span aria-hidden="true">↗</span></a>
       </header>
 
       <main id="top">
@@ -168,7 +173,7 @@ function App() {
           </div>
         </section>
         <section className="bottom-register-section" aria-label="Team-Anmeldung">
-          <a className="button bottom-register-button" href="/application-form">Mit Freund:innen anmelden <span aria-hidden="true">↗</span></a>
+          <a className="button bottom-register-button" href={`${import.meta.env.BASE_URL}application-form/`}>Mit Freund:innen anmelden <span aria-hidden="true">↗</span></a>
         </section>
       </main>
       <footer className="site-footer">
@@ -200,8 +205,8 @@ function ApplicationFormPage() {
   }, [])
 
   return <main className="application-page">
-    <header className="application-page-header"><a className="wordmark" href="/" aria-label="Group Hangouts Comedy Night Startseite"><span>GROUP HANGOUTS<span className="wordmark-sub">COMEDY NIGHT · HAMBURG</span></span></a></header>
-    <div className="application-page-content"><a className="application-back-link" href="/">← Zurück zum Event</a><section className="application-form-heading"><p className="eyebrow">GROUP HANGOUTS COMEDY NIGHT · HAMBURG</p><h1>Meldet euer<br /><em>Team an.</em></h1><p>Erzählt uns von eurer Gruppe und bewerbt euch für einen Platz bei der Show. Eure Freund:innen können separat bestätigen.</p><div className="application-page-details"><span>{eventConfig.date}</span><span>{eventConfig.time}</span><span>{eventConfig.city}</span></div></section><section className="jotform-panel" aria-label="Anmeldeformular für Teams"><div id="jotform-mount"><noscript><a href="https://form.jotform.com/263473927897074">Anmeldeformular öffnen</a></noscript></div></section><p className="application-page-footnote">Leitet den Bestätigungslink nach eurer Anmeldung so schnell wie möglich an eure Freund:innen weiter.</p></div>
+    <header className="application-page-header"><a className="wordmark" href={import.meta.env.BASE_URL} aria-label="Group Hangouts Comedy Night Startseite"><span>GROUP HANGOUTS<span className="wordmark-sub">COMEDY NIGHT · HAMBURG</span></span></a></header>
+    <div className="application-page-content"><a className="application-back-link" href={import.meta.env.BASE_URL}>← Zurück zum Event</a><section className="application-form-heading"><p className="eyebrow">GROUP HANGOUTS COMEDY NIGHT · HAMBURG</p><h1>Meldet euer<br /><em>Team an.</em></h1><p>Erzählt uns von eurer Gruppe und bewerbt euch für einen Platz bei der Show. Eure Freund:innen können separat bestätigen.</p><div className="application-page-details"><span>{eventConfig.date}</span><span>{eventConfig.time}</span><span>{eventConfig.city}</span></div></section><section className="jotform-panel" aria-label="Anmeldeformular für Teams"><div id="jotform-mount"><noscript><a href="https://form.jotform.com/263473927897074">Anmeldeformular öffnen</a></noscript></div></section><p className="application-page-footnote">Leitet den Bestätigungslink nach eurer Anmeldung so schnell wie möglich an eure Freund:innen weiter.</p></div>
   </main>
 }
 
@@ -217,9 +222,9 @@ function ConfirmationPage() {
   }, [])
 
   return <main className="application-page">
-    <header className="application-page-header"><a className="wordmark" href="/" aria-label="Group Hangouts Comedy Night Startseite"><span>GROUP HANGOUTS<span className="wordmark-sub">COMEDY NIGHT · HAMBURG</span></span></a></header>
+    <header className="application-page-header"><a className="wordmark" href={import.meta.env.BASE_URL} aria-label="Group Hangouts Comedy Night Startseite"><span>GROUP HANGOUTS<span className="wordmark-sub">COMEDY NIGHT · HAMBURG</span></span></a></header>
     <div className="application-page-content">
-      <a className="application-back-link" href="/">← Zurück zum Event</a>
+      <a className="application-back-link" href={import.meta.env.BASE_URL}>← Zurück zum Event</a>
       <section className="application-form-heading"><p className="eyebrow">GROUP HANGOUTS COMEDY NIGHT · HAMBURG</p><h1>Bestätige deine<br /><em>Teilnahme.</em></h1><p>Bestätige deine Teilnahme mit deinem Team. Bitte fülle das Formular selbst aus.</p></section>
       <section className="jotform-panel" aria-label="Teilnahmebestätigung"><div id="jotform-confirm-mount"><noscript><a href="https://form.jotform.com/263474116997066">Formular zur Teilnahmebestätigung öffnen</a></noscript></div></section>
     </div>
