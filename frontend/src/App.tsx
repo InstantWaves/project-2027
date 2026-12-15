@@ -156,7 +156,7 @@ function App() {
         </section>
 
         <section className="faq-section section-wrap" id="fragen" aria-labelledby="faq-title">
-          <div className="faq-heading"><p className="eyebrow">07 / GUT ZU WISSEN</p><h2 id="faq-title">Noch Fragen?</h2><p>Die Antworten werden vor dem Start mit den finalen Veranstaltungsdetails ergänzt.</p><figure className="faq-photo"><img src={publicAsset('images/friends-laughing-together-over-phones.webp')} alt="Freund:innen lachen zusammen und schauen auf ihre Handys" loading="lazy" /></figure></div>
+          <div className="faq-heading"><p className="eyebrow">07 / GUT ZU WISSEN</p><h2 id="faq-title">Noch Fragen?</h2><p>Die Antworten werden vor dem Start mit den finalen Veranstaltungsdetails ergänzt.</p></div>
           <div className="faq-list">
             <details><summary>Kostet die Teilnahme etwas?<span aria-hidden="true">+</span></summary><p>Laut aktuellem Briefing ist die Teilnahme kostenlos. Die finale Information wird vor der Veröffentlichung bestätigt.</p></details>
             <details><summary>Wer kann sich bewerben?<span aria-hidden="true">+</span></summary><p>Eine Person bewirbt sich für die Gruppe. Alle weiteren Personen bestätigen separat über den direkten Link mit Name und Email innerhalb von 48 Stunden. Alle Teilnehmenden müssen mindestens 18 Jahre alt sein und am Abend einen Ausweis mitbringen.</p></details>
@@ -171,6 +171,18 @@ function App() {
           <a className="button bottom-register-button" href="/application-form">Mit Freund:innen anmelden <span aria-hidden="true">↗</span></a>
         </section>
       </main>
+      <footer className="site-footer">
+        <a className="tinder-wordmark-bottom" href="https://tinder.com/" target="_blank" rel="noreferrer" aria-label="Tinder Website öffnen">
+          <img src={publicAsset('images/tinder-logo-red.png')} alt="Tinder" />
+        </a>
+        <div className="footer-bottom">
+          <span>© 2027 · EVENTKONZEPT · HAMBURG</span>
+          <div>
+            <a href="https://www.mariaziffy.de/" target="_blank" rel="noreferrer">Maria Ziffy</a>
+            <a href="https://www.birdlandhamburg.de/location/" target="_blank" rel="noreferrer">Birdland Hamburg</a>
+          </div>
+        </div>
+      </footer>
     </>
   )
 }
