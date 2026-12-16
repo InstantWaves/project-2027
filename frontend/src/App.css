@@ -216,6 +216,17 @@ input:focus, textarea:focus { border-color: var(--color-action-dark); outline: 2
 .faq-list summary span { color: var(--color-action-dark); font-size: 22px; font-weight: 400; transition: transform .15s ease; }
 .faq-list details[open] summary span { transform: rotate(45deg); }
 .faq-list details p { max-width: 620px; padding: 0 34px 18px 0; color: var(--color-muted); font-size: 13px; line-height: 1.65; }
+.group-hangouts-feature { padding: clamp(52px, 8vw, 104px) clamp(22px, 5vw, 76px); color: #f5f4f0; background: #002f29; }
+.group-hangouts-inner { width: min(1320px, 100%); margin-inline: auto; }
+.group-hangouts-heading { margin-bottom: 42px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(270px, .7fr); align-items: end; gap: clamp(28px, 6vw, 82px); }
+.group-hangouts-heading .eyebrow { color: #b7d8d1; }
+.group-hangouts-heading h2 { margin: 0; font-size: clamp(39px, 5.2vw, 70px); line-height: .98; letter-spacing: -.06em; }
+.group-hangouts-heading h2 em { color: #a7d2c8; font-style: normal; }
+.group-hangouts-heading > p { max-width: 490px; margin: 0; color: #d3e2dd; font-size: 15px; line-height: 1.7; }
+.group-hangouts-gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); align-items: start; }
+.group-hangouts-gallery figure { min-width: 0; margin: 0; }
+.group-hangouts-gallery img { width: 100%; height: auto; display: block; border-radius: 20px; background: #000; box-shadow: 0 18px 38px rgba(0, 0, 0, .28); }
+.group-hangouts-gallery figcaption { margin-top: 13px; color: #e5eeeb; font-size: 12px; font-weight: 600; }
 .site-footer { padding: 32px clamp(20px, 5vw, 76px) 20px; color: #fff; background: var(--color-ink); }
 .footer-main { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding-bottom: 28px; }
 .footer-main > p { margin: 0; color: #d0cbd0; font-size: 12px; }
@@ -240,6 +251,9 @@ input:focus, textarea:focus { border-color: var(--color-action-dark); outline: 2
 .application-disclaimer { width: min(960px, calc(100% - 40px)); margin: 42px auto 0; color: #fbf6f2; }
 
 @media (max-width: 800px) {
+  .group-hangouts-heading { grid-template-columns: 1fr; gap: 18px; }
+  .group-hangouts-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .group-hangouts-gallery img { border-radius: 16px; }
   .site-header { height: 66px; }
   .desktop-nav { display: none; }
   .tinder-header-logo { display: none; }
