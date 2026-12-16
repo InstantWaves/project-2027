@@ -236,6 +236,8 @@ input:focus, textarea:focus { border-color: var(--color-action-dark); outline: 2
 .tinder-wordmark-bottom { display: block; width: 100%; margin: 0 auto; line-height: 0; }
 .tinder-wordmark-bottom img { width: 100%; max-height: 30vw; display: block; object-fit: contain; object-position: left bottom; }
 .footer-bottom { margin-top: 21px; padding-top: 14px; display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid rgba(255,255,255,.23); color: #e2c3c9; font: 10px var(--font-mono); letter-spacing: .03em; }
+.producer-disclaimer { margin: 18px 0 0; color: #fff; font: 600 11px/1.4 var(--font-mono); letter-spacing: .03em; text-align: right; }
+.application-disclaimer { width: min(960px, calc(100% - 40px)); margin: 42px auto 0; color: #fbf6f2; }
 
 @media (max-width: 800px) {
   .site-header { height: 66px; }
