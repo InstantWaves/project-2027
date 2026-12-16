@@ -132,7 +132,7 @@ function LandingPage({ confirmationMode = false }: { confirmationMode?: boolean 
       </header>}
 
       <main id="top">
-        <div className="free-event-banner">Dating with Laughter</div>
+        <div className="free-event-banner">Tinder Event · Eintritt frei</div>
         <section className="hero section-wrap" aria-labelledby="hero-title">
           <div className="hero-copy">
             <p className="eyebrow"><span className="eyebrow-line" /> LIVE SPEEDDATING-COMEDY</p>
@@ -158,12 +158,12 @@ function LandingPage({ confirmationMode = false }: { confirmationMode?: boolean 
         <section className="steps-section section-wrap" id="ablauf" aria-labelledby="steps-title">
           <div className="section-heading">
             <div><p className="eyebrow">02 / IN DREI SCHRITTEN</p><h2 id="steps-title">So läuft’s.</h2></div>
-            <p>Eine Person bewirbt die Gruppe. Alle weiteren Personen bestätigen über einen direkten Link innerhalb von 48 Stunden.</p>
+            <p>Eine Person bewirbt die Gruppe. Alle weiteren Personen bestätigen über einen direkten Link bis zum 19. Januar, 23:59 Uhr.</p>
           </div>
           <div className="steps-grid">
             <article className="step-card"><span className="step-number">01</span><div className="step-graphic graphic-people" aria-hidden="true"><b>●</b><b>●</b><b>●</b></div><h3>Gruppe bewerben</h3><p>Eine Person trägt eure Gruppe ein. Gruppen ab drei Personen, alle mindestens 18.</p></article>
-            <article className="step-card"><span className="step-number">02</span><div className="step-graphic graphic-check" aria-hidden="true"><span>✓</span><span>✓</span><span>✓</span></div><h3>Alle bestätigen</h3><p>Alle weiteren Personen bestätigen ihre Teilnahme über den direkten Link mit ihrem Namen und ihrer Email. Das muss innerhalb von 48 Stunden passieren.</p></article>
-            <article className="step-card"><span className="step-number">03</span><div className="step-graphic graphic-date" aria-hidden="true"><span>22</span><small>JAN</small></div><h3>Kommt mit eurem Freundeskreis</h3><p>Wenn ihr ausgewählt werdet, kommt vorbei, lacht zusammen und lernt neue Leute kennen.</p></article>
+            <article className="step-card"><span className="step-number">02</span><div className="step-graphic graphic-check" aria-hidden="true"><span>✓</span><span>✓</span><span>✓</span></div><h3>Alle bestätigen</h3><p>Alle weiteren Personen bestätigen ihre Teilnahme über den direkten Link innerhalb von 48 Stunden, spätestens bis zum 19. Januar, 23:59 Uhr.</p></article>
+            <article className="step-card"><span className="step-number">03</span><div className="step-graphic graphic-date" aria-hidden="true"><span>22</span><small>JAN</small></div><h3>Kommt mit eurem Freundeskreis</h3><p>Am 22. Januar erfahrt ihr, ob ihr ausgewählt wurdet. Euer voller Name steht dann auf der Gästeliste.</p></article>
           </div>
         </section>
 
@@ -171,7 +171,10 @@ function LandingPage({ confirmationMode = false }: { confirmationMode?: boolean 
           <div className="faq-heading"><p className="eyebrow">07 / GUT ZU WISSEN</p><h2 id="faq-title">Noch Fragen?</h2><p>Die Antworten werden vor dem Start mit den finalen Veranstaltungsdetails ergänzt.</p></div>
           <div className="faq-list">
             <details><summary>Kostet die Teilnahme etwas?<span aria-hidden="true">+</span></summary><p>Laut aktuellem Briefing ist die Teilnahme kostenlos. Die finale Information wird vor der Veröffentlichung bestätigt.</p></details>
-            <details><summary>Wer kann sich bewerben?<span aria-hidden="true">+</span></summary><p>Eine Person bewirbt sich für die Gruppe. Alle weiteren Personen bestätigen separat über den direkten Link mit Name und Email innerhalb von 48 Stunden. Alle Teilnehmenden müssen mindestens 18 Jahre alt sein und am Abend einen Ausweis mitbringen.</p></details>
+            <details><summary>Wer kann sich bewerben?<span aria-hidden="true">+</span></summary><p>Eine Person bewirbt sich für eine Gruppe mit mindestens drei Personen. Alle müssen mindestens 18 Jahre alt sein und ein Tinder-Profil haben. Alle weiteren Gruppenmitglieder bestätigen ihre Teilnahme innerhalb von 48 Stunden, spätestens bis zum 19. Januar 2027, 23:59 Uhr.</p></details>
+            <details><summary>Wann erfahren wir, ob wir ausgewählt wurden?<span aria-hidden="true">+</span></summary><p>Die Bewerbung ist bis zum 17. Januar 2027, 23:59 Uhr möglich. Die letzte Frist für Freund:innen-Bestätigungen ist der 19. Januar, 23:59 Uhr. Am 22. Januar erhalten alle Gruppen eine Zu- oder Absage; nicht ausgewählte Gruppen kommen auf die Warteliste. Die Gruppenleitung muss einen zugesagten Platz bis zum 25. Januar, 12:00 Uhr bestätigen. Wartelistengruppen werden am 26. Januar kontaktiert und müssen bis zum 28. Januar bestätigen. Am 29. Januar senden wir die letzten Veranstaltungsinformationen.</p></details>
+            <details><summary>Wie kommen wir zur Veranstaltung?<span aria-hidden="true">+</span></summary><p>Wenn ihr ausgewählt werdet und euren Platz bestätigt, stehen eure vollständigen Namen auf der Gästeliste. Ein QR-Code oder Ticket ist nicht nötig. Bringt bitte euren Ausweis mit; die Namen auf der Gästeliste müssen mit dem Ausweis übereinstimmen.</p></details>
+            <details><summary>Was tun, wenn wir doch nicht kommen können?<span aria-hidden="true">+</span></summary><p>Bitte sagt über den Absagelink in eurer E-Mail ab, damit eine Gruppe von der Warteliste euren Platz übernehmen kann.</p></details>
             <details><summary>Bekommen wir sicher einen Platz?<span aria-hidden="true">+</span></summary><p>Nein. Die Bewerbung garantiert keinen Einlass. Die Gruppen werden nach Bewerbungsschluss ausgewählt.</p></details>
             <details><summary>Müssen wir auf die Bühne?<span aria-hidden="true">+</span></summary><p>Nein. Mitmachen auf der Bühne ist freiwillig.</p></details>
             <details><summary>Wird an dem Abend gefilmt?<span aria-hidden="true">+</span></summary><p>Das ist geplant. Die finalen Hinweise zu Aufnahmen und Bildrechten werden vor der Veröffentlichung ergänzt.</p></details>
@@ -195,6 +198,7 @@ function LandingPage({ confirmationMode = false }: { confirmationMode?: boolean 
             <a href="https://tinder.com/privacy/intl/de/?lang=de" target="_blank" rel="noreferrer">Datenschutz</a>
           </div>
         </div>
+        <p className="producer-disclaimer">Produced by Instant Waves</p>
       </footer>
     </>
   )
@@ -213,7 +217,8 @@ function ApplicationFormPage() {
 
   return <main className="application-page">
     <header className="application-page-header"><a className="wordmark" href={import.meta.env.BASE_URL} aria-label="Group Hangouts Comedy Night Startseite"><span>GROUP HANGOUTS<span className="wordmark-sub">COMEDY NIGHT · HAMBURG</span></span></a></header>
-    <div className="application-page-content"><a className="application-back-link" href={import.meta.env.BASE_URL}>← Zurück zum Event</a><section className="application-form-heading"><p className="eyebrow">GROUP HANGOUTS COMEDY NIGHT · HAMBURG</p><h1>Meldet euer<br /><em>Team an.</em></h1><p>Erzählt uns von eurer Gruppe und bewerbt euch für einen Platz bei der Show. Eure Freund:innen können separat bestätigen.</p><div className="application-page-details"><span>{eventConfig.date}</span><span>{eventConfig.time}</span><span>{eventConfig.city}</span></div></section><section className="jotform-panel" aria-label="Anmeldeformular für Teams"><p className="privacy-consent-link"><a href={`${import.meta.env.BASE_URL}datenschutzhinweise/`}>Datenschutzhinweise lesen</a></p><div id="jotform-mount"><noscript><a href="https://form.jotform.com/263473927897074">Anmeldeformular öffnen</a></noscript></div></section><p className="application-page-footnote">Leitet den Bestätigungslink nach eurer Anmeldung so schnell wie möglich an eure Freund:innen weiter.</p><ContactNote /></div>
+    <div className="application-page-content"><a className="application-back-link" href={import.meta.env.BASE_URL}>← Zurück zum Event</a><section className="application-form-heading"><p className="eyebrow">TINDER EVENT · GROUP HANGOUTS COMEDY NIGHT</p><h1>Meldet euer<br /><em>Team an.</em></h1><p>Erzählt uns von eurer Gruppe und bewerbt euch für einen Platz bei der Show. Eure Freund:innen können separat bestätigen. Jede Person braucht ein Tinder-Profil. Wenn ihr ausgewählt werdet, steht ihr mit eurem vollen Namen auf der Gästeliste. Ein QR-Code ist nicht nötig; bringt euren Ausweis mit.</p><div className="application-page-details"><span>{eventConfig.date}</span><span>{eventConfig.time}</span><span>{eventConfig.city}</span></div></section><section className="jotform-panel" aria-label="Anmeldeformular für Teams"><p className="privacy-consent-link"><a href={`${import.meta.env.BASE_URL}datenschutzhinweise/`}>Datenschutzhinweise lesen</a></p><div id="jotform-mount"><noscript><a href="https://form.jotform.com/263473927897074">Anmeldeformular öffnen</a></noscript></div></section><p className="application-page-footnote">Leitet den Bestätigungslink sofort an eure Freund:innen weiter. Alle müssen innerhalb von 48 Stunden bestätigen. Wenn ihr nicht kommen könnt, nutzt bitte den Absagelink in eurer Zusage-E-Mail.</p><ContactNote /></div>
+    <p className="producer-disclaimer application-disclaimer">Produced by Instant Waves</p>
   </main>
 }
 
@@ -233,6 +238,7 @@ function PrivacyPage() {
       <section><h2>Welche Rechte hast du?</h2><p>Du kannst nach Maßgabe der DSGVO Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit verlangen. Gegen eine Verarbeitung auf Grundlage berechtigter Interessen kannst du aus Gründen deiner besonderen Situation Widerspruch einlegen. Du kannst dich bei einer Datenschutzaufsichtsbehörde beschweren, etwa an deinem Wohn- oder Arbeitsort. Für Anfragen und Widerrufe nutze die oben genannte Kontaktadresse.</p></section>
       <section><h2>Einwilligung in Foto-, Film- und Tonaufnahmen</h2><p>Bei der Comedy Night begleitet ein Produktionsteam die Veranstaltung. Wenn du einwilligst, kann das Team dich als Teil des Publikums oder bei Aktivitäten filmen und fotografieren sowie deine Stimme aufnehmen, soweit sie bei einer Filmaufnahme hörbar ist. Du kannst in fertigen Videos und auf Fotos erkennbar sein. Das Material kann für die Dokumentation der Veranstaltung und für Beiträge zur Eventkampagne bearbeitet und verwendet werden.</p><p><strong>Noch festzulegen:</strong> konkrete Websites und Social-Media-Kanäle von Instant Waves und/oder Tinder sowie die Nutzungsdauer. Bezahlte Werbung muss, falls vorgesehen, ausdrücklich benannt und gesondert geprüft werden. Öffentlich veröffentlichte Inhalte können weltweit abrufbar sein.</p><p>Die Einwilligung ist freiwillig und kann jederzeit per E-Mail an <a href="mailto:filip@instantwaves.com">filip@instantwaves.com</a> mit Wirkung für die Zukunft widerrufen werden. Die bis zum Widerruf erfolgte Verarbeitung bleibt rechtmäßig. Die Teilnahme ist auch ohne Einwilligung möglich. Wenn du keine Aufnahmen möchtest, kannst du dich vor Ort beim Eventteam melden. Aufnahmefreie Bereiche und der Ablauf vor Ort müssen noch bestätigt werden.</p><blockquote>Ich willige freiwillig ein, dass beim Event Foto-, Film- und dazugehörige Tonaufnahmen von mir erstellt, bearbeitet und für die in den Datenschutzhinweisen beschriebenen Zwecke und Kanäle verwendet und veröffentlicht werden dürfen. Ich kann die Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen.</blockquote><p>Als Rechtsgrundlage für diese Einwilligung nennt der Entwurf Art. 6 Abs. 1 lit. a in Verbindung mit Art. 7 DSGVO.</p></section>
       <p className="privacy-back"><a href={`${import.meta.env.BASE_URL}application-form/`}>Zurück zur Anmeldung →</a></p>
+      <p className="producer-disclaimer application-disclaimer">Produced by Instant Waves</p>
     </article>
   </main>
 }
