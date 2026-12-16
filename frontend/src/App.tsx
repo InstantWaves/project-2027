@@ -167,6 +167,21 @@ function LandingPage({ confirmationMode = false }: { confirmationMode?: boolean 
           </div>
         </section>
 
+        <section className="group-hangouts-feature" id="group-hangouts" aria-labelledby="group-hangouts-title">
+          <div className="group-hangouts-inner">
+            <header className="group-hangouts-heading">
+              <div><p className="eyebrow">TINDER GROUP HANGOUTS</p><h2 id="group-hangouts-title">Erst als Gruppe matchen.<br /><em>Dann zusammen los.</em></h2></div>
+              <p>Mit Tinder Group Hangouts erstellt ihr eine Gruppe mit Freund:innen, plant eine Aktivität und entdeckt andere Gruppen. Wenn ihr euch gegenseitig liked, startet ein gemeinsamer Gruppenchat. So könnt ihr euren Hangout direkt zusammen planen. Die Funktion ist in ausgewählten Märkten verfügbar; die Bewerbung für dieses Event läuft separat über diese Website.</p>
+            </header>
+            <div className="group-hangouts-gallery" aria-label="Tinder Group Hangouts Screenshots">
+              <figure><img src={publicAsset('images/group-hangouts/01-match-confirmed.webp')} alt="Tinder-Bildschirm mit der Meldung Du bist dabei und einer gemeinsamen Gruppenaktivität" loading="lazy" decoding="async" /><figcaption>Ihr seid dabei</figcaption></figure>
+              <figure><img src={publicAsset('images/group-hangouts/02-group-match.webp')} alt="Tinder Group Hangouts zeigt ein Match zwischen zwei Freundesgruppen" loading="lazy" decoding="async" /><figcaption>Gruppen matchen</figcaption></figure>
+              <figure><img src={publicAsset('images/group-hangouts/03-discover-group-hangouts.webp')} alt="Tinder Group Hangouts stellt Gruppenprofile und die Gruppenfunktion vor" loading="lazy" decoding="async" /><figcaption>Andere Gruppen entdecken</figcaption></figure>
+              <figure><img src={publicAsset('images/group-hangouts/04-plan-hangout.webp')} alt="Tinder-Bildschirm zum Planen eines Hangouts mit Aktivität und Zeitpunkt" loading="lazy" decoding="async" /><figcaption>Hangout planen</figcaption></figure>
+            </div>
+          </div>
+        </section>
+
         <section className="faq-section section-wrap" id="fragen" aria-labelledby="faq-title">
           <div className="faq-heading"><p className="eyebrow">07 / GUT ZU WISSEN</p><h2 id="faq-title">Noch Fragen?</h2><p>Die Antworten werden vor dem Start mit den finalen Veranstaltungsdetails ergänzt.</p></div>
           <div className="faq-list">
