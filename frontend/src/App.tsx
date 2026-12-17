@@ -210,7 +210,7 @@ function LandingPage({ confirmationMode = false }: { confirmationMode?: boolean 
           <div>
             <a href="https://www.mariaziffy.de/" target="_blank" rel="noreferrer">Maria Ziffy</a>
             <a href="https://www.birdlandhamburg.de/location/" target="_blank" rel="noreferrer">Birdland Hamburg</a>
-            <a href="https://tinder.com/privacy/intl/de/?lang=de" target="_blank" rel="noreferrer">Datenschutz</a>
+            <a href="https://tinder.com/privacy/intl/de/?lang=de" target="_blank" rel="noreferrer">Datenschutz (Tinder)</a>
           </div>
         </div>
         <p className="producer-disclaimer">Diese Ticketing-Website wird von Instant Waves Media GmbH betrieben. Mit dem Aufruf dieser Website erklärst du dich mit den Nutzungsbedingungen von Instant Waves Media GmbH einverstanden. Informationen zum Datenschutz findest du in den Datenschutzerklärungen von <a href="https://instantwaves.de/privacy-policy/" target="_blank" rel="noreferrer">Instant Waves Media GmbH</a> und <a href="https://policies.tinder.com/privacy/intl/en/" target="_blank" rel="noreferrer">Tinder</a>.</p>
