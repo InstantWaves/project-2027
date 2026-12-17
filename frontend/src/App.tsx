@@ -80,25 +80,52 @@ const normalizedRoutePath = routePath.replace(/\/$/, '')
 const isConfirmPage = normalizedRoutePath === '/confirm'
 const isApplicationPage = normalizedRoutePath === '/application-form'
 const isPrivacyPage = normalizedRoutePath === '/datenschutzhinweise'
+const isImprintPage = normalizedRoutePath === '/impressum'
 const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path}`
+
+function applicationFormHref() {
+  const query = typeof window === 'undefined' ? '' : window.location.search
+  return `${import.meta.env.BASE_URL}application-form/${query}`
+}
+
+type CtaLocation = 'header' | 'hero' | 'group-hangouts' | 'bottom-band'
+
+function CtaButton({ location, className = '' }: { location: CtaLocation; className?: string }) {
+  const label = location === 'header' || location === 'hero' ? 'Crew anmelden' : 'Bewirbt euch hier'
+
+  return (
+    <a
+      className={`button cta-button cta-button--${location} ${className}`.trim()}
+      href={applicationFormHref()}
+      data-cta={location}
+    >
+      {label}<span aria-hidden="true">→</span>
+    </a>
+  )
+}
 
 function App() {
   const language = 'de' as const
 
   useLayoutEffect(() => {
     document.documentElement.lang = language
-    document.title = 'Dating ist ein Joke · Comedy mit Maria Ziffy'
+    document.title = isApplicationPage ? 'Crew anmelden · Tinder Group Hangouts'
+      : isConfirmPage ? 'Bestätigung · Tinder Group Hangouts'
+      : isPrivacyPage ? 'Datenschutzhinweise · Tinder Group Hangouts'
+      : isImprintPage ? 'Impressum · Tinder Group Hangouts'
+      : 'Endlich wieder LOL in IRL statt im Group-Chat. · Tinder Group Hangouts'
     let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]')
     if (isConfirmPage || isApplicationPage) {
       if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.appendChild(robots) }
       robots.content = 'noindex, nofollow'
-    } else robots?.remove()
+    }
     const description = document.querySelector('meta[name="description"]')
     description?.setAttribute('content', isConfirmPage
       ? 'Bestätige deine Teilnahme an der Group Hangouts Comedy Night.'
       : isApplicationPage ? 'Meldet euer Team für die Group Hangouts Comedy Night in Hamburg an.'
       : isPrivacyPage ? 'Datenschutzhinweise zur Anmeldung und Teilnahme an der Group Hangouts Comedy Night in Hamburg.'
-      : 'Live Speed Dating Comedy in Hamburg mit Comedian Maria Ziffy im Birdland Jazzclub. Bewerbt euch als Gruppe.')
+      : isImprintPage ? 'Impressumsangaben zur Ticketing-Website von Instant Waves Media GmbH.'
+      : 'Das Tinder Group Hangouts Event mit Maria Ziffy: Stand-up-Comedy in Hamburg am 31. Januar 2027. Bewirb dich jetzt mit deiner Gruppe.')
     try { window.localStorage.setItem('grouphangoutslanguage', language) } catch { /* storage can be disabled */ }
     localizePage(language)
   }, [language, isConfirmPage])
@@ -106,6 +133,7 @@ function App() {
   if (isConfirmPage) return <ConfirmationPage />
   if (isApplicationPage) return <ApplicationFormPage />
   if (isPrivacyPage) return <PrivacyPage />
+  if (isImprintPage) return <ImpressumPage />
 
   return <LandingPage />
 }
@@ -114,10 +142,10 @@ function LandingPage({ confirmationMode = false }: { confirmationMode?: boolean 
   return (
     <>
       {!confirmationMode && <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="Tinder - Dating is a joke">
-          <span>TINDER<span className="wordmark-sub">DATING IS A JOKE</span></span>
+        <a className="wordmark" href="#top" aria-label="Group Hangouts Comedy Night Startseite">
+          <span>GROUP HANGOUTS<span className="wordmark-sub">COMEDY NIGHT · HAMBURG</span></span>
         </a>
-        <a className="tinder-header-logo" href="https://tinder.com/about#tinder-features" aria-label="Über Tinder"><img src={publicAsset('images/tinder-logo-red.png')} alt="TINDER" /></a>
+        <a className="tinder-header-logo" href="#top" aria-label="Zur Startseite"><img src={publicAsset('images/tinder-logo-brand.png')} alt="TINDER" /></a>
         <nav className="desktop-nav" aria-label="Hauptnavigation">
           <a href="#top">Die Show</a>
           <a href="#ablauf">Ablauf</a>
@@ -128,28 +156,37 @@ function LandingPage({ confirmationMode = false }: { confirmationMode?: boolean 
           <a href="#ablauf">Ablauf</a>
           <a href="#fragen">FAQ</a>
         </nav>
-        <a className="button button-small header-cta" href={`${import.meta.env.BASE_URL}application-form/`}>Mit Freund:innen anmelden <span aria-hidden="true">↗</span></a>
+        <CtaButton location="header" className="button-small header-cta" />
       </header>}
 
       <main id="top">
-        <div className="free-event-banner">Tinder Event · Eintritt frei</div>
         <section className="hero section-wrap" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="eyebrow"><span className="eyebrow-line" /> LIVE SPEEDDATING-COMEDY</p>
-            <h1 id="hero-title">Lachen. Treffen.<br /><span>Live dabei.</span></h1>
-            <p className="hero-claim">Ein Live-Speed-Dating-Comedyabend mit Comedian <a href="https://www.mariaziffy.de/" target="_blank" rel="noreferrer">Maria Ziffy</a>. Bringt eure Gruppe mit und lernt neue Leute kennen.</p>
-            <div className="event-meta" aria-label="Vorläufige Veranstaltungsdaten">
-              <span><strong>{eventConfig.date}</strong><small>{eventConfig.eventFactsConfirmed ? 'bestätigt' : 'geplant'}</small></span>
+            <p className="eyebrow"><span className="eyebrow-line" /> TINDER GROUP HANGOUT MIT MARIA ZIFFY</p>
+            <h1 id="hero-title">Endlich wieder<br />LOL in IRL statt im<br /><span>Group-Chat.</span></h1>
+            <p className="hero-claim">Das Tinder Group Hangouts Event mit <a href="https://www.mariaziffy.de/" target="_blank" rel="noreferrer">Maria Ziffy<span className="sr-only"> (öffnet in neuem Tab)</span></a>. Bewirb dich jetzt mit deiner Gruppe für einen Stand-up-Comedy-Abend. Kommt zu dritt und geht zu sechst.</p>
+            <div className="event-meta" aria-label="Veranstaltungsdaten">
+              <span><strong>{eventConfig.date}</strong><small>{eventConfig.weekday}</small></span>
               <i aria-hidden="true" />
-              <span><strong>{eventConfig.time}</strong><small>{eventConfig.eventFactsConfirmed ? 'bestätigt' : 'geplant'}</small></span>
+              <span><strong>{eventConfig.time}</strong><small>Beginn</small></span>
               <i aria-hidden="true" />
-              <span><strong>{eventConfig.city}</strong><small><a className="event-venue-link" href={eventConfig.venueUrl} target="_blank" rel="noreferrer">{eventConfig.venueLabel}</a></small></span>
+              <span><strong>{eventConfig.city}</strong><small><a className="event-venue-link" href={eventConfig.venueUrl} target="_blank" rel="noreferrer">{eventConfig.venueLabel}<span className="sr-only"> (öffnet in neuem Tab)</span></a></small></span>
             </div>
-            <p className="hero-note">Gruppen ab 3 Personen · Ab 18 · Auswahl statt Einlassgarantie</p>
+            {!confirmationMode && <CtaButton location="hero" />}
+            <p className="hero-note">Dreier-Gruppen · Ab 18 · Nur mit Bewerbung</p>
           </div>
           <figure className="hero-comedian-photo">
-            <img src={publicAsset('images/maria.jpg')} alt="Maria Ziffy, Comedian der Live-Speed-Dating-Show" fetchPriority="high" />
-            <figcaption>Foto: <a href="https://www.mariaziffy.de/" target="_blank" rel="noreferrer">Maria Ziffy</a></figcaption>
+            <img
+              src={publicAsset('images/maria-1000.webp')}
+              srcSet={`${publicAsset('images/maria-640.webp')} 640w, ${publicAsset('images/maria-1000.webp')} 1000w, ${publicAsset('images/maria-1400.webp')} 1400w`}
+              sizes="(max-width: 800px) 100vw, 50vw"
+              width="1400"
+              height="2100"
+              alt="Maria Ziffy, Comedian des Tinder Group Hangouts Events"
+              fetchPriority="high"
+              decoding="async"
+            />
+            <figcaption>Foto: <a href="https://www.mariaziffy.de/" target="_blank" rel="noreferrer">Maria Ziffy<span className="sr-only"> (öffnet in neuem Tab)</span></a></figcaption>
           </figure>
           <div className="hero-bottomline"><span>HAMBURG · JANUAR 2027</span><span>LAUT LACHEN. ZUSAMMEN KOMMEN.</span></div>
         </section>
@@ -157,13 +194,12 @@ function LandingPage({ confirmationMode = false }: { confirmationMode?: boolean 
 
         <section className="steps-section section-wrap" id="ablauf" aria-labelledby="steps-title">
           <div className="section-heading">
-            <div><p className="eyebrow">02 / IN DREI SCHRITTEN</p><h2 id="steps-title">So läuft’s.</h2></div>
-            <p>Eine Person bewirbt die Gruppe. Alle weiteren Personen bestätigen über einen direkten Link bis zum 19. Januar, 23:59 Uhr.</p>
+            <div><h2 id="steps-title">So kommt ihr zum Event</h2></div>
           </div>
           <div className="steps-grid">
-            <article className="step-card"><span className="step-number">01</span><div className="step-graphic graphic-people" aria-hidden="true"><b>●</b><b>●</b><b>●</b></div><h3>Gruppe bewerben</h3><p>Eine Person trägt eure Gruppe ein. Gruppen ab drei Personen, alle mindestens 18.</p></article>
-            <article className="step-card"><span className="step-number">02</span><div className="step-graphic graphic-check" aria-hidden="true"><span>✓</span><span>✓</span><span>✓</span></div><h3>Alle bestätigen</h3><p>Alle weiteren Personen bestätigen ihre Teilnahme über den direkten Link innerhalb von 48 Stunden, spätestens bis zum 19. Januar, 23:59 Uhr.</p></article>
-            <article className="step-card"><span className="step-number">03</span><div className="step-graphic graphic-date" aria-hidden="true"><span>22</span><small>JAN</small></div><h3>Kommt mit eurem Freundeskreis</h3><p>Am 22. Januar erfahrt ihr, ob ihr ausgewählt wurdet. Euer voller Name steht dann auf der Gästeliste.</p></article>
+            <article className="step-card"><span className="step-number">01</span><div className="step-graphic graphic-people" aria-hidden="true"><b>●</b><b>●</b><b>●</b></div><h3>Bewerbt eure Gruppe</h3><p>Ihr müsst zu dritt und über 18 Jahre alt sein. <a className="step-apply-link" href={applicationFormHref()}>Bewerbt euch hier →</a></p></article>
+            <article className="step-card"><span className="step-number">02</span><div className="step-graphic graphic-check" aria-hidden="true"><span>✓</span><span>✓</span><span>✓</span></div><h3>Bestätigungsmail</h3><p>Ihr habt 48 Stunden, um eure Teilnahme zu bestätigen.</p></article>
+            <article className="step-card"><span className="step-number">03</span><div className="step-graphic graphic-date" aria-hidden="true"><span>22</span><small>JAN</small></div><h3>Tickets</h3><p>Am {eventConfig.selectionDate} bekommen ausgewählte Gruppen eine Bestätigung für die Gästeliste.</p></article>
           </div>
         </section>
 
@@ -171,23 +207,26 @@ function LandingPage({ confirmationMode = false }: { confirmationMode?: boolean 
           <div className="group-hangouts-inner">
             <header className="group-hangouts-heading">
               <div><p className="eyebrow">TINDER GROUP HANGOUTS</p><h2 id="group-hangouts-title">Erst als Gruppe matchen.<br /><em>Dann zusammen los.</em></h2></div>
-              <p>Mit Tinder Group Hangouts erstellt ihr eine Gruppe mit Freund:innen, plant eine Aktivität und entdeckt andere Gruppen. Wenn ihr euch gegenseitig liked, startet ein gemeinsamer Gruppenchat. So könnt ihr euren Hangout direkt zusammen planen. Die Funktion ist in ausgewählten Märkten verfügbar; die Bewerbung für dieses Event läuft separat über diese Website.</p>
+              <div className="group-hangouts-copy">
+                <p>Mit Tinder Group Hangouts erstellt ihr eine Gruppe mit Freund:innen, plant eine Aktivität und entdeckt andere Gruppen. Wenn ihr euch gegenseitig liked, startet ein gemeinsamer Gruppenchat. So könnt ihr euren Hangout direkt zusammen planen. Die Funktion ist in ausgewählten Märkten verfügbar; die Bewerbung für dieses Event läuft separat über diese Website.</p>
+                {!confirmationMode && <CtaButton location="group-hangouts" />}
+              </div>
             </header>
             <div className="group-hangouts-gallery" aria-label="Tinder Group Hangouts Screenshots">
-              <figure><img src={publicAsset('images/group-hangouts/01-match-confirmed.webp')} alt="Tinder-Bildschirm mit der Meldung Du bist dabei und einer gemeinsamen Gruppenaktivität" loading="lazy" decoding="async" /><figcaption>Ihr seid dabei</figcaption></figure>
-              <figure><img src={publicAsset('images/group-hangouts/02-group-match.webp')} alt="Tinder Group Hangouts zeigt ein Match zwischen zwei Freundesgruppen" loading="lazy" decoding="async" /><figcaption>Gruppen matchen</figcaption></figure>
-              <figure><img src={publicAsset('images/group-hangouts/03-discover-group-hangouts.webp')} alt="Tinder Group Hangouts stellt Gruppenprofile und die Gruppenfunktion vor" loading="lazy" decoding="async" /><figcaption>Andere Gruppen entdecken</figcaption></figure>
-              <figure><img src={publicAsset('images/group-hangouts/04-plan-hangout.webp')} alt="Tinder-Bildschirm zum Planen eines Hangouts mit Aktivität und Zeitpunkt" loading="lazy" decoding="async" /><figcaption>Hangout planen</figcaption></figure>
+              <figure><img src={publicAsset('images/group-hangouts/01-match-confirmed-900.webp')} srcSet={`${publicAsset('images/group-hangouts/01-match-confirmed-600.webp')} 600w, ${publicAsset('images/group-hangouts/01-match-confirmed-900.webp')} 900w`} sizes="(max-width: 800px) 68vw, 22vw" width="900" height="1950" alt="Tinder-Bildschirm mit der Meldung Du bist dabei und einer gemeinsamen Gruppenaktivität" loading="lazy" decoding="async" /><figcaption>Ihr seid dabei</figcaption></figure>
+              <figure><img src={publicAsset('images/group-hangouts/02-group-match-900.webp')} srcSet={`${publicAsset('images/group-hangouts/02-group-match-600.webp')} 600w, ${publicAsset('images/group-hangouts/02-group-match-900.webp')} 900w`} sizes="(max-width: 800px) 68vw, 22vw" width="900" height="1950" alt="Tinder Group Hangouts zeigt ein Match zwischen zwei Freundesgruppen" loading="lazy" decoding="async" /><figcaption>Gruppen matchen</figcaption></figure>
+              <figure><img src={publicAsset('images/group-hangouts/03-discover-group-hangouts-900.webp')} srcSet={`${publicAsset('images/group-hangouts/03-discover-group-hangouts-600.webp')} 600w, ${publicAsset('images/group-hangouts/03-discover-group-hangouts-900.webp')} 900w`} sizes="(max-width: 800px) 68vw, 22vw" width="900" height="1950" alt="Tinder Group Hangouts stellt Gruppenprofile und die Gruppenfunktion vor" loading="lazy" decoding="async" /><figcaption>Andere Gruppen entdecken</figcaption></figure>
+              <figure><img src={publicAsset('images/group-hangouts/04-plan-hangout-900.webp')} srcSet={`${publicAsset('images/group-hangouts/04-plan-hangout-600.webp')} 600w, ${publicAsset('images/group-hangouts/04-plan-hangout-900.webp')} 900w`} sizes="(max-width: 800px) 68vw, 22vw" width="900" height="1950" alt="Tinder-Bildschirm zum Planen eines Hangouts mit Aktivität und Zeitpunkt" loading="lazy" decoding="async" /><figcaption>Hangout planen</figcaption></figure>
             </div>
           </div>
         </section>
 
         <section className="faq-section section-wrap" id="fragen" aria-labelledby="faq-title">
-          <div className="faq-heading"><p className="eyebrow">07 / GUT ZU WISSEN</p><h2 id="faq-title">Noch Fragen?</h2><p>Die Antworten werden vor dem Start mit den finalen Veranstaltungsdetails ergänzt.</p></div>
+          <div className="faq-heading"><p className="eyebrow">GUT ZU WISSEN</p><h2 id="faq-title">Noch Fragen?</h2><p>Die Antworten werden vor dem Start mit den finalen Veranstaltungsdetails ergänzt.</p></div>
           <div className="faq-list">
             <details><summary>Kostet die Teilnahme etwas?<span aria-hidden="true">+</span></summary><p>Laut aktuellem Briefing ist die Teilnahme kostenlos. Die finale Information wird vor der Veröffentlichung bestätigt.</p></details>
             <details><summary>Wer kann sich bewerben?<span aria-hidden="true">+</span></summary><p>Eine Person bewirbt sich für eine Gruppe mit mindestens drei Personen. Alle müssen mindestens 18 Jahre alt sein und ein Tinder-Profil haben. Alle weiteren Gruppenmitglieder bestätigen ihre Teilnahme innerhalb von 48 Stunden, spätestens bis zum 19. Januar 2027, 23:59 Uhr.</p></details>
-            <details><summary>Wann erfahren wir, ob wir ausgewählt wurden?<span aria-hidden="true">+</span></summary><p>Die Bewerbung ist bis zum 17. Januar 2027, 23:59 Uhr möglich. Die letzte Frist für Freund:innen-Bestätigungen ist der 19. Januar, 23:59 Uhr. Am 22. Januar erhalten alle Gruppen eine Zu- oder Absage; nicht ausgewählte Gruppen kommen auf die Warteliste. Die Gruppenleitung muss einen zugesagten Platz bis zum 25. Januar, 12:00 Uhr bestätigen. Wartelistengruppen werden am 26. Januar kontaktiert und müssen bis zum 28. Januar bestätigen. Am 29. Januar senden wir die letzten Veranstaltungsinformationen.</p></details>
+            <details><summary>Wann erfahren wir, ob wir ausgewählt wurden?<span aria-hidden="true">+</span></summary><p>Die Bewerbung ist bis zum {eventConfig.applicationDeadline} möglich. Die letzte Frist für Freund:innen-Bestätigungen ist der {eventConfig.friendConfirmationDeadline}. Am {eventConfig.selectionDate} erhalten alle Gruppen eine Zu- oder Absage; nicht ausgewählte Gruppen kommen auf die Warteliste. Die Gruppenleitung muss einen zugesagten Platz bis zum {eventConfig.groupConfirmationDeadline} bestätigen. Wartelistengruppen werden am {eventConfig.waitlistContactDate} kontaktiert und müssen bis zum {eventConfig.waitlistConfirmationDeadline} bestätigen. Am {eventConfig.finalInformationDate} senden wir die letzten Veranstaltungsinformationen.</p></details>
             <details><summary>Wie kommen wir zur Veranstaltung?<span aria-hidden="true">+</span></summary><p>Wenn ihr ausgewählt werdet und euren Platz bestätigt, stehen eure vollständigen Namen auf der Gästeliste. Ein QR-Code oder Ticket ist nicht nötig. Bringt bitte euren Ausweis mit; die Namen auf der Gästeliste müssen mit dem Ausweis übereinstimmen.</p></details>
             <details><summary>Was tun, wenn wir doch nicht kommen können?<span aria-hidden="true">+</span></summary><p>Bitte sagt über den Absagelink in eurer E-Mail ab, damit eine Gruppe von der Warteliste euren Platz übernehmen kann.</p></details>
             <details><summary>Bekommen wir sicher einen Platz?<span aria-hidden="true">+</span></summary><p>Nein. Die Bewerbung garantiert keinen Einlass. Die Gruppen werden nach Bewerbungsschluss ausgewählt.</p></details>
@@ -198,22 +237,23 @@ function LandingPage({ confirmationMode = false }: { confirmationMode?: boolean 
           </div>
         </section>
         {!confirmationMode && <section className="bottom-register-section" aria-label="Team-Anmeldung">
-          <a className="button bottom-register-button" href={`${import.meta.env.BASE_URL}application-form/`}>Mit Freund:innen anmelden <span aria-hidden="true">↗</span></a>
+          <CtaButton location="bottom-band" className="bottom-register-button" />
         </section>}
       </main>
       <footer className="site-footer">
         <a className="tinder-wordmark-bottom" href="https://tinder.com/" target="_blank" rel="noreferrer" aria-label="Tinder Website öffnen">
-          <img src={publicAsset('images/tinder-logo-red.png')} alt="Tinder" />
+          <img src={publicAsset('images/tinder-logo-inverse.png')} alt="Tinder" />
+          <span className="sr-only"> (öffnet in neuem Tab)</span>
         </a>
         <div className="footer-bottom">
           <span>© 2027 · EVENTKONZEPT · HAMBURG</span>
           <div>
-            <a href="https://www.mariaziffy.de/" target="_blank" rel="noreferrer">Maria Ziffy</a>
-            <a href="https://www.birdlandhamburg.de/location/" target="_blank" rel="noreferrer">Birdland Hamburg</a>
-            <a href="https://tinder.com/privacy/intl/de/?lang=de" target="_blank" rel="noreferrer">Datenschutz (Tinder)</a>
+            <a href="https://www.mariaziffy.de/" target="_blank" rel="noreferrer">Maria Ziffy<span className="sr-only"> (öffnet in neuem Tab)</span></a>
+            <a href="https://www.birdlandhamburg.de/location/" target="_blank" rel="noreferrer">Birdland Hamburg<span className="sr-only"> (öffnet in neuem Tab)</span></a>
+            <a href={`${import.meta.env.BASE_URL}impressum/`}>Impressum</a>
           </div>
         </div>
-        <p className="producer-disclaimer">Diese Ticketing-Website wird von Instant Waves Media GmbH betrieben. Mit dem Aufruf dieser Website erklärst du dich mit den Nutzungsbedingungen von Instant Waves Media GmbH einverstanden. Informationen zum Datenschutz findest du in den Datenschutzerklärungen von <a href="https://instantwaves.de/privacy-policy/" target="_blank" rel="noreferrer">Instant Waves Media GmbH</a> und <a href="https://policies.tinder.com/privacy/intl/en/" target="_blank" rel="noreferrer">Tinder</a>.</p>
+        <p className="producer-disclaimer">Diese Ticketing-Website wird von Instant Waves Media GmbH betrieben. Mit dem Aufruf dieser Website erklärst du dich mit den Nutzungsbedingungen von Instant Waves Media GmbH einverstanden. Informationen zum Datenschutz findest du in den Datenschutzerklärungen von <a href="https://instantwaves.de/privacy-policy/" target="_blank" rel="noreferrer">Instant Waves Media GmbH<span className="sr-only"> (öffnet in neuem Tab)</span></a> und <a href="https://policies.tinder.com/privacy/intl/en/" target="_blank" rel="noreferrer">Tinder<span className="sr-only"> (öffnet in neuem Tab)</span></a>.</p>
       </footer>
     </>
   )
@@ -254,6 +294,17 @@ function PrivacyPage() {
       <section><h2>Einwilligung in Foto-, Film- und Tonaufnahmen</h2><p>Bei der Comedy Night begleitet ein Produktionsteam die Veranstaltung. Wenn du einwilligst, kann das Team dich als Teil des Publikums oder bei Aktivitäten filmen und fotografieren sowie deine Stimme aufnehmen, soweit sie bei einer Filmaufnahme hörbar ist. Du kannst in fertigen Videos und auf Fotos erkennbar sein. Das Material kann für die Dokumentation der Veranstaltung und für Beiträge zur Eventkampagne bearbeitet und verwendet werden.</p><p><strong>Noch festzulegen:</strong> konkrete Websites und Social-Media-Kanäle von Instant Waves und/oder Tinder sowie die Nutzungsdauer. Bezahlte Werbung muss, falls vorgesehen, ausdrücklich benannt und gesondert geprüft werden. Öffentlich veröffentlichte Inhalte können weltweit abrufbar sein.</p><p>Die Einwilligung ist freiwillig und kann jederzeit per E-Mail an <a href="mailto:filip@instantwaves.com">filip@instantwaves.com</a> mit Wirkung für die Zukunft widerrufen werden. Die bis zum Widerruf erfolgte Verarbeitung bleibt rechtmäßig. Die Teilnahme ist auch ohne Einwilligung möglich. Wenn du keine Aufnahmen möchtest, kannst du dich vor Ort beim Eventteam melden. Aufnahmefreie Bereiche und der Ablauf vor Ort müssen noch bestätigt werden.</p><blockquote>Ich willige freiwillig ein, dass beim Event Foto-, Film- und dazugehörige Tonaufnahmen von mir erstellt, bearbeitet und für die in den Datenschutzhinweisen beschriebenen Zwecke und Kanäle verwendet und veröffentlicht werden dürfen. Ich kann die Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen.</blockquote><p>Als Rechtsgrundlage für diese Einwilligung nennt der Entwurf Art. 6 Abs. 1 lit. a in Verbindung mit Art. 7 DSGVO.</p></section>
       <p className="privacy-back"><a href={`${import.meta.env.BASE_URL}application-form/`}>Zurück zur Anmeldung →</a></p>
       <p className="producer-disclaimer application-disclaimer">Diese Ticketing-Website wird von Instant Waves Media GmbH betrieben. Mit dem Aufruf dieser Website erklärst du dich mit den Nutzungsbedingungen von Instant Waves Media GmbH einverstanden. Informationen zum Datenschutz findest du in den Datenschutzerklärungen von <a href="https://instantwaves.de/privacy-policy/" target="_blank" rel="noreferrer">Instant Waves Media GmbH</a> und <a href="https://policies.tinder.com/privacy/intl/en/" target="_blank" rel="noreferrer">Tinder</a>.</p>
+    </article>
+  </main>
+}
+
+function ImpressumPage() {
+  return <main className="application-page">
+    <header className="application-page-header"><a className="wordmark" href={import.meta.env.BASE_URL} aria-label="Zur Startseite"><span>GROUP HANGOUTS<span className="wordmark-sub">COMEDY NIGHT · HAMBURG</span></span></a></header>
+    <article className="application-page-content privacy-content">
+      <a className="application-back-link" href={import.meta.env.BASE_URL}>← Zurück zum Event</a>
+      <h1>Impressum</h1>
+      <p>Die Impressumsangaben werden vor dem Start ergänzt.</p>
     </article>
   </main>
 }
