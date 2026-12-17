@@ -87,7 +87,7 @@ function App() {
 
   useLayoutEffect(() => {
     document.documentElement.lang = language
-    document.title = isConfirmPage ? 'Teilnahme bestätigen · Group Hangouts Comedy Night' : isApplicationPage ? 'Team anmelden · Group Hangouts Comedy Night' : isPrivacyPage ? 'Datenschutzhinweise · Group Hangouts Comedy Night' : 'Group Hangouts Comedy Night · Hamburg'
+    document.title = 'Tinder - Dating is a joke'
     let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]')
     if (isConfirmPage || isApplicationPage) {
       if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.appendChild(robots) }
@@ -114,8 +114,8 @@ function LandingPage({ confirmationMode = false }: { confirmationMode?: boolean 
   return (
     <>
       {!confirmationMode && <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="Group Hangouts Comedy Night Startseite">
-          <span>GROUP HANGOUTS<span className="wordmark-sub">COMEDY NIGHT · HAMBURG</span></span>
+        <a className="wordmark" href="#top" aria-label="Tinder - Dating is a joke">
+          <span>TINDER<span className="wordmark-sub">DATING IS A JOKE</span></span>
         </a>
         <a className="tinder-header-logo" href="https://tinder.com/about#tinder-features" aria-label="Über Tinder"><img src={publicAsset('images/tinder-logo-red.png')} alt="TINDER" /></a>
         <nav className="desktop-nav" aria-label="Hauptnavigation">
@@ -231,7 +231,7 @@ function ApplicationFormPage() {
   }, [])
 
   return <main className="application-page">
-    <header className="application-page-header"><a className="wordmark" href={import.meta.env.BASE_URL} aria-label="Group Hangouts Comedy Night Startseite"><span>GROUP HANGOUTS<span className="wordmark-sub">COMEDY NIGHT · HAMBURG</span></span></a></header>
+    <header className="application-page-header"><a className="wordmark" href={import.meta.env.BASE_URL} aria-label="Tinder - Dating is a joke"><span>TINDER<span className="wordmark-sub">DATING IS A JOKE</span></span></a></header>
     <div className="application-page-content"><a className="application-back-link" href={import.meta.env.BASE_URL}>← Zurück zum Event</a><section className="application-form-heading"><p className="eyebrow">TINDER EVENT · GROUP HANGOUTS COMEDY NIGHT</p><h1>Meldet euer<br /><em>Team an.</em></h1><p>Erzählt uns von eurer Gruppe und bewerbt euch für einen Platz bei der Show. Eure Freund:innen können separat bestätigen. Jede Person braucht ein Tinder-Profil. Wenn ihr ausgewählt werdet, steht ihr mit eurem vollen Namen auf der Gästeliste. Ein QR-Code ist nicht nötig; bringt euren Ausweis mit.</p><div className="application-page-details"><span>{eventConfig.date}</span><span>{eventConfig.time}</span><span>{eventConfig.city}</span></div></section><section className="jotform-panel" aria-label="Anmeldeformular für Teams"><p className="privacy-consent-link"><a href={`${import.meta.env.BASE_URL}datenschutzhinweise/`}>Datenschutzhinweise lesen</a></p><div id="jotform-mount"><noscript><a href="https://form.jotform.com/263473927897074">Anmeldeformular öffnen</a></noscript></div></section><p className="application-page-footnote">Leitet den Bestätigungslink sofort an eure Freund:innen weiter. Alle müssen innerhalb von 48 Stunden bestätigen. Wenn ihr nicht kommen könnt, nutzt bitte den Absagelink in eurer Zusage-E-Mail.</p><ContactNote /></div>
     <p className="producer-disclaimer application-disclaimer">Produced by Instant Waves</p>
   </main>
@@ -239,7 +239,7 @@ function ApplicationFormPage() {
 
 function PrivacyPage() {
   return <main className="application-page privacy-page">
-    <header className="application-page-header"><a className="wordmark" href={import.meta.env.BASE_URL} aria-label="Group Hangouts Comedy Night Startseite"><span>GROUP HANGOUTS<span className="wordmark-sub">COMEDY NIGHT · HAMBURG</span></span></a></header>
+    <header className="application-page-header"><a className="wordmark" href={import.meta.env.BASE_URL} aria-label="Tinder - Dating is a joke"><span>TINDER<span className="wordmark-sub">DATING IS A JOKE</span></span></a></header>
     <article className="application-page-content privacy-content">
       <a className="application-back-link" href={`${import.meta.env.BASE_URL}application-form/`}>← Zurück zur Anmeldung</a>
       <p className="eyebrow">GROUP HANGOUTS COMEDY NIGHT · HAMBURG</p>
@@ -270,7 +270,7 @@ function ConfirmationPage() {
   }, [])
 
   return <><main className="application-page">
-    <header className="application-page-header"><a className="wordmark" href={import.meta.env.BASE_URL} aria-label="Group Hangouts Comedy Night Startseite"><span>GROUP HANGOUTS<span className="wordmark-sub">COMEDY NIGHT · HAMBURG</span></span></a></header>
+    <header className="application-page-header"><a className="wordmark" href={import.meta.env.BASE_URL} aria-label="Tinder - Dating is a joke"><span>TINDER<span className="wordmark-sub">DATING IS A JOKE</span></span></a></header>
     <div className="application-page-content">
       <a className="application-back-link" href={import.meta.env.BASE_URL}>← Zurück zum Event</a>
       <section className="application-form-heading"><p className="eyebrow">GROUP HANGOUTS COMEDY NIGHT · HAMBURG</p><h1>Bestätige deine<br /><em>Teilnahme.</em></h1><p>Bestätige deine Teilnahme mit deinem Team. Bitte fülle das Formular selbst aus.</p></section>
