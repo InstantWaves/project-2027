@@ -87,7 +87,7 @@ function App() {
 
   useLayoutEffect(() => {
     document.documentElement.lang = language
-    document.title = 'Tinder - Dating is a joke'
+    document.title = 'Dating ist ein Joke · Comedy mit Maria Ziffy'
     let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]')
     if (isConfirmPage || isApplicationPage) {
       if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.appendChild(robots) }
