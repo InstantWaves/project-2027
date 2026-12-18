@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { eventConfig } from './config/event'
 import './App.css'
 
@@ -88,18 +88,21 @@ function applicationFormHref() {
   return `${import.meta.env.BASE_URL}application-form/${query}`
 }
 
-type CtaLocation = 'header' | 'hero' | 'group-hangouts' | 'bottom-band'
+type CtaLocation = 'header' | 'hero' | 'group-hangouts' | 'bottom-band' | 'floating'
 
 function CtaButton({ location, className = '' }: { location: CtaLocation; className?: string }) {
-  const label = location === 'header' || location === 'hero' ? 'Crew anmelden' : 'Bewirbt euch hier'
+  const label = location === 'header' || location === 'hero' || location === 'floating' ? 'Crew anmelden' : 'Bewirbt euch hier'
 
   return (
     <a
       className={`button cta-button cta-button--${location} ${className}`.trim()}
       href={applicationFormHref()}
       data-cta={location}
+      aria-label={location === 'floating' ? 'Crew anmelden' : undefined}
     >
-      {label}<span aria-hidden="true">→</span>
+      <span className="cta-button-label cta-button-label--desktop">{label}</span>
+      {location === 'floating' && <span className="cta-button-label cta-button-label--mobile">Bewerbung</span>}
+      <span className="cta-button-arrow" aria-hidden="true">→</span>
     </a>
   )
 }
@@ -139,6 +142,28 @@ function App() {
 }
 
 function LandingPage({ confirmationMode = false }: { confirmationMode?: boolean }) {
+  const [heroCtaFloating, setHeroCtaFloating] = useState(false)
+
+  useEffect(() => {
+    if (confirmationMode) return
+    let heroCtaDocumentTop: number | undefined
+    const floatTriggerTop = 110
+    const updateFloatingState = () => {
+      const heroCta = document.querySelector<HTMLElement>('[data-cta="hero"]')
+      if (!heroCta) return
+      heroCtaDocumentTop ??= heroCta.getBoundingClientRect().top + window.scrollY
+      const shouldFloat = window.innerWidth > 800 && window.scrollY >= heroCtaDocumentTop - floatTriggerTop
+      setHeroCtaFloating(current => current === shouldFloat ? current : shouldFloat)
+    }
+    window.addEventListener('scroll', updateFloatingState, { passive: true })
+    window.addEventListener('resize', updateFloatingState)
+    updateFloatingState()
+    return () => {
+      window.removeEventListener('scroll', updateFloatingState)
+      window.removeEventListener('resize', updateFloatingState)
+    }
+  }, [confirmationMode])
+
   return (
     <>
       {!confirmationMode && <header className="site-header">
@@ -162,8 +187,8 @@ function LandingPage({ confirmationMode = false }: { confirmationMode?: boolean 
       <main id="top">
         <section className="hero section-wrap" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="eyebrow"><span className="eyebrow-line" /> TINDER GROUP HANGOUT MIT MARIA ZIFFY</p>
-            <h1 id="hero-title">Endlich wieder<br />LOL in IRL statt im<br /><span>Group-Chat.</span></h1>
+            <p className="eyebrow"><span className="eyebrow-line" /> Stand-Up Comedy Show mit Maria Ziffy</p>
+            <h1 id="hero-title">Live Laugh Love<br />mit deiner Crew</h1>
             <p className="hero-claim">Das Tinder Group Hangouts Event mit <a href="https://www.mariaziffy.de/" target="_blank" rel="noreferrer">Maria Ziffy<span className="sr-only"> (öffnet in neuem Tab)</span></a>. Bewirb dich jetzt mit deiner Gruppe für einen Stand-up-Comedy-Abend. Kommt zu dritt und geht zu sechst.</p>
             <div className="event-meta" aria-label="Veranstaltungsdaten">
               <span><strong>{eventConfig.date}</strong><small>{eventConfig.weekday}</small></span>
@@ -172,7 +197,7 @@ function LandingPage({ confirmationMode = false }: { confirmationMode?: boolean 
               <i aria-hidden="true" />
               <span><strong>{eventConfig.city}</strong><small><a className="event-venue-link" href={eventConfig.venueUrl} target="_blank" rel="noreferrer">{eventConfig.venueLabel}<span className="sr-only"> (öffnet in neuem Tab)</span></a></small></span>
             </div>
-            {!confirmationMode && <CtaButton location="hero" />}
+            {!confirmationMode && <div className={`hero-cta-slot${heroCtaFloating ? ' is-floating' : ''}`}><CtaButton location="hero" className={heroCtaFloating ? 'is-floating' : ''} /></div>}
             <p className="hero-note">Dreier-Gruppen · Ab 18 · Nur mit Bewerbung</p>
           </div>
           <figure className="hero-comedian-photo">
@@ -209,7 +234,6 @@ function LandingPage({ confirmationMode = false }: { confirmationMode?: boolean 
               <div><p className="eyebrow">TINDER GROUP HANGOUTS</p><h2 id="group-hangouts-title">Erst als Gruppe matchen.<br /><em>Dann zusammen los.</em></h2></div>
               <div className="group-hangouts-copy">
                 <p>Mit Tinder Group Hangouts erstellt ihr eine Gruppe mit Freund:innen, plant eine Aktivität und entdeckt andere Gruppen. Wenn ihr euch gegenseitig liked, startet ein gemeinsamer Gruppenchat. So könnt ihr euren Hangout direkt zusammen planen. Die Funktion ist in ausgewählten Märkten verfügbar; die Bewerbung für dieses Event läuft separat über diese Website.</p>
-                {!confirmationMode && <CtaButton location="group-hangouts" />}
               </div>
             </header>
             <div className="group-hangouts-gallery" aria-label="Tinder Group Hangouts Screenshots">
@@ -255,6 +279,7 @@ function LandingPage({ confirmationMode = false }: { confirmationMode?: boolean 
         </div>
         <p className="producer-disclaimer">Diese Ticketing-Website wird von Instant Waves Media GmbH betrieben. Mit dem Aufruf dieser Website erklärst du dich mit den Nutzungsbedingungen von Instant Waves Media GmbH einverstanden. Informationen zum Datenschutz findest du in den Datenschutzerklärungen von <a href="https://instantwaves.de/privacy-policy/" target="_blank" rel="noreferrer">Instant Waves Media GmbH<span className="sr-only"> (öffnet in neuem Tab)</span></a> und <a href="https://policies.tinder.com/privacy/intl/en/" target="_blank" rel="noreferrer">Tinder<span className="sr-only"> (öffnet in neuem Tab)</span></a>.</p>
       </footer>
+      {!confirmationMode && <CtaButton location="floating" />}
     </>
   )
 }
