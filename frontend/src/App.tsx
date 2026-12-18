@@ -167,17 +167,15 @@ function LandingPage({ confirmationMode = false }: { confirmationMode?: boolean 
   return (
     <>
       {!confirmationMode && <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="Group Hangouts Comedy Night Startseite">
-          <span>GROUP HANGOUTS<span className="wordmark-sub">COMEDY NIGHT · HAMBURG</span></span>
-        </a>
         <a className="tinder-header-logo" href="#top" aria-label="Zur Startseite"><img src={publicAsset('images/tinder-logo-brand.png')} alt="TINDER" /></a>
+        <a className="wordmark" href="#top" aria-label="Group Hangouts Comedy Night Startseite">
+          <span className="wordmark-lines"><span className="wordmark-title">GROUP HANGOUTS</span><span className="wordmark-sub">COMEDY NIGHT · HAMBURG</span></span>
+        </a>
         <nav className="desktop-nav" aria-label="Hauptnavigation">
-          <a href="#top">Die Show</a>
           <a href="#ablauf">Ablauf</a>
           <a href="#fragen">FAQ</a>
         </nav>
         <nav className="mobile-nav" aria-label="Hauptnavigation">
-          <a href="#top">Die Show</a>
           <a href="#ablauf">Ablauf</a>
           <a href="#fragen">FAQ</a>
         </nav>

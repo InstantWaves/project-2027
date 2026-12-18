@@ -12,6 +12,17 @@
 .desktop-nav a:hover, .back-top:hover { color: var(--color-action-dark); }
 .tinder-header-logo { display: inline-flex; width: 106px; align-items: center; }
 .tinder-header-logo img { display: block; width: 100%; height: auto; }
+@media (min-width: 801px) {
+  .site-header { position: sticky; justify-content: flex-start; }
+  .site-header > .tinder-header-logo { position: static; flex: 0 0 106px; }
+  .site-header > .wordmark { width: 106px; height: 20px; margin-left: 0; align-items: stretch; }
+  .site-header > .wordmark .wordmark-lines { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+  .site-header > .wordmark .wordmark-title,
+  .site-header > .wordmark .wordmark-sub { display: block; width: 100%; margin: 0; text-align: justify; text-align-last: justify; white-space: nowrap; }
+  .site-header > .wordmark .wordmark-title { font-size: 11px; line-height: 11px; letter-spacing: .03em; }
+  .site-header > .wordmark .wordmark-sub { font-size: 7px; line-height: 7px; letter-spacing: .08em; }
+  .site-header > .desktop-nav { margin-left: auto; gap: clamp(18px, 2vw, 30px); }
+}
 .button { min-height: 52px; border: 0; border-radius: 3px; padding: 0 23px; display: inline-flex; align-items: center; justify-content: center; gap: 17px; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .18s ease, background .18s ease; }
 .button:hover { transform: translateY(-2px); }
 .button-primary { color: #fff; background: var(--color-action); }
@@ -346,8 +357,13 @@ input:focus, textarea:focus { border-color: var(--color-action-dark); outline: 2
     text-decoration: none;
   }
   .mobile-nav a:active { color: var(--color-action-dark); }
-  .site-header > .wordmark { order: 1; }
-  .site-header > .tinder-header-logo { order: 2; width: 66px; min-height: 44px; }
+  .site-header > .tinder-header-logo { order: 1; width: 66px; min-height: 44px; }
+  .site-header > .wordmark { order: 2; width: 66px; height: 13px; align-items: stretch; }
+  .site-header > .wordmark .wordmark-lines { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+  .site-header > .wordmark .wordmark-title,
+  .site-header > .wordmark .wordmark-sub { display: block; width: 100%; margin: 0; text-align: justify; text-align-last: justify; white-space: nowrap; }
+  .site-header > .wordmark .wordmark-title { font-size: 6.8px; line-height: 6.8px; letter-spacing: .02em; }
+  .site-header > .wordmark .wordmark-sub { font-size: 4.2px; line-height: 4.2px; letter-spacing: .06em; }
   .site-header > .header-cta { order: 3; }
   .site-header > .mobile-nav { order: 4; }
   .hero { width: 100%; margin-top: 16px; }
