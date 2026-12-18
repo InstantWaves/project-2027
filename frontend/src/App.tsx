@@ -222,9 +222,9 @@ function LandingPage({ confirmationMode = false }: { confirmationMode?: boolean 
             <div><h2 id="steps-title">So kommt ihr zum Event</h2></div>
           </div>
           <div className="steps-grid">
-            <article className="step-card"><span className="step-number">01</span><div className="step-graphic graphic-people" aria-hidden="true"><b>●</b><b>●</b><b>●</b></div><h3>Bewerbt eure Gruppe</h3><p>Ihr müsst zu dritt und über 18 Jahre alt sein. <a className="step-apply-link" href={applicationFormHref()}>Bewerbt euch hier →</a></p></article>
-            <article className="step-card"><span className="step-number">02</span><div className="step-graphic graphic-check" aria-hidden="true"><span>✓</span><span>✓</span><span>✓</span></div><h3>Bestätigungsmail</h3><p>Ihr habt 48 Stunden, um eure Teilnahme zu bestätigen.</p></article>
-            <article className="step-card"><span className="step-number">03</span><div className="step-graphic graphic-date" aria-hidden="true"><span>22</span><small>JAN</small></div><h3>Tickets</h3><p>Am {eventConfig.selectionDate} bekommen ausgewählte Gruppen eine Bestätigung für die Gästeliste.</p></article>
+            <article className="step-card"><span className="step-number">01</span><h3>Bewerbt eure Gruppe</h3><p>Ihr müsst zu dritt und über 18 Jahre alt sein. <a className="step-apply-link" href={applicationFormHref()}>Bewerbt euch hier →</a></p></article>
+            <article className="step-card"><span className="step-number">02</span><h3>Bestätigungsmail</h3><p>Ihr habt 48 Stunden, um eure Teilnahme zu bestätigen.</p></article>
+            <article className="step-card"><span className="step-number">03</span><h3>Tickets</h3><p>Am {eventConfig.selectionDate} bekommen ausgewählte Gruppen eine Bestätigung für die Gästeliste.</p></article>
           </div>
         </section>
 

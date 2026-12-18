@@ -111,20 +111,18 @@ h1, h2, h3 { font-family: var(--font-display); }
 .section-heading h2 { margin-bottom: 0; }
 .section-heading > p { max-width: 260px; margin: 0 0 8px; font-size: 14px; color: var(--color-muted); }
 .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--color-border); }
-.step-card { min-height: 285px; position: relative; padding: 24px 27px 28px; border-right: 1px solid var(--color-border); }
+.step-card { min-height: 190px; position: relative; padding: 24px 27px 28px; border-right: 1px solid var(--color-border); }
 .step-card:last-child { border-right: 0; }
 .step-number { font: 10px var(--font-mono); color: var(--color-muted); }
-.step-graphic { height: 85px; margin: 13px 0 12px; display: flex; align-items: center; justify-content: center; color: var(--color-action-dark); }
-.graphic-people { gap: 9px; }
-.graphic-people b { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--color-action); border-radius: 50%; font-size: 14px; }
-.graphic-people b:nth-child(2) { width: 44px; height: 44px; background: var(--color-action); color: white; }
-.graphic-check { gap: 11px; }
-.graphic-check span { width: 35px; height: 35px; border-radius: 50%; border: 1px solid var(--color-action); display: grid; place-items: center; font-size: 17px; }
-.graphic-date { width: 66px; height: 70px; margin-inline: auto; display: grid; align-content: center; text-align: center; border: 1px solid var(--color-action); border-radius: 4px; }
-.graphic-date span { font: 600 30px/.95 var(--font-display); }
-.graphic-date small { margin-top: 4px; font: 9px var(--font-mono); }
+.step-number { display: block; margin-bottom: 30px; color: var(--color-action-dark); }
 .step-card h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.03em; }
 .step-card p { margin: 0; max-width: 290px; color: var(--color-muted); font-size: 13px; line-height: 1.55; }
+@media (min-width: 801px) {
+  .step-card { text-align: center; }
+  .step-number { font-size: 12px; }
+  .step-card h3 { font-size: 25px; }
+  .step-card p { max-width: 360px; margin-inline: auto; font-size: 16px; line-height: 1.6; }
+}
 .host-venue { padding: 20px 0 112px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .placeholder-card { display: grid; grid-template-columns: 1fr .95fr; min-height: 270px; background: #eeebe7; }
 .placeholder-image { min-height: 270px; position: relative; display: grid; place-items: center; overflow: hidden; color: rgba(25,23,27,.65); background: #d9d4ce; }
@@ -294,14 +292,9 @@ input:focus, textarea:focus { border-color: var(--color-action-dark); outline: 2
   .section-heading { align-items: start; flex-direction: column; gap: 13px; }
   .section-heading > p { max-width: 390px; }
   .steps-grid { grid-template-columns: 1fr; }
-  .step-card { min-height: 0; display: grid; grid-template-columns: 84px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 14px; row-gap: 5px; align-items: start; padding: 19px; border-right: 0; border-bottom: 1px solid var(--color-border); }
+  .step-card { min-height: 0; display: grid; grid-template-columns: 40px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 14px; row-gap: 5px; align-items: start; padding: 19px; border-right: 0; border-bottom: 1px solid var(--color-border); }
   .step-card:last-child { border-bottom: 0; }
-  .step-number { grid-column: 1; grid-row: 1; justify-self: center; align-self: end; padding: 0; }
-  .step-graphic { grid-column: 1; grid-row: 2; width: 84px; height: 62px; margin: 0; }
-  .graphic-check { gap: 5px; }
-  .graphic-check span { width: 25px; height: 25px; font-size: 13px; }
-  .graphic-date { width: 58px; height: 58px; justify-self: center; }
-  .graphic-date span { font-size: 27px; }
+  .step-number { grid-column: 1; grid-row: 1 / 3; margin: 2px 0 0; }
   .step-card h3 { grid-column: 2; grid-row: 1; align-self: end; font-size: 17px; }
   .step-card p { grid-column: 2; grid-row: 2; align-self: start; font-size: 12px; }
   .host-venue { padding: 8px 0 80px; grid-template-columns: 1fr; }
@@ -382,16 +375,7 @@ input:focus, textarea:focus { border-color: var(--color-action-dark); outline: 2
   .event-meta > span { min-width: 0; }
   .event-meta > i { flex: 0 0 1px; }
   .steps-grid { border-radius: 2px; }
-  .step-card { grid-template-columns: 68px minmax(0, 1fr); column-gap: 10px; padding: 16px 12px; }
-  .step-graphic { width: 68px; height: 58px; }
-  .graphic-people { gap: 5px; }
-  .graphic-people b { width: 19px; height: 19px; font-size: 10px; }
-  .graphic-people b:nth-child(2) { width: 27px; height: 27px; }
-  .graphic-check { gap: 4px; }
-  .graphic-check span { width: 19px; height: 19px; font-size: 11px; }
-  .graphic-date { width: 48px; height: 56px; }
-  .graphic-date span { font-size: 24px; }
-  .graphic-date small { font-size: 8px; }
+  .step-card { grid-template-columns: 36px minmax(0, 1fr); column-gap: 10px; padding: 16px 12px; }
   .step-card h3 { font-size: 15px; }
   .step-card p { font-size: 11px; }
   .host-venue { gap: 14px; }
