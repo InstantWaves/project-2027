@@ -271,8 +271,16 @@ function ApplicationFormPage() {
   }, [])
 
   return <main className="application-page">
-    <header className="application-page-header"><a className="wordmark" href={import.meta.env.BASE_URL} aria-label="Tinder - Dating is a joke"><span>TINDER<span className="wordmark-sub">DATING IS A JOKE</span></span></a></header>
-    <div className="application-page-content"><a className="application-back-link" href={import.meta.env.BASE_URL}>← Zurück zum Event</a><section className="application-form-heading"><p className="eyebrow">TINDER EVENT · GROUP HANGOUTS COMEDY NIGHT</p><h1>Meldet euer<br /><em>Team an.</em></h1><p>Erzählt uns von eurer Gruppe und bewerbt euch für einen Platz bei der Show. Eure Freund:innen können separat bestätigen. Jede Person braucht ein Tinder-Profil. Wenn ihr ausgewählt werdet, steht ihr mit eurem vollen Namen auf der Gästeliste. Ein QR-Code ist nicht nötig; bringt euren Ausweis mit.</p><div className="application-page-details"><span>{eventConfig.date}</span><span>{eventConfig.time}</span><span>{eventConfig.city}</span></div></section><section className="jotform-panel" aria-label="Anmeldeformular für Teams"><p className="privacy-consent-link"><a href={`${import.meta.env.BASE_URL}datenschutzhinweise/`}>Datenschutzhinweise lesen</a></p><div id="jotform-mount"><noscript><a href="https://form.jotform.com/263473927897074">Anmeldeformular öffnen</a></noscript></div></section><p className="application-page-footnote">Leitet den Bestätigungslink sofort an eure Freund:innen weiter. Alle müssen innerhalb von 48 Stunden bestätigen. Wenn ihr nicht kommen könnt, nutzt bitte den Absagelink in eurer Zusage-E-Mail.</p><ContactNote /></div>
+    <header className="application-page-header">
+      <a className="application-header-back" href={import.meta.env.BASE_URL}><span>DATING IST EIN JOKE</span><small>← ZURÜCK ZUM EVENT</small></a>
+      <a className="application-header-logo" href={import.meta.env.BASE_URL} aria-label="Tinder – zurück zur Startseite"><img src={publicAsset('images/tinder-logo-inverse.png')} alt="Tinder" /></a>
+      <span className="application-header-step" aria-label="Schritt 1">1</span>
+    </header>
+    <div className="application-page-content">
+      <section className="application-form-heading"><p className="eyebrow">TINDER GROUP HANGOUTS · COMEDY NIGHT</p><h1>Bewirb deine Crew</h1></section>
+      <section className="jotform-panel" aria-label="Anmeldeformular für Teams">
+        <div id="jotform-mount"><noscript><a href="https://form.jotform.com/263473927897074">Anmeldeformular öffnen</a></noscript></div>
+      </section><p className="application-page-footnote">Leitet den Bestätigungslink sofort an eure Freund:innen weiter. Alle müssen innerhalb von 48 Stunden bestätigen. Wenn ihr nicht kommen könnt, nutzt bitte den Absagelink in eurer Zusage-E-Mail.</p><ContactNote /></div>
     <p className="producer-disclaimer application-disclaimer">Diese Ticketing-Website wird von Instant Waves Media GmbH betrieben. Mit dem Aufruf dieser Website erklärst du dich mit den Nutzungsbedingungen von Instant Waves Media GmbH einverstanden. Informationen zum Datenschutz findest du in den Datenschutzerklärungen von <a href="https://instantwaves.de/privacy-policy/" target="_blank" rel="noreferrer">Instant Waves Media GmbH</a> und <a href="https://policies.tinder.com/privacy/intl/en/" target="_blank" rel="noreferrer">Tinder</a>.</p>
   </main>
 }
@@ -321,9 +329,12 @@ function ConfirmationPage() {
   }, [])
 
   return <><main className="application-page">
-    <header className="application-page-header"><a className="wordmark" href={import.meta.env.BASE_URL} aria-label="Tinder - Dating is a joke"><span>TINDER<span className="wordmark-sub">DATING IS A JOKE</span></span></a></header>
+    <header className="application-page-header">
+      <a className="application-header-back" href={import.meta.env.BASE_URL}><span>DATING IST EIN JOKE</span><small>← ZURÜCK ZUM EVENT</small></a>
+      <a className="application-header-logo" href={import.meta.env.BASE_URL} aria-label="Tinder – zurück zur Startseite"><img src={publicAsset('images/tinder-logo-inverse.png')} alt="Tinder" /></a>
+      <span className="application-header-step" aria-label="Schritt 1">1</span>
+    </header>
     <div className="application-page-content">
-      <a className="application-back-link" href={import.meta.env.BASE_URL}>← Zurück zum Event</a>
       <section className="application-form-heading"><p className="eyebrow">GROUP HANGOUTS COMEDY NIGHT · HAMBURG</p><h1>Bestätige deine<br /><em>Teilnahme.</em></h1><p>Bestätige deine Teilnahme mit deinem Team. Bitte fülle das Formular selbst aus.</p></section>
       <section className="jotform-panel" aria-label="Teilnahmebestätigung"><div id="jotform-confirm-mount"><noscript><a href="https://form.jotform.com/263474116997066">Formular zur Teilnahmebestätigung öffnen</a></noscript></div></section>
       <ContactNote />

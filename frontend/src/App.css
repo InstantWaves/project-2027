@@ -510,16 +510,23 @@ input:focus, textarea:focus { border-color: var(--color-action-dark); outline: 2
 .application-cta-card h2 em { color: #ff7889; }
 .application-cta-card > p:not(.eyebrow) { max-width: 500px; margin: 0 0 28px; color: #e6d9dc; line-height: 1.65; }
 .application-page { min-height: 100vh; padding: 0 0 80px; color: #fbf6f2; background: #140f17; }
-.application-page-header { width: min(1200px, calc(100% - 48px)); min-height: 82px; margin: auto; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,.16); }
+.application-page-header { position: relative; width: min(1200px, 100%); height: 44px; margin: auto; padding: 0 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,.16); }
+.application-header-back { display: flex; flex-direction: column; gap: 4px; color: #fbf6f2; font: 700 9px/1 var(--font-mono); letter-spacing: .03em; text-decoration: none; }
+.application-header-back small { color: #a79ca5; font: 7px/1 var(--font-mono); letter-spacing: .12em; }
+.application-header-logo { position: absolute; left: 50%; top: 50%; width: 90px; transform: translate(-50%, -50%); }
+.application-header-logo img { display: block; width: 100%; height: auto; }
+.application-header-step { width: 17px; height: 17px; display: grid; place-items: center; border: 1px solid #ff4458; border-radius: 50%; color: #fff; background: #ff4458; font: 700 10px/1 var(--font-mono); }
 .application-page-header .wordmark { color: #fbf6f2; }
 .application-page-header .language-toggle { color: #fbf6f2; }
 .application-page-content { width: min(960px, calc(100% - 40px)); margin: 0 auto; }
 .application-back-link { display: inline-block; margin: 26px 0 38px; color: #f5b5bf; font: 10px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
-.application-form-heading { max-width: 680px; margin: 0 auto 34px; text-align: center; }
+.application-form-heading { max-width: 680px; margin: 0 auto 24px; padding: 13px 0 0; text-align: center; }
 .application-form-heading .eyebrow { color: #ff9aa8; }
-.application-form-heading h1 { margin: 18px 0; font: 600 clamp(58px, 9vw, 100px)/.88 var(--font-editorial); letter-spacing: -.06em; }
+.application-form-heading h1 { margin: 7px 0 0; font: 600 clamp(28px, 5vw, 38px)/1.05 var(--font-editorial); letter-spacing: -.025em; }
 .application-form-heading h1 em { color: #ff7889; }
 .application-form-heading > p:not(.eyebrow) { max-width: 540px; margin: 0 auto; color: #e6d9dc; font-size: 15px; line-height: 1.65; }
+.application-form-context { padding: 24px 28px 4px; color: #342d33; }
+.application-form-context > p { max-width: 700px; margin: 0 auto; color: #5f5a5e; font-size: 14px; line-height: 1.6; text-align: center; }
 .application-page-details { margin: 24px auto 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
 .application-page-details span { padding: 8px 12px; border: 1px solid rgba(255,255,255,.2); color: #fbf6f2; font: 9px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
 .jotform-panel { min-height: 560px; overflow: hidden; background: #fbf6f2; border-top: 6px solid #ff4458; box-shadow: 0 24px 70px rgba(0,0,0,.24); }
@@ -544,7 +551,7 @@ input:focus, textarea:focus { border-color: var(--color-action-dark); outline: 2
 .privacy-content section strong { color: #fff; }
 .privacy-content blockquote { margin: 18px 0; padding: 16px 20px; border-left: 3px solid #ff7889; color: #fff; line-height: 1.7; }
 .privacy-back { margin-top: 42px; font-weight: 600; }
-@media (max-width: 600px) { .application-page-header { width: calc(100% - 32px); min-height: 72px; }.application-page-content { width: calc(100% - 28px); }.application-back-link { margin: 20px 0 30px; }.jotform-panel, .jotform-panel #jotform-mount { min-height: 480px; }.jotform-panel iframe { min-height: 780px; } }
+@media (max-width: 600px) { .application-page-header { width: 100%; height: 44px; padding-inline: 12px; }.application-header-logo { width: 76px; }.application-page-content { width: calc(100% - 28px); }.application-back-link { margin: 20px 0 30px; }.application-form-heading { margin-bottom: 18px; }.application-form-heading .eyebrow { font-size: 8px; }.application-form-heading h1 { font-size: clamp(26px, 8vw, 34px); }.application-form-context { padding: 20px 16px 2px; }.jotform-panel, .jotform-panel #jotform-mount { min-height: 480px; }.jotform-panel iframe { min-height: 780px; } }
 
 .hero-comedian-photo { width: 100%; height: clamp(440px, 49vw, 660px); position: relative; justify-self: stretch; margin: 0; overflow: hidden; background: #28151a; }
 .hero-comedian-photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 34%; }
