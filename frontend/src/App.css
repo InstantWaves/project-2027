@@ -626,7 +626,7 @@ input:focus, textarea:focus { border-color: var(--color-action-dark); outline: 2
 /* Updated hero and FAQ image placement. */
 .hero {
   margin-top: 0;
-  min-height: 0;
+  min-height: clamp(430px, 48vw, 640px);
   padding: 0 clamp(24px, 5vw, 72px) 52px;
   grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
   align-items: center;
@@ -637,10 +637,13 @@ input:focus, textarea:focus { border-color: var(--color-action-dark); outline: 2
 .hero-comedian-photo {
   grid-column: 2;
   grid-row: 1;
-  width: 100%;
-  height: clamp(430px, 48vw, 640px);
-  max-width: 560px;
-  justify-self: end;
+  position: absolute;
+  top: 0;
+  right: clamp(24px, 5vw, 72px);
+  bottom: 0;
+  width: min(65%, 640px);
+  height: auto;
+  max-width: none;
   overflow: hidden;
   background: #28151a;
 }
@@ -651,6 +654,19 @@ input:focus, textarea:focus { border-color: var(--color-action-dark); outline: 2
 .faq-heading > p:last-of-type { max-width: 330px; }
 .faq-photo { width: 100%; max-width: 400px; margin: 28px 0 0; }
 .faq-photo img { display: block; width: 100%; height: auto; }
+@media (min-width: 801px) {
+  .hero { isolation: isolate; }
+  .hero::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 auto 0 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    background: var(--color-hangouts-forest);
+    pointer-events: none;
+  }
+}
 @media (max-width: 800px) {
   .hero { position: relative; isolation: isolate; overflow: hidden; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 30px 18px 56px; background: #140f17; }
   .hero::before { content: ''; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(20,15,23,.98) 0%, rgba(20,15,23,.94) 48%, rgba(20,15,23,.5) 76%, rgba(20,15,23,.25) 100%); }
