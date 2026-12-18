@@ -211,7 +211,7 @@ function LandingPage({ confirmationMode = false }: { confirmationMode?: boolean 
             />
             <figcaption>Foto: <a href="https://www.mariaziffy.de/" target="_blank" rel="noreferrer">Maria Ziffy<span className="sr-only"> (öffnet in neuem Tab)</span></a></figcaption>
           </figure>
-          <div className="hero-bottomline"><span>HAMBURG · JANUAR 2027</span><span>LAUT LACHEN. ZUSAMMEN KOMMEN.</span></div>
+          <div className="hero-bottomline"><span>HAMBURG · JANUAR 2027</span></div>
         </section>
 
 
