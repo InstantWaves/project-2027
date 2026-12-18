@@ -231,9 +231,9 @@ input:focus, textarea:focus { border-color: var(--color-action-dark); outline: 2
 .group-hangouts-heading .eyebrow { color: #b7d8d1; }
 .group-hangouts-heading h2 { margin: 0; font-size: clamp(39px, 5.2vw, 70px); line-height: .98; letter-spacing: -.06em; }
 .group-hangouts-heading h2 em { color: #a7d2c8; font-style: normal; }
-.group-hangouts-gallery { display: flex; gap: clamp(20px, 2.8vw, 36px); align-items: stretch; overflow-x: auto; padding: 2px 2px 16px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
-.group-hangouts-gallery figure { min-width: 0; flex: 0 0 clamp(240px, 21vw, 300px); margin: 0; display: flex; flex-direction: column; scroll-snap-align: start; }
-.group-hangouts-gallery img { width: 100%; aspect-ratio: 9 / 19.5; display: block; object-fit: cover; border-radius: 20px; background: #001f1b; box-shadow: 0 18px 38px rgba(0, 0, 0, .28); }
+.group-hangouts-gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); align-items: start; padding: 2px 2px 16px; }
+.group-hangouts-gallery figure { min-width: 0; margin: 0; display: flex; flex-direction: column; }
+.group-hangouts-gallery img { width: 100%; height: auto; aspect-ratio: 9 / 19.5; display: block; object-fit: contain; border-radius: 20px; background: #001f1b; box-shadow: 0 18px 38px rgba(0, 0, 0, .28); }
 .group-hangouts-gallery figcaption { margin-top: 13px; color: #e5eeeb; font-size: 12px; font-weight: 600; line-height: 1.4; white-space: nowrap; }
 .step-apply-link { color: var(--color-action-dark); font-weight: 700; text-underline-offset: 3px; }
 .site-footer { padding: 32px clamp(20px, 5vw, 76px) 20px; color: #fff; background: var(--color-ink); }
@@ -261,8 +261,8 @@ input:focus, textarea:focus { border-color: var(--color-action-dark); outline: 2
 
 @media (max-width: 800px) {
   .group-hangouts-heading { grid-template-columns: 1fr; gap: 18px; }
-  .group-hangouts-gallery { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
-  .group-hangouts-gallery figure { flex: 0 0 min(68vw, 280px); }
+  .group-hangouts-gallery { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-inline: 0; }
+  .group-hangouts-gallery figure { width: min(100%, 360px); margin-inline: auto; }
   .group-hangouts-gallery img { border-radius: 16px; }
   .site-header { height: auto; min-height: 64px; }
   .desktop-nav { display: none; }
